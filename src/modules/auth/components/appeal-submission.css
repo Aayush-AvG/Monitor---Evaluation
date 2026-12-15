@@ -1,0 +1,139 @@
+
+.auth-appeal-section {
+  width: 100%;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border, rgba(128, 128, 128, 0.2));
+}
+
+.auth-appeal,
+.auth-appeal-success,
+.auth-appeal-closed {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.auth-appeal-heading h2,
+.auth-appeal-success h2,
+.auth-appeal-closed h2 {
+  margin: 0.45rem 0;
+  font-family: var(--font-space-grotesk, inherit);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.auth-appeal-heading p,
+.auth-appeal-success p,
+.auth-appeal-closed p {
+  margin: 0;
+  color: var(--muted-foreground, #777);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.auth-appeal-eyebrow {
+  color: var(--muted-foreground, #888);
+  font-family: var(--font-geist-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.auth-appeal-deadline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.2));
+  border-radius: var(--radius-md, 0.75rem);
+  background: var(--card, rgba(128, 128, 128, 0.05));
+}
+
+.auth-appeal-deadline span,
+.auth-appeal-meta,
+.auth-appeal-disclaimer {
+  color: var(--muted-foreground, #888);
+  font-size: 0.75rem;
+}
+
+.auth-appeal-deadline strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.auth-appeal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.auth-appeal-form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.auth-appeal-textarea {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--input, rgba(128, 128, 128, 0.3));
+  border-radius: var(--radius-md, 0.75rem);
+  outline: none;
+  background: var(--background, transparent);
+  color: var(--foreground, inherit);
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.auth-appeal-textarea:focus {
+  border-color: var(--ring, currentColor);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--ring, currentColor) 14%, transparent);
+}
+
+.auth-appeal-textarea::placeholder {
+  color: var(--muted-foreground, #888);
+  opacity: 0.8;
+}
+
+.auth-appeal-textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.auth-appeal-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.auth-appeal-error {
+  margin: 0;
+  color: var(--destructive, #dc4444);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.auth-appeal-disclaimer {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.auth-appeal-form .auth-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.auth-appeal-success,
+.auth-appeal-closed {
+  padding: 1.1rem;
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.2));
+  border-radius: var(--radius-md, 0.75rem);
+  background: var(--card, rgba(128, 128, 128, 0.04));
+}

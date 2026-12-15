@@ -1,0 +1,395 @@
+.account-access-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+  padding-bottom: 2.5rem;
+  color: var(--foreground);
+}
+
+.account-access-heading,
+.account-access-toolbar,
+.account-access-editor-heading,
+.account-access-editor-actions,
+.account-access-person,
+.account-access-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.account-access-heading {
+  align-items: flex-start;
+}
+
+.account-access-heading h1,
+.account-access-editor h2,
+.account-access-person h3 {
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+
+.account-access-heading h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.account-access-heading p,
+.account-access-editor-heading p,
+.account-access-person p {
+  margin: 0.35rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+}
+
+.account-access-eyebrow {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.account-access-refresh,
+.account-access-toolbar button,
+.account-access-actions button,
+.account-access-editor-actions button,
+.account-access-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.4rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.account-access-refresh:disabled,
+.account-access-actions button:disabled,
+.account-access-editor-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.account-access-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.account-access-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--card);
+}
+
+.account-access-stats span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted-foreground);
+  font-size: 0.74rem;
+}
+
+.account-access-stats strong {
+  font-size: 1.55rem;
+  letter-spacing: -0.05em;
+}
+
+.account-access-notice,
+.account-access-error {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.account-access-notice {
+  color: #39865c;
+}
+
+.account-access-error {
+  color: #bd5c55;
+}
+
+.account-access-toolbar > span {
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.account-access-search {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: min(100%, 30rem);
+  min-height: 2.65rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+
+.account-access-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.78rem;
+}
+
+.account-access-search button {
+  min-height: 1.9rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.account-access-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+}
+
+.account-access-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.account-access-editor label span {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.account-access-editor input,
+.account-access-editor textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  outline: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.account-access-editor input:focus,
+.account-access-editor textarea:focus {
+  border-color: var(--ring);
+}
+
+.account-access-date-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.account-access-editor-actions {
+  justify-content: flex-end;
+}
+
+.account-access-editor-actions button:last-child {
+  border-color: var(--ring);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.account-access-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.account-access-card {
+  align-items: flex-start;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--card);
+}
+
+.account-access-person {
+  justify-content: flex-start;
+  min-width: 15rem;
+  flex: 1 1 18rem;
+}
+
+.account-access-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.account-access-person h3 {
+  font-size: 0.9rem;
+}
+
+.account-access-person p {
+  overflow-wrap: anywhere;
+  font-size: 0.72rem;
+}
+
+.account-access-role {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: var(--muted-foreground);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.account-access-state {
+  display: flex;
+  flex: 1 1 17rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.account-access-status {
+  display: inline-flex;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.account-access-status--active {
+  color: #39865c;
+  background: color-mix(in srgb, #48a875 13%, transparent);
+}
+
+.account-access-status--suspended,
+.account-access-status--declined {
+  color: #bd5c55;
+  background: color-mix(in srgb, #d66b61 13%, transparent);
+}
+
+.account-access-status--pending,
+.account-access-status--on_hold {
+  color: #a66b20;
+  background: color-mix(in srgb, #d99a3d 13%, transparent);
+}
+
+.account-access-restriction {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  font-size: 0.72rem;
+}
+
+.account-access-restriction span {
+  overflow-wrap: anywhere;
+  color: var(--muted-foreground);
+}
+
+.account-access-restriction small {
+  color: var(--muted-foreground);
+  font-size: 0.66rem;
+}
+
+.account-access-restriction .account-access-requested {
+  color: #39865c;
+}
+
+.account-access-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.account-access-self-label {
+  align-self: center;
+  color: var(--muted-foreground);
+  font-size: 0.7rem;
+}
+
+.account-access-empty {
+  padding: 2rem 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.9rem;
+  color: var(--muted-foreground);
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+  .account-access-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .account-access-card {
+    flex-wrap: wrap;
+  }
+
+  .account-access-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .account-access-heading,
+  .account-access-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .account-access-date-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .account-access-editor-heading {
+    align-items: flex-start;
+  }
+
+  .account-access-person {
+    min-width: 100%;
+  }
+
+  .account-access-state {
+    flex-basis: 100%;
+  }
+
+  .account-access-editor-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
