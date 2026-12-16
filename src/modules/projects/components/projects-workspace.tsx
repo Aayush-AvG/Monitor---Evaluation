@@ -687,15 +687,25 @@ function selectProvinceDistricts(province: ProvinceOption) {
 
                 </div>
 
-                <div className="planning-record-actions">
-                  <Link
-                    href={`/activities?projectId=${encodeURIComponent(project.id)}`}
-                    className="button-secondary"
-                  >
-                    Activities
-                    <ArrowRight size={14} />
-                  </Link>
-                </div>
+                
+<div className="planning-record-actions">
+  <Link
+    href={`/projects/${encodeURIComponent(project.id)}`}
+    className="button-primary"
+  >
+    Overview
+    <ArrowRight size={14} />
+  </Link>
+
+  <Link
+    href={`/activities?projectId=${encodeURIComponent(project.id)}`}
+    className="button-secondary"
+  >
+    Activities
+    <ArrowRight size={14} />
+  </Link>
+</div>
+
               </article>
             ))}
           </div>

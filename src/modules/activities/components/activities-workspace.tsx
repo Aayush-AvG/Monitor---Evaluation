@@ -4,6 +4,7 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useState,
   type FormEvent,
 } from "react";
@@ -23,6 +24,7 @@ import "@/modules/planning/components/planning-workspace.css";
 type ProjectOption = {
   id: string;
   name: string;
+  outputId: string;
   output: {
     title: string;
     priority: {
@@ -34,6 +36,7 @@ type ProjectOption = {
 type StaffMember = {
   id: string;
   fullName: string;
+  outputId: string;
 };
 
 type ActivityRecord = {
@@ -48,6 +51,7 @@ type ActivityRecord = {
   project: {
     id: string;
     name: string;
+    outputId: string;
     output: {
       title: string;
       priority: {
@@ -55,7 +59,10 @@ type ActivityRecord = {
       };
     };
   };
-  assignedTo: StaffMember | null;
+  assignedTo: {
+    id: string;
+    fullName: string;
+  } | null;
 };
 
 type ActivitiesResponse = {
@@ -63,6 +70,8 @@ type ActivitiesResponse = {
   projects: ProjectOption[];
   members: StaffMember[];
   canManage: boolean;
+  isAdmin: boolean;
+  canView: boolean;
 };
 
 type ActivityDraft = {
@@ -118,7 +127,10 @@ export function ActivitiesWorkspace() {
   const [activities, setActivities] = useState<ActivityRecord[]>([]);
   const [projects, setProjects] = useState<ProjectOption[]>([]);
   const [members, setMembers] = useState<StaffMember[]>([]);
+
   const [canManage, setCanManage] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [canView, setCanView] = useState(false);
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -127,6 +139,21 @@ export function ActivitiesWorkspace() {
   const [draft, setDraft] = useState<ActivityDraft>(emptyDraft);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+
+  const selectedProject = useMemo(
+    () => projects.find((project) => project.id === draft.projectId),
+    [projects, draft.projectId],
+  );
+
+  const eligibleMembers = useMemo(
+    () =>
+      selectedProject
+        ? members.filter(
+            (member) => member.outputId === selectedProject.outputId,
+          )
+        : [],
+    [members, selectedProject],
+  );
 
   const loadActivities = useCallback(async () => {
     setLoading(true);
@@ -146,26 +173,39 @@ export function ActivitiesWorkspace() {
 
       const result = data as ActivitiesResponse;
 
+      const nextProjects = result.projects ?? [];
+
       setActivities(result.activities ?? []);
-      setProjects(result.projects ?? []);
+      setProjects(nextProjects);
       setMembers(result.members ?? []);
       setCanManage(result.canManage ?? false);
+      setIsAdmin(result.isAdmin ?? false);
+      setCanView(result.canView ?? false);
 
       const requestedProjectId =
         new URLSearchParams(window.location.search).get("projectId");
 
       const defaultProjectId =
-        result.projects.find((project) => project.id === requestedProjectId)?.id ??
-        result.projects[0]?.id ??
+        nextProjects.find(
+          (project) => project.id === requestedProjectId,
+        )?.id ??
+        nextProjects[0]?.id ??
         "";
 
       setDraft((current) => ({
         ...current,
         projectId: defaultProjectId,
+        assignedToId: "",
       }));
 
-      if (requestedProjectId) {
-        setFormOpen(true);
+      if (requestedProjectId && result.canManage) {
+        const requestedProjectExists = nextProjects.some(
+          (project) => project.id === requestedProjectId,
+        );
+
+        if (requestedProjectExists) {
+          setFormOpen(true);
+        }
       }
     } catch (err) {
       setError(
@@ -187,6 +227,7 @@ export function ActivitiesWorkspace() {
     setDraft((current) => ({
       ...current,
       [field]: value,
+      ...(field === "projectId" ? { assignedToId: "" } : {}),
     }));
   }
 
@@ -263,8 +304,8 @@ export function ActivitiesWorkspace() {
           <h1 className="page-title">Activities</h1>
 
           <p className="page-description">
-            Break projects into assignable work with clear dates and
-            expected effort.
+            Organize project work, assign responsibility, and track
+            planned dates and expected effort.
           </p>
         </div>
 
@@ -287,7 +328,7 @@ export function ActivitiesWorkspace() {
               disabled={projects.length === 0}
               title={
                 projects.length === 0
-                  ? "Create a project before adding activities."
+                  ? "No manageable projects are available."
                   : undefined
               }
             >
@@ -312,8 +353,8 @@ export function ActivitiesWorkspace() {
 
       {canManage && projects.length === 0 && !loading && (
         <div className="planning-message planning-message-info">
-          An activity must belong to a project. Create a priority, output
-          and project first.{" "}
+          No manageable projects are available. An activity must belong
+          to a project under an Output you administer or lead.{" "}
           <Link href="/projects" className="text-link">
             Open Projects
             <ArrowRight size={12} />
@@ -321,11 +362,18 @@ export function ActivitiesWorkspace() {
         </div>
       )}
 
-      {!canManage && !loading && (
+      {!canManage && canView && !loading && (
         <div className="planning-message planning-message-info">
-          Activity creation is currently restricted to organization
-          administrators. Project-lead permissions will be enabled in the
-          upcoming access-control batch.
+          You are viewing activities assigned to you within your active
+          Output assignments. Activity creation is reserved for
+          Administrators and Leads.
+        </div>
+      )}
+
+      {!canView && !loading && (
+        <div className="planning-message planning-message-info">
+          You do not currently have an active Output assignment that
+          grants access to activities.
         </div>
       )}
 
@@ -335,7 +383,7 @@ export function ActivitiesWorkspace() {
             <div>
               <h2 className="card-title">Create activity</h2>
               <p className="card-subtitle">
-                Add a piece of work to an existing project.
+                Add work to a project under an Output you manage.
               </p>
             </div>
           </div>
@@ -388,24 +436,29 @@ export function ActivitiesWorkspace() {
                 />
               </label>
 
-              
-
               <label className="planning-field">
-                <span>Assigned staff member</span>
+                <span>Assigned employee</span>
                 <select
                   value={draft.assignedToId}
                   onChange={(event) =>
                     updateDraft("assignedToId", event.target.value)
                   }
+                  disabled={!selectedProject || eligibleMembers.length === 0}
                 >
                   <option value="">Unassigned</option>
 
-                  {members.map((member) => (
+                  {eligibleMembers.map((member) => (
                     <option key={member.id} value={member.id}>
                       {member.fullName}
                     </option>
                   ))}
                 </select>
+
+                {selectedProject && eligibleMembers.length === 0 && (
+                  <small>
+                    No active Employee assignments exist for this Output.
+                  </small>
+                )}
               </label>
 
               <label className="planning-field">
@@ -439,6 +492,7 @@ export function ActivitiesWorkspace() {
                 <input
                   type="date"
                   value={draft.dueDate}
+                  min={draft.startDate || undefined}
                   onChange={(event) =>
                     updateDraft("dueDate", event.target.value)
                   }
@@ -480,9 +534,19 @@ export function ActivitiesWorkspace() {
       <section className="planning-list-section">
         <div className="planning-list-heading">
           <div>
-            <h2>Organization activities</h2>
+            <h2>
+              {isAdmin
+                ? "Organization activities"
+                : canManage
+                  ? "Activities under your Outputs"
+                  : "My assigned activities"}
+            </h2>
             <p>
-              Activities are grouped under their parent projects.
+              {isAdmin
+                ? "Activities across the organization."
+                : canManage
+                  ? "Activities within the Outputs where you have Lead authority."
+                  : "Work assigned to you within your active Output assignments."}
             </p>
           </div>
 
@@ -502,29 +566,32 @@ export function ActivitiesWorkspace() {
               <ClipboardList size={24} />
             </div>
 
-            <h3>No activities created yet</h3>
+            <h3>No activities found</h3>
 
             <p>
-              Create a project first, then add activities to organize its
-              implementation.
+              {canManage
+                ? "Create an activity under one of your manageable projects to begin organizing implementation."
+                : canView
+                  ? "No activities have been assigned to you yet."
+                  : "Activities will appear here when you receive an active Output assignment."}
             </p>
 
-            {projects.length === 0 ? (
+            {canManage && projects.length > 0 && (
+              <button
+                type="button"
+                className="button-primary"
+                onClick={openCreateForm}
+              >
+                <Plus size={15} />
+                Create first activity
+              </button>
+            )}
+
+            {projects.length === 0 && !canManage && (
               <Link href="/projects" className="button-secondary">
                 Open projects
                 <ArrowRight size={14} />
               </Link>
-            ) : (
-              canManage && (
-                <button
-                  type="button"
-                  className="button-primary"
-                  onClick={openCreateForm}
-                >
-                  <Plus size={15} />
-                  Create first activity
-                </button>
-              )
             )}
           </div>
         ) : (
@@ -557,8 +624,6 @@ export function ActivitiesWorkspace() {
                       <strong>Output:</strong> {activity.project.output.title}
                     </span>
 
-                    
-
                     <span>
                       <strong>Priority:</strong>{" "}
                       {activity.project.output.priority.title}
@@ -583,8 +648,6 @@ export function ActivitiesWorkspace() {
                     )}
                   </div>
                 </div>
-
-             
               </article>
             ))}
           </div>
