@@ -579,6 +579,8 @@ model Project {
   name        String
   code        String?
   description String?
+    budgetAmount   Decimal? @db.Decimal(14, 2)
+  budgetCurrency String   @default("NPR") @db.VarChar(3)
   status      ProjectStatus @default(PLANNING)
 
   startDate  DateTime?
@@ -591,6 +593,7 @@ model Project {
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
+  @@unique([organizationId, code])
   output  Output @relation(fields: [outputId, organizationId], references: [id, organizationId], onDelete: Restrict)
   creator User?  @relation("ProjectCreator", fields: [createdById], references: [id], onDelete: SetNull)
 

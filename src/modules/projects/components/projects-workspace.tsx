@@ -9,7 +9,6 @@ import {
 } from "react";
 
 import Link from "next/link";
-
 import {
   ArrowRight,
   FolderKanban,
@@ -18,6 +17,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 
+import { ProjectLocationSelector } from "./project-location-selector";
 import "@/modules/planning/components/planning-workspace.css";
 
 type OutputOption = {
@@ -57,6 +57,8 @@ type Project = {
   status: string;
   startDate: string | null;
   endDate: string | null;
+  budgetAmount: string | number | null;
+  budgetCurrency: string;
   createdAt: string;
   districts: ProjectDistrict[];
   output: OutputOption;
@@ -66,30 +68,35 @@ type Project = {
 };
 
 type ProjectsResponse = {
- projects: Project[];
+  projects: Project[];
   outputs: OutputOption[];
   provinces: ProvinceOption[];
   canManage: boolean;
+  isAdmin: boolean;
 };
 
 type ProjectDraft = {
-   outputId: string;
+  outputId: string;
   name: string;
-  code: string;
   description: string;
   startDate: string;
   endDate: string;
+  budgetAmount: string;
+  budgetCurrency: "NPR" | "USD" | "INR";
+  provinceIds: string[];
   districtIds: string[];
 };
 
 const emptyDraft: ProjectDraft = {
   outputId: "",
   name: "",
-  code: "",
   description: "",
   startDate: "",
   endDate: "",
-  districtIds: []
+  budgetAmount: "",
+  budgetCurrency: "NPR",
+  provinceIds: [],
+  districtIds: [],
 };
 
 function formatDate(value: string | null) {
@@ -100,6 +107,19 @@ function formatDate(value: string | null) {
     month: "short",
     year: "numeric",
   }).format(new Date(value));
+}
+
+function formatMoney(
+  amount: string | number | null,
+  currency: string,
+) {
+  if (amount === null || amount === "") return "Not set";
+
+  return new Intl.NumberFormat("en", {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 2,
+  }).format(Number(amount));
 }
 
 function statusLabel(value: string) {
@@ -121,12 +141,24 @@ function statusClass(value: string) {
   }
 }
 
+function previewCode(name: string) {
+  const value = name
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 42);
+
+  return value || "PROJECT";
+}
+
 export function ProjectsWorkspace() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [outputs, setOutputs] = useState<OutputOption[]>([]);
-  const [canManage, setCanManage] = useState(false);
   const [provinces, setProvinces] = useState<ProvinceOption[]>([]);
-const [districtSearch, setDistrictSearch] = useState("");
+  const [canManage, setCanManage] = useState(false);
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
@@ -162,18 +194,14 @@ const [districtSearch, setDistrictSearch] = useState("");
         new URLSearchParams(window.location.search).get("outputId");
 
       const defaultOutputId =
-        result.outputs.find((output) => output.id === requestedOutputId)?.id ??
+        result.outputs.find((item) => item.id === requestedOutputId)?.id ??
         result.outputs[0]?.id ??
         "";
 
       setDraft((current) => ({
         ...current,
-        outputId: defaultOutputId,
+        outputId: current.outputId || defaultOutputId,
       }));
-
-      if (requestedOutputId) {
-        setFormOpen(true);
-      }
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Unable to load projects.",
@@ -182,43 +210,6 @@ const [districtSearch, setDistrictSearch] = useState("");
       setLoading(false);
     }
   }, []);
-
-  function toggleDistrict(districtId: string) {
-  setDraft((current) => ({
-    ...current,
-    districtIds: current.districtIds.includes(districtId)
-      ? current.districtIds.filter((id) => id !== districtId)
-      : [...current.districtIds, districtId],
-  }));
-}
-
-function selectProvinceDistricts(province: ProvinceOption) {
-  const provinceDistrictIds = province.districts
-    .filter((district) =>
-      district.name.toLowerCase().includes(districtSearch.toLowerCase()),
-    )
-    .map((district) => district.id);
-
-  setDraft((current) => {
-    const allSelected = provinceDistrictIds.every((id) =>
-      current.districtIds.includes(id),
-    );
-
-    return {
-      ...current,
-      districtIds: allSelected
-        ? current.districtIds.filter(
-            (id) => !provinceDistrictIds.includes(id),
-          )
-        : [
-            ...new Set([
-              ...current.districtIds,
-              ...provinceDistrictIds,
-            ]),
-          ],
-    };
-  });
-}
 
   useEffect(() => {
     void loadProjects();
@@ -239,6 +230,7 @@ function selectProvinceDistricts(province: ProvinceOption) {
       ...emptyDraft,
       outputId: outputs[0]?.id ?? "",
     });
+
     setFormOpen(true);
     setError("");
     setNotice("");
@@ -249,8 +241,80 @@ function selectProvinceDistricts(province: ProvinceOption) {
     setDraft(emptyDraft);
   }
 
+  function updateProvinces(ids: string[]) {
+    const validDistrictIds = new Set(
+      provinces
+        .filter((province) => ids.includes(province.id))
+        .flatMap((province) =>
+          province.districts.map((district) => district.id),
+        ),
+    );
+
+    setDraft((current) => ({
+      ...current,
+      provinceIds: ids,
+      districtIds: current.districtIds.filter((id) =>
+        validDistrictIds.has(id),
+      ),
+    }));
+  }
+
   async function createProject(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    const selectedProvinceIds = new Set(draft.provinceIds);
+
+    const validDistrictIds = new Set(
+      provinces
+        .filter((province) => selectedProvinceIds.has(province.id))
+        .flatMap((province) =>
+          province.districts.map((district) => district.id),
+        ),
+    );
+
+    const districtIds = [...new Set(draft.districtIds)];
+
+    if (draft.provinceIds.length === 0) {
+      setError("Select at least one project province.");
+      return;
+    }
+
+    if (districtIds.length === 0) {
+      setError("Select at least one project district.");
+      return;
+    }
+
+    if (districtIds.some((id) => !validDistrictIds.has(id))) {
+      setError(
+        "One or more selected districts do not belong to your selected provinces.",
+      );
+      return;
+    }
+
+    if (draft.endDate && !draft.startDate) {
+      setError("Select a start date before setting an end date.");
+      return;
+    }
+
+    if (
+      draft.startDate &&
+      draft.endDate &&
+      draft.endDate < draft.startDate
+    ) {
+      setError("The end date cannot be before the start date.");
+      return;
+    }
+
+    if (
+      draft.budgetAmount.trim() &&
+      (
+        !Number.isFinite(Number(draft.budgetAmount)) ||
+        Number(draft.budgetAmount) < 0
+      )
+    ) {
+      setError("Enter a valid non-negative budget amount.");
+      return;
+    }
 
     setSaving(true);
     setError("");
@@ -262,22 +326,30 @@ function selectProvinceDistricts(province: ProvinceOption) {
         headers: {
           "Content-Type": "application/json",
         },
-       body: JSON.stringify({
-  ...draft,
-  code: draft.code.trim() || null,
-  description: draft.description.trim() || null,
-  startDate: draft.startDate || null,
-  endDate: draft.endDate || null,
-}),
+        body: JSON.stringify({
+          outputId: draft.outputId,
+          name: draft.name.trim(),
+          description: draft.description.trim() || null,
+          startDate: draft.startDate || null,
+          endDate: draft.endDate || null,
+          budgetAmount: draft.budgetAmount.trim() || null,
+          budgetCurrency: draft.budgetCurrency,
+          districtIds,
+        }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Unable to create project.");
+        throw new Error(
+          data.error || "Unable to create the project.",
+        );
       }
 
-      setNotice("Project created successfully.");
+      setNotice(
+        `Project created successfully. Generated code: ${data.project.code}`,
+      );
+
       setFormOpen(false);
       setDraft(emptyDraft);
 
@@ -295,12 +367,8 @@ function selectProvinceDistricts(province: ProvinceOption) {
     <div className="dashboard-content planning-page">
       <section className="page-heading">
         <div>
-          <div className="eyebrow">
-            Workspace / Project Delivery
-          </div>
-
+          <div className="eyebrow">Workspace / Project Delivery</div>
           <h1 className="page-title">Projects</h1>
-
           <p className="page-description">
             Organize implementation projects under the outputs they
             contribute to.
@@ -326,7 +394,7 @@ function selectProvinceDistricts(province: ProvinceOption) {
               disabled={outputs.length === 0}
               title={
                 outputs.length === 0
-                  ? "Create an output before creating a project."
+                  ? "You need an active Output you can lead first."
                   : undefined
               }
             >
@@ -351,20 +419,18 @@ function selectProvinceDistricts(province: ProvinceOption) {
 
       {canManage && outputs.length === 0 && !loading && (
         <div className="planning-message planning-message-info">
-          A project must contribute to an output. Create an organizational
-          priority and at least one output first.{" "}
+          There are no active Outputs available for project creation. Create
+          an Output or assign yourself as its Lead first.{" "}
           <Link href="/strategy" className="text-link">
-            Open Priorities & Outputs
-            <ArrowRight size={12} />
+            Open Priorities & Outputs <ArrowRight size={12} />
           </Link>
         </div>
       )}
 
       {!canManage && !loading && (
         <div className="planning-message planning-message-info">
-          Project creation is currently restricted to organization
-          administrators. Output-level lead permissions are part of the
-          upcoming access-control batch.
+          You can view projects within your assigned Outputs. Project creation
+          is available to Admins and assigned Output Leads.
         </div>
       )}
 
@@ -374,7 +440,8 @@ function selectProvinceDistricts(province: ProvinceOption) {
             <div>
               <h2 className="card-title">Create project</h2>
               <p className="card-subtitle">
-                Connect this project to the output it will help deliver.
+                Define its strategic connection, budget, dates and geographic
+                coverage.
               </p>
             </div>
           </div>
@@ -382,7 +449,7 @@ function selectProvinceDistricts(province: ProvinceOption) {
           <form className="planning-form" onSubmit={createProject}>
             <div className="planning-form-grid">
               <label className="planning-field planning-field-wide">
-                <span>Contributing output</span>
+                <span>Contributing Output</span>
                 <select
                   value={draft.outputId}
                   onChange={(event) =>
@@ -390,8 +457,7 @@ function selectProvinceDistricts(province: ProvinceOption) {
                   }
                   required
                 >
-                  <option value="">Select an output</option>
-
+                  <option value="">Select an Output</option>
                   {outputs.map((output) => (
                     <option key={output.id} value={output.id}>
                       {output.priority.title} — {output.title}
@@ -414,17 +480,16 @@ function selectProvinceDistricts(province: ProvinceOption) {
                 />
               </label>
 
-              <label className="planning-field">
-                <span>Project code (optional)</span>
-                <input
-                  value={draft.code}
-                  onChange={(event) =>
-                    updateDraft("code", event.target.value)
-                  }
-                  placeholder="e.g. PRJ-2027-001"
-                  maxLength={50}
-                />
-              </label>
+              <div className="planning-field">
+                <span>Generated project code</span>
+                <div className="project-code-preview">
+                  {previewCode(draft.name)}
+                </div>
+                <p className="planning-field-hint">
+                  Generated automatically when the project is saved. A
+                  number is added if the code already exists.
+                </p>
+              </div>
 
               <label className="planning-field planning-field-wide">
                 <span>Description</span>
@@ -439,114 +504,54 @@ function selectProvinceDistricts(province: ProvinceOption) {
                 />
               </label>
 
-              <div className="planning-field planning-field-wide">
-  <span>Project coverage districts</span>
-
-  <p className="planning-field-hint">
-    Select every district where this project will operate.
-  </p>
-
-  <input
-    type="search"
-    value={districtSearch}
-    onChange={(event) => setDistrictSearch(event.target.value)}
-    placeholder="Search districts..."
-    aria-label="Search districts"
-  />
-
-  <div className="project-district-summary">
-    <strong>{draft.districtIds.length} selected</strong>
-
-    {draft.districtIds.length > 0 && (
-      <button
-        type="button"
-        className="text-link"
-        onClick={() =>
-          setDraft((current) => ({
-            ...current,
-            districtIds: [],
-          }))
-        }
-      >
-        Clear selection
-      </button>
-    )}
-  </div>
-
-  <div className="project-district-list">
-    {provinces.map((province) => {
-      const visibleDistricts = province.districts.filter((district) =>
-        district.name
-          .toLowerCase()
-          .includes(districtSearch.trim().toLowerCase()),
-      );
-
-      if (visibleDistricts.length === 0) return null;
-
-      const allSelected = visibleDistricts.every((district) =>
-        draft.districtIds.includes(district.id),
-      );
-
-      return (
-        <section
-          className="project-district-province"
-          key={province.id}
-        >
-          <div className="project-district-province-heading">
-            <strong>{province.name}</strong>
-
-            <button
-              type="button"
-              className="text-link"
-              onClick={() => selectProvinceDistricts(province)}
-            >
-              {allSelected ? "Deselect visible" : "Select visible"}
-            </button>
-          </div>
-
-          <div className="project-district-options">
-            {visibleDistricts.map((district) => (
-              <label
-                className="project-district-option"
-                key={district.id}
-              >
+              <label className="planning-field">
+                <span>Budget amount</span>
                 <input
-                  type="checkbox"
-                  checked={draft.districtIds.includes(district.id)}
-                  onChange={() => toggleDistrict(district.id)}
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={draft.budgetAmount}
+                  onChange={(event) =>
+                    updateDraft("budgetAmount", event.target.value)
+                  }
+                  placeholder="e.g. 250000"
                 />
-
-                <span>{district.name}</span>
               </label>
-            ))}
-          </div>
-        </section>
-      );
-    })}
 
-    {provinces.every((province) =>
-      province.districts.every(
-        (district) =>
-          !district.name
-            .toLowerCase()
-            .includes(districtSearch.trim().toLowerCase()),
-      ),
-    ) && (
-      <p className="planning-field-hint">
-        No matching districts found.
-      </p>
-    )}
-  </div>
-</div>
+              <label className="planning-field">
+                <span>Budget currency</span>
+                <select
+                  value={draft.budgetCurrency}
+                  onChange={(event) =>
+                    updateDraft(
+                      "budgetCurrency",
+                      event.target.value as ProjectDraft["budgetCurrency"],
+                    )
+                  }
+                >
+                  <option value="NPR">NPR — Nepalese Rupee</option>
+                  <option value="USD">USD — US Dollar</option>
+                  <option value="INR">INR — Indian Rupee</option>
+                </select>
+              </label>
 
               <label className="planning-field">
                 <span>Start date</span>
                 <input
                   type="date"
                   value={draft.startDate}
-                  onChange={(event) =>
-                    updateDraft("startDate", event.target.value)
-                  }
+                  onChange={(event) => {
+                    const startDate = event.target.value;
+
+                    setDraft((current) => ({
+                      ...current,
+                      startDate,
+                      endDate:
+                        current.endDate && current.endDate < startDate
+                          ? ""
+                          : current.endDate,
+                    }));
+                  }}
                 />
               </label>
 
@@ -555,11 +560,30 @@ function selectProvinceDistricts(province: ProvinceOption) {
                 <input
                   type="date"
                   value={draft.endDate}
+                  min={draft.startDate || undefined}
+                  disabled={!draft.startDate}
                   onChange={(event) =>
                     updateDraft("endDate", event.target.value)
                   }
                 />
+                {!draft.startDate && (
+                  <p className="planning-field-hint">
+                    Select the start date first.
+                  </p>
+                )}
               </label>
+
+              <div className="planning-field planning-field-wide">
+                <ProjectLocationSelector
+                  provinces={provinces}
+                  selectedProvinceIds={draft.provinceIds}
+                  selectedDistrictIds={draft.districtIds}
+                  onProvincesChange={updateProvinces}
+                  onDistrictsChange={(ids) =>
+                    updateDraft("districtIds", ids)
+                  }
+                />
+              </div>
             </div>
 
             <div className="planning-form-actions">
@@ -576,11 +600,12 @@ function selectProvinceDistricts(province: ProvinceOption) {
                 type="submit"
                 className="button-primary"
                 disabled={
-  saving ||
-  !draft.name.trim() ||
-  !draft.outputId ||
-  draft.districtIds.length === 0
-}
+                  saving ||
+                  !draft.name.trim() ||
+                  !draft.outputId ||
+                  draft.provinceIds.length === 0 ||
+                  draft.districtIds.length === 0
+                }
               >
                 {saving ? (
                   <LoaderCircle size={15} className="button-spinner" />
@@ -597,13 +622,10 @@ function selectProvinceDistricts(province: ProvinceOption) {
       <section className="planning-list-section">
         <div className="planning-list-heading">
           <div>
-            <h2>Organization projects</h2>
-            <p>Each project is connected to one strategic output.</p>
+            <h2>Projects</h2>
+            <p>Projects connected to your accessible Outputs.</p>
           </div>
-
-          <span className="planning-count">
-            {projects.length} total
-          </span>
+          <span className="planning-count">{projects.length} total</span>
         </div>
 
         {loading ? (
@@ -616,12 +638,10 @@ function selectProvinceDistricts(province: ProvinceOption) {
             <div className="planning-empty-icon">
               <FolderKanban size={24} />
             </div>
-
-            <h3>No projects created yet</h3>
-
+            <h3>No projects found</h3>
             <p>
-              Start by defining a project that contributes to an
-              organizational output.
+              Projects will appear here once they have been created under an
+              Output you can access.
             </p>
 
             {canManage && outputs.length > 0 && (
@@ -641,13 +661,12 @@ function selectProvinceDistricts(province: ProvinceOption) {
               <article className="planning-record-card" key={project.id}>
                 <div className="planning-record-main">
                   <div className="planning-record-meta">
-                    <span className={`planning-status ${statusClass(project.status)}`}>
+                    <span
+                      className={`planning-status ${statusClass(project.status)}`}
+                    >
                       {statusLabel(project.status)}
                     </span>
-
-                    <span>
-                      {project.code || "No project code"}
-                    </span>
+                    <span>{project.code || "No project code"}</span>
                   </div>
 
                   <h3 className="planning-record-title">
@@ -660,52 +679,59 @@ function selectProvinceDistricts(province: ProvinceOption) {
                     </p>
                   )}
 
-                
-<div className="planning-record-details">
-  <span>
-    <strong>Output:</strong> {project.output.title}
-  </span>
-  <span>
-    <strong>Priority:</strong> {project.output.priority.title}
-  </span>
-  <span>
-    <strong>Activities:</strong> {project._count.activities}
-  </span>
-  <span>
-    <strong>Dates:</strong> {formatDate(project.startDate)} –{" "}
-    {formatDate(project.endDate)}
-  </span>
-<span>
-  <strong>Coverage:</strong>{" "}
-  {project.districts.length > 0
-    ? project.districts
-        .map((item) => item.district.name)
-        .join(", ")
-    : "No districts assigned"}
-</span>
-</div>
-
+                  <div className="planning-record-details">
+                    <span>
+                      <strong>Output:</strong> {project.output.title}
+                    </span>
+                    <span>
+                      <strong>Priority:</strong>{" "}
+                      {project.output.priority.title}
+                    </span>
+                    <span>
+                      <strong>Activities:</strong>{" "}
+                      {project._count.activities}
+                    </span>
+                    <span>
+                      <strong>Dates:</strong>{" "}
+                      {formatDate(project.startDate)} –{" "}
+                      {formatDate(project.endDate)}
+                    </span>
+                    <span>
+                      <strong>Budget:</strong>{" "}
+                      {formatMoney(
+                        project.budgetAmount,
+                        project.budgetCurrency,
+                      )}
+                    </span>
+                    <span>
+                      <strong>Coverage:</strong>{" "}
+                      {project.districts.length > 0
+                        ? project.districts
+                            .map(
+                              (item) =>
+                                `${item.district.province.name} / ${item.district.name}`,
+                            )
+                            .join(", ")
+                        : "No districts assigned"}
+                    </span>
+                  </div>
                 </div>
 
-                
-<div className="planning-record-actions">
-  <Link
-    href={`/projects/${encodeURIComponent(project.id)}`}
-    className="button-primary"
-  >
-    Overview
-    <ArrowRight size={14} />
-  </Link>
+                <div className="planning-record-actions">
+                  <Link
+                    href={`/projects/${encodeURIComponent(project.id)}`}
+                    className="button-primary"
+                  >
+                    Overview <ArrowRight size={14} />
+                  </Link>
 
-  <Link
-    href={`/activities?projectId=${encodeURIComponent(project.id)}`}
-    className="button-secondary"
-  >
-    Activities
-    <ArrowRight size={14} />
-  </Link>
-</div>
-
+                  <Link
+                    href={`/activities?projectId=${encodeURIComponent(project.id)}`}
+                    className="button-secondary"
+                  >
+                    Activities <ArrowRight size={14} />
+                  </Link>
+                </div>
               </article>
             ))}
           </div>

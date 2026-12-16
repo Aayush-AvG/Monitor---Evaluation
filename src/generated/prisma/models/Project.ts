@@ -20,8 +20,18 @@ export type ProjectModel = runtime.Types.Result.DefaultSelection<Prisma.$Project
 
 export type AggregateProject = {
   _count: ProjectCountAggregateOutputType | null
+  _avg: ProjectAvgAggregateOutputType | null
+  _sum: ProjectSumAggregateOutputType | null
   _min: ProjectMinAggregateOutputType | null
   _max: ProjectMaxAggregateOutputType | null
+}
+
+export type ProjectAvgAggregateOutputType = {
+  budgetAmount: runtime.Decimal | null
+}
+
+export type ProjectSumAggregateOutputType = {
+  budgetAmount: runtime.Decimal | null
 }
 
 export type ProjectMinAggregateOutputType = {
@@ -31,6 +41,8 @@ export type ProjectMinAggregateOutputType = {
   name: string | null
   code: string | null
   description: string | null
+  budgetAmount: runtime.Decimal | null
+  budgetCurrency: string | null
   status: $Enums.ProjectStatus | null
   startDate: Date | null
   endDate: Date | null
@@ -47,6 +59,8 @@ export type ProjectMaxAggregateOutputType = {
   name: string | null
   code: string | null
   description: string | null
+  budgetAmount: runtime.Decimal | null
+  budgetCurrency: string | null
   status: $Enums.ProjectStatus | null
   startDate: Date | null
   endDate: Date | null
@@ -63,6 +77,8 @@ export type ProjectCountAggregateOutputType = {
   name: number
   code: number
   description: number
+  budgetAmount: number
+  budgetCurrency: number
   status: number
   startDate: number
   endDate: number
@@ -74,6 +90,14 @@ export type ProjectCountAggregateOutputType = {
 }
 
 
+export type ProjectAvgAggregateInputType = {
+  budgetAmount?: true
+}
+
+export type ProjectSumAggregateInputType = {
+  budgetAmount?: true
+}
+
 export type ProjectMinAggregateInputType = {
   id?: true
   organizationId?: true
@@ -81,6 +105,8 @@ export type ProjectMinAggregateInputType = {
   name?: true
   code?: true
   description?: true
+  budgetAmount?: true
+  budgetCurrency?: true
   status?: true
   startDate?: true
   endDate?: true
@@ -97,6 +123,8 @@ export type ProjectMaxAggregateInputType = {
   name?: true
   code?: true
   description?: true
+  budgetAmount?: true
+  budgetCurrency?: true
   status?: true
   startDate?: true
   endDate?: true
@@ -113,6 +141,8 @@ export type ProjectCountAggregateInputType = {
   name?: true
   code?: true
   description?: true
+  budgetAmount?: true
+  budgetCurrency?: true
   status?: true
   startDate?: true
   endDate?: true
@@ -161,6 +191,18 @@ export type ProjectAggregateArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ProjectAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ProjectSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ProjectMinAggregateInputType
@@ -191,6 +233,8 @@ export type ProjectGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   _count?: ProjectCountAggregateInputType | true
+  _avg?: ProjectAvgAggregateInputType
+  _sum?: ProjectSumAggregateInputType
   _min?: ProjectMinAggregateInputType
   _max?: ProjectMaxAggregateInputType
 }
@@ -202,6 +246,8 @@ export type ProjectGroupByOutputType = {
   name: string
   code: string | null
   description: string | null
+  budgetAmount: runtime.Decimal | null
+  budgetCurrency: string
   status: $Enums.ProjectStatus
   startDate: Date | null
   endDate: Date | null
@@ -210,6 +256,8 @@ export type ProjectGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   _count: ProjectCountAggregateOutputType | null
+  _avg: ProjectAvgAggregateOutputType | null
+  _sum: ProjectSumAggregateOutputType | null
   _min: ProjectMinAggregateOutputType | null
   _max: ProjectMaxAggregateOutputType | null
 }
@@ -239,6 +287,8 @@ export type ProjectWhereInput = {
   name?: Prisma.StringFilter<"Project"> | string
   code?: Prisma.StringNullableFilter<"Project"> | string | null
   description?: Prisma.StringNullableFilter<"Project"> | string | null
+  budgetAmount?: Prisma.DecimalNullableFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFilter<"Project"> | string
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
   startDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
@@ -264,6 +314,8 @@ export type ProjectOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  budgetAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  budgetCurrency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   startDate?: Prisma.SortOrderInput | Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -284,6 +336,7 @@ export type ProjectOrderByWithRelationInput = {
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  organizationId_code?: Prisma.ProjectOrganizationIdCodeCompoundUniqueInput
   id_organizationId?: Prisma.ProjectIdOrganizationIdCompoundUniqueInput
   AND?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   OR?: Prisma.ProjectWhereInput[]
@@ -293,6 +346,8 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Project"> | string
   code?: Prisma.StringNullableFilter<"Project"> | string | null
   description?: Prisma.StringNullableFilter<"Project"> | string | null
+  budgetAmount?: Prisma.DecimalNullableFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFilter<"Project"> | string
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
   startDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
@@ -309,7 +364,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   activities?: Prisma.ActivityListRelationFilter
   timeEntries?: Prisma.TimeEntryListRelationFilter
   reports?: Prisma.ProjectReportListRelationFilter
-}, "id" | "id_organizationId">
+}, "id" | "organizationId_code" | "id_organizationId">
 
 export type ProjectOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -318,6 +373,8 @@ export type ProjectOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  budgetAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  budgetCurrency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   startDate?: Prisma.SortOrderInput | Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -326,8 +383,10 @@ export type ProjectOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProjectCountOrderByAggregateInput
+  _avg?: Prisma.ProjectAvgOrderByAggregateInput
   _max?: Prisma.ProjectMaxOrderByAggregateInput
   _min?: Prisma.ProjectMinOrderByAggregateInput
+  _sum?: Prisma.ProjectSumOrderByAggregateInput
 }
 
 export type ProjectScalarWhereWithAggregatesInput = {
@@ -340,6 +399,8 @@ export type ProjectScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Project"> | string
   code?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  budgetAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringWithAggregatesFilter<"Project"> | string
   status?: Prisma.EnumProjectStatusWithAggregatesFilter<"Project"> | $Enums.ProjectStatus
   startDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
   endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
@@ -354,6 +415,8 @@ export type ProjectCreateInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -378,6 +441,8 @@ export type ProjectUncheckedCreateInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -398,6 +463,8 @@ export type ProjectUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -422,6 +489,8 @@ export type ProjectUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -444,6 +513,8 @@ export type ProjectCreateManyInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -458,6 +529,8 @@ export type ProjectUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -473,6 +546,8 @@ export type ProjectUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -497,6 +572,11 @@ export type ProjectScalarRelationFilter = {
   isNot?: Prisma.ProjectWhereInput
 }
 
+export type ProjectOrganizationIdCodeCompoundUniqueInput = {
+  organizationId: string
+  code: string
+}
+
 export type ProjectIdOrganizationIdCompoundUniqueInput = {
   id: string
   organizationId: string
@@ -509,6 +589,8 @@ export type ProjectCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  budgetAmount?: Prisma.SortOrder
+  budgetCurrency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
@@ -518,6 +600,10 @@ export type ProjectCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type ProjectAvgOrderByAggregateInput = {
+  budgetAmount?: Prisma.SortOrder
+}
+
 export type ProjectMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
@@ -525,6 +611,8 @@ export type ProjectMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  budgetAmount?: Prisma.SortOrder
+  budgetCurrency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
@@ -541,6 +629,8 @@ export type ProjectMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  budgetAmount?: Prisma.SortOrder
+  budgetCurrency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
@@ -548,6 +638,10 @@ export type ProjectMinOrderByAggregateInput = {
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ProjectSumOrderByAggregateInput = {
+  budgetAmount?: Prisma.SortOrder
 }
 
 export type ProjectCreateNestedManyWithoutOrganizationInput = {
@@ -769,6 +863,8 @@ export type ProjectCreateWithoutOrganizationInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -791,6 +887,8 @@ export type ProjectUncheckedCreateWithoutOrganizationInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -842,6 +940,8 @@ export type ProjectScalarWhereInput = {
   name?: Prisma.StringFilter<"Project"> | string
   code?: Prisma.StringNullableFilter<"Project"> | string | null
   description?: Prisma.StringNullableFilter<"Project"> | string | null
+  budgetAmount?: Prisma.DecimalNullableFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFilter<"Project"> | string
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
   startDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
@@ -856,6 +956,8 @@ export type ProjectCreateWithoutCreatorInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -879,6 +981,8 @@ export type ProjectUncheckedCreateWithoutCreatorInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -924,6 +1028,8 @@ export type ProjectCreateWithoutOutputInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -945,6 +1051,8 @@ export type ProjectUncheckedCreateWithoutOutputInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -991,6 +1099,8 @@ export type ProjectCreateWithoutDistrictsInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1014,6 +1124,8 @@ export type ProjectUncheckedCreateWithoutDistrictsInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1049,6 +1161,8 @@ export type ProjectUpdateWithoutDistrictsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1072,6 +1186,8 @@ export type ProjectUncheckedUpdateWithoutDistrictsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1091,6 +1207,8 @@ export type ProjectCreateWithoutActivitiesInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1114,6 +1232,8 @@ export type ProjectUncheckedCreateWithoutActivitiesInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1149,6 +1269,8 @@ export type ProjectUpdateWithoutActivitiesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1172,6 +1294,8 @@ export type ProjectUncheckedUpdateWithoutActivitiesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1191,6 +1315,8 @@ export type ProjectCreateWithoutMembershipsInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1214,6 +1340,8 @@ export type ProjectUncheckedCreateWithoutMembershipsInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1249,6 +1377,8 @@ export type ProjectUpdateWithoutMembershipsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1272,6 +1402,8 @@ export type ProjectUncheckedUpdateWithoutMembershipsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1291,6 +1423,8 @@ export type ProjectCreateWithoutTeamsInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1314,6 +1448,8 @@ export type ProjectUncheckedCreateWithoutTeamsInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1349,6 +1485,8 @@ export type ProjectUpdateWithoutTeamsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1372,6 +1510,8 @@ export type ProjectUncheckedUpdateWithoutTeamsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1391,6 +1531,8 @@ export type ProjectCreateWithoutTimeEntriesInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1414,6 +1556,8 @@ export type ProjectUncheckedCreateWithoutTimeEntriesInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1449,6 +1593,8 @@ export type ProjectUpdateWithoutTimeEntriesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1472,6 +1618,8 @@ export type ProjectUncheckedUpdateWithoutTimeEntriesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1491,6 +1639,8 @@ export type ProjectCreateWithoutReportsInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1514,6 +1664,8 @@ export type ProjectUncheckedCreateWithoutReportsInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1549,6 +1701,8 @@ export type ProjectUpdateWithoutReportsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1572,6 +1726,8 @@ export type ProjectUncheckedUpdateWithoutReportsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1592,6 +1748,8 @@ export type ProjectCreateManyOrganizationInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1606,6 +1764,8 @@ export type ProjectUpdateWithoutOrganizationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1628,6 +1788,8 @@ export type ProjectUncheckedUpdateWithoutOrganizationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1649,6 +1811,8 @@ export type ProjectUncheckedUpdateManyWithoutOrganizationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1665,6 +1829,8 @@ export type ProjectCreateManyCreatorInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1678,6 +1844,8 @@ export type ProjectUpdateWithoutCreatorInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1701,6 +1869,8 @@ export type ProjectUncheckedUpdateWithoutCreatorInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1722,6 +1892,8 @@ export type ProjectUncheckedUpdateManyWithoutCreatorInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1735,6 +1907,8 @@ export type ProjectCreateManyOutputInput = {
   name: string
   code?: string | null
   description?: string | null
+  budgetAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
   status?: $Enums.ProjectStatus
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1749,6 +1923,8 @@ export type ProjectUpdateWithoutOutputInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1770,6 +1946,8 @@ export type ProjectUncheckedUpdateWithoutOutputInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1790,6 +1968,8 @@ export type ProjectUncheckedUpdateManyWithoutOutputInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1882,6 +2062,8 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name?: boolean
   code?: boolean
   description?: boolean
+  budgetAmount?: boolean
+  budgetCurrency?: boolean
   status?: boolean
   startDate?: boolean
   endDate?: boolean
@@ -1908,6 +2090,8 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   code?: boolean
   description?: boolean
+  budgetAmount?: boolean
+  budgetCurrency?: boolean
   status?: boolean
   startDate?: boolean
   endDate?: boolean
@@ -1927,6 +2111,8 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   code?: boolean
   description?: boolean
+  budgetAmount?: boolean
+  budgetCurrency?: boolean
   status?: boolean
   startDate?: boolean
   endDate?: boolean
@@ -1946,6 +2132,8 @@ export type ProjectSelectScalar = {
   name?: boolean
   code?: boolean
   description?: boolean
+  budgetAmount?: boolean
+  budgetCurrency?: boolean
   status?: boolean
   startDate?: boolean
   endDate?: boolean
@@ -1955,7 +2143,7 @@ export type ProjectSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "outputId" | "name" | "code" | "description" | "status" | "startDate" | "endDate" | "archivedAt" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "outputId" | "name" | "code" | "description" | "budgetAmount" | "budgetCurrency" | "status" | "startDate" | "endDate" | "archivedAt" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   output?: boolean | Prisma.OutputDefaultArgs<ExtArgs>
@@ -1999,6 +2187,8 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     name: string
     code: string | null
     description: string | null
+    budgetAmount: runtime.Decimal | null
+    budgetCurrency: string
     status: $Enums.ProjectStatus
     startDate: Date | null
     endDate: Date | null
@@ -2444,6 +2634,8 @@ export interface ProjectFieldRefs {
   readonly name: Prisma.FieldRef<"Project", 'String'>
   readonly code: Prisma.FieldRef<"Project", 'String'>
   readonly description: Prisma.FieldRef<"Project", 'String'>
+  readonly budgetAmount: Prisma.FieldRef<"Project", 'Decimal'>
+  readonly budgetCurrency: Prisma.FieldRef<"Project", 'String'>
   readonly status: Prisma.FieldRef<"Project", 'ProjectStatus'>
   readonly startDate: Prisma.FieldRef<"Project", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"Project", 'DateTime'>

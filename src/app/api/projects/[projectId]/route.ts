@@ -45,6 +45,7 @@ export async function GET(
         id: projectId,
         organizationId: access.organizationId,
         archivedAt: null,
+        
       },
       select: {
         id: true,
@@ -56,6 +57,8 @@ export async function GET(
         endDate: true,
         createdAt: true,
         updatedAt: true,
+         budgetAmount: true,
+        budgetCurrency: true,
         output: {
           select: {
             id: true,
@@ -64,6 +67,7 @@ export async function GET(
               select: {
                 id: true,
                 title: true,
+                
               },
             },
           },
@@ -205,11 +209,13 @@ export async function PATCH(
       id: projectId,
       organizationId: access.organizationId,
       archivedAt: null,
+             
     },
     select: {
       id: true,
       name: true,
       status: true,
+    
     },
   });
 

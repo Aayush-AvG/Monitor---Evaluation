@@ -314,6 +314,8 @@ export const ProjectScalarFieldEnum = {
   name: 'name',
   code: 'code',
   description: 'description',
+  budgetAmount: 'budgetAmount',
+  budgetCurrency: 'budgetCurrency',
   status: 'status',
   startDate: 'startDate',
   endDate: 'endDate',

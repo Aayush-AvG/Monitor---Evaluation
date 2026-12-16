@@ -143,7 +143,8 @@ async function seedGeography() {
     );
   }
 
-  await prisma.$transaction(async (tx) => {
+  await prisma.$transaction(
+  async (tx) => {
     for (const item of geography) {
       const province = await tx.province.upsert({
         where: {
@@ -181,7 +182,12 @@ async function seedGeography() {
         });
       }
     }
-  });
+      },
+  {
+    maxWait: 10_000,
+    timeout: 60_000,
+  },
+);
 
   const [provinceCount, districtCount] = await Promise.all([
     prisma.province.count(),
