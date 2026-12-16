@@ -609,9 +609,11 @@ export function ActivitiesWorkspace() {
                     <span>{activity.project.name}</span>
                   </div>
 
-                  <h3 className="planning-record-title">
-                    {activity.title}
-                  </h3>
+                 <h3 className="planning-record-title">
+  <Link href={`/activities/${activity.id}`}>
+    {activity.title}
+  </Link>
+</h3>
 
                   {activity.description && (
                     <p className="planning-record-description">
