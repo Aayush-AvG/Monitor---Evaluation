@@ -75,18 +75,19 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const activityScope = access.isAdmin
-    ? {}
-    : requestedView === "team"
-      ? {
-          OR: [
-            { project: { outputId: { in: leadOutputIds } } },
-            { assignedToId: access.userId },
-          ],
-        }
-      : {
-          assignedToId: access.userId,
-        };
+  
+  const activityScope =
+    requestedView === "personal"
+      ? { assignedToId: access.userId }
+      : access.isAdmin
+        ? {}
+        : {
+            OR: [
+              { project: { outputId: { in: leadOutputIds } } },
+              { assignedToId: access.userId },
+            ],
+          };
+
 
   const activities = await prisma.activity.findMany({
     where: {
