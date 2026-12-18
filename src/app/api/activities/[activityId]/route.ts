@@ -6,6 +6,7 @@ import {
   getProjectAccess,
   getStrategyAccess,
 } from "@/lib/strategy/access";
+import { writeAuditLog } from "@/lib/audit/write-audit-log";
 
 const activityStatuses = [
   "NOT_STARTED",
@@ -24,6 +25,7 @@ const updateSchema = z.object({
   dueDate: z.string().date().nullable().optional(),
   estimatedMinutes: z.number().int().min(0).max(100000).nullable().optional(),
   progressNote: z.string().trim().min(1).max(2000).optional(),
+  expectedVersion: z.number().int().min(1),
 });
 
 type RouteContext = {
@@ -59,15 +61,19 @@ async function getAccessibleActivity(
           name: true,
           code: true,
           outputId: true,
-          output: {
-            select: {
-              id: true,
-              name: true,
-              priority: {
-                select: { id: true, name: true },
-              },
-            },
-          },
+          assignments: {
+  where: { removedAt: null },
+  select: { userId: true },
+},
+         output: {
+  select: {
+    id: true,
+    title: true,
+    priority: {
+      select: { id: true, title: true },
+    },
+  },
+},
         },
       },
       assignedTo: {
@@ -94,8 +100,14 @@ async function getAccessibleActivity(
     return { error: access.response };
   }
 
-  const isAssignedEmployee =
-    access.canWork && activity.assignedToId === access.userId;
+ const isAssignedEmployee =
+  access.canWork &&
+  (
+    activity.assignedToId === access.userId ||
+    activity.assignments.some(
+      (assignment) => assignment.userId === access.userId,
+    )
+  );
 
   if (!access.isAdmin && !access.canLead && !isAssignedEmployee) {
     return {
@@ -166,16 +178,33 @@ export async function PATCH(
   const { activity, access, isAssignedEmployee } = result;
   const canManage = access.isAdmin || access.canLead;
 
-  if (Object.keys(data).length === 0) {
+  const submittedChanges = Object.keys(data).filter(
+    (key) => key !== "expectedVersion",
+  );
+
+  if (submittedChanges.length === 0) {
     return NextResponse.json(
       { error: "No changes were provided." },
       { status: 400 },
     );
   }
 
+  if (activity.version !== data.expectedVersion) {
+    return NextResponse.json(
+      {
+        error: "This Activity has changed since you loaded it. Reload and try again.",
+        code: "VERSION_CONFLICT",
+        currentVersion: activity.version,
+      },
+      { status: 409 },
+    );
+  }
+
   if (!canManage) {
     const allowedKeys = ["status", "progressNote"];
-    const submittedKeys = Object.keys(data);
+    const submittedKeys = Object.keys(data).filter(
+      (key) => key !== "expectedVersion",
+    );
 
     if (
       !isAssignedEmployee ||
@@ -232,28 +261,28 @@ export async function PATCH(
     );
   }
 
-  if (canManage && data.assignedToId !== undefined && data.assignedToId) {
-    const employeeAssignment = await prisma.outputAssignment.findFirst({
-      where: {
-        organizationId: access.organizationId,
-        outputId: activity.project.outputId,
-        userId: data.assignedToId,
-        role: "EMPLOYEE",
-        revokedAt: null,
-        startAt: { lte: new Date() },
-        OR: [{ endAt: null }, { endAt: { gt: new Date() } }],
-        user: { accountStatus: "ACTIVE" },
-      },
-      select: { id: true },
-    });
 
-    if (!employeeAssignment) {
-      return NextResponse.json(
-        { error: "The selected person is not an active Employee assigned to this Output." },
-        { status: 400 },
-      );
-    }
+if (canManage && data.assignedToId !== undefined && data.assignedToId) {
+  const projectMember = await prisma.projectMember.findFirst({
+    where: {
+      projectId: activity.projectId,
+      leftAt: null,
+      userId: data.assignedToId,
+      user: { accountStatus: "ACTIVE" },
+    },
+    select: { id: true },
+  });
+
+  if (!projectMember) {
+    return NextResponse.json(
+      {
+        error: "The selected person is not an active member of this Project.",
+      },
+      { status: 400 },
+    );
   }
+}
+
 
   const updateData: {
     title?: string;
@@ -310,9 +339,21 @@ export async function PATCH(
   };
 
   const updated = await prisma.$transaction(async (tx) => {
-    const updatedActivity = await tx.activity.update({
+    const result = await tx.activity.updateMany({
+      where: {
+        id: activityId,
+        version: data.expectedVersion,
+      },
+      data: {
+        ...updateData,
+        version: { increment: 1 },
+      },
+    });
+
+    if (result.count === 0) return null;
+
+    const updatedActivity = await tx.activity.findUniqueOrThrow({
       where: { id: activityId },
-      data: updateData,
       include: {
         assignedTo: {
           select: { id: true, fullName: true, email: true },
@@ -331,24 +372,44 @@ export async function PATCH(
       startDate: updatedActivity.startDate?.toISOString() ?? null,
       dueDate: updatedActivity.dueDate?.toISOString() ?? null,
       estimatedMinutes: updatedActivity.estimatedMinutes,
+      version: updatedActivity.version,
       ...(data.progressNote ? { progressNote: data.progressNote } : {}),
     };
 
-    await tx.auditLog.create({
-      data: {
-        actorId: access.userId,
-        action: data.progressNote
-          ? "ACTIVITY_PROGRESS_UPDATED"
-          : "ACTIVITY_UPDATED",
-        entityType: "ACTIVITY",
-        entityId: activityId,
-        beforeData,
-        afterData,
-      },
-    });
+ await writeAuditLog(tx, {
+  actorId: access.userId,
+  actorRole: access.isAdmin
+    ? "ADMIN"
+    : access.membershipRole ?? "MEMBER",
+  action: data.progressNote
+    ? "ACTIVITY_PROGRESS_UPDATED"
+    : "ACTIVITY_UPDATED",
+  entityType: "ACTIVITY",
+  entityId: activityId,
+  scopeType: "PROJECT",
+  scopeId: activity.projectId,
+  beforeData: {
+    ...beforeData,
+    version: activity.version,
+  },
+  afterData: {
+    ...afterData,
+    version: updatedActivity.version,
+  },
+});
 
     return updatedActivity;
   });
+
+  if (!updated) {
+    return NextResponse.json(
+      {
+        error: "This Activity was updated by someone else. Reload and try again.",
+        code: "VERSION_CONFLICT",
+      },
+      { status: 409 },
+    );
+  }
 
   return NextResponse.json({ activity: updated });
 }

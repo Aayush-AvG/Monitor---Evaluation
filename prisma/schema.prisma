@@ -134,7 +134,9 @@ enum commentTarget {
 enum SyncStatus {
   PENDING
   PROCESSING
+  RETRYABLE
   COMPLETED
+  CONFLICT
   FAILED
 }
 
@@ -204,8 +206,7 @@ model User {
   email    String  @unique
   username String? @unique
 
-  // Better Auth's default name and image fields are mapped
-  // to fullName and avatarUrl in auth configuration.
+
   fullName  String
   avatarUrl String?
   phone     String?
@@ -286,6 +287,10 @@ model User {
   employmentRecords employmentRecord[]
   employmentActions employmentRecord[] @relation("employmentActionUser")
 
+  activityAssignmentsReceived ActivityAssignment[] @relation("ActivityAssignmentUser")
+activityAssignmentsCreated  ActivityAssignment[] @relation("ActivityAssignmentCreator")
+activityAssignmentsRemoved  ActivityAssignment[] @relation("ActivityAssignmentRemover")
+
   @@index([accountStatus])
   @@index([emailVerified])
   @@map("users")
@@ -294,6 +299,30 @@ model User {
 // ─────────────────────────────────────────────
 // BETTER AUTH — SESSION
 // ─────────────────────────────────────────────
+
+
+model ActivityAssignment {
+  id         String    @id @default(cuid())
+  activityId String
+  userId     String
+  isPrimary  Boolean   @default(false)
+
+  assignedAt   DateTime  @default(now())
+  assignedById String?
+  removedAt    DateTime?
+  removedById  String?
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  user     User     @relation("ActivityAssignmentUser", fields: [userId], references: [id], onDelete: Cascade)
+  assignedBy User?  @relation("ActivityAssignmentCreator", fields: [assignedById], references: [id], onDelete: SetNull)
+  removedBy  User?  @relation("ActivityAssignmentRemover", fields: [removedById], references: [id], onDelete: SetNull)
+
+  @@unique([activityId, userId])
+  @@index([userId, removedAt])
+  @@index([activityId, removedAt, isPrimary])
+  @@map("activity_assignments")
+}
+
 
 model Session {
   id        String   @id @default(cuid())
@@ -593,6 +622,7 @@ model Project {
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
+version Int @default(1)
   @@unique([organizationId, code])
   output  Output @relation(fields: [outputId, organizationId], references: [id, organizationId], onDelete: Restrict)
   creator User?  @relation("ProjectCreator", fields: [createdById], references: [id], onDelete: SetNull)
@@ -620,6 +650,8 @@ model Activity {
   assignedToId String?
   createdById  String?
 
+  assignments ActivityAssignment[]
+
   startDate   DateTime?
   dueDate     DateTime?
   completedAt DateTime?
@@ -636,11 +668,14 @@ model Activity {
 
   timeEntries TimeEntry[]
 
+version Int @default(1)
   @@index([projectId, status])
   @@index([assignedToId])
   @@index([createdById])
   @@map("activities")
 }
+
+
 
 // ─────────────────────────────────────────────
 // Assignments
@@ -693,6 +728,11 @@ model ProjectMember {
   project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+
+leftAt      DateTime?
+removedById String?
+
+@@index([projectId, leftAt, role])
   @@unique([projectId, userId])
   @@index([userId, role])
   @@map("project_members")
@@ -943,6 +983,11 @@ model AuditLog {
   afterData  Json?
   metadata   Json?
 
+  actorRole String?
+scopeType String?
+scopeId   String?
+reason    String?
+
   ipAddress String?
   userAgent String?
 
@@ -969,6 +1014,12 @@ model SyncMutation {
   operation  String
   payload    Json
 
+  expectedVersion Int?
+attempts        Int       @default(0)
+lastAttemptAt   DateTime?
+conflictData    Json?
+resultData      Json?
+
   status SyncStatus @default(PENDING)
 
   processedAt  DateTime?
@@ -979,6 +1030,7 @@ model SyncMutation {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+@@index([status, updatedAt])
   @@unique([userId, clientMutationId])
   @@index([userId, status, createdAt])
   @@map("sync_mutations")

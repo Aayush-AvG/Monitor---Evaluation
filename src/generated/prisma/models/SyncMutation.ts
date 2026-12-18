@@ -20,8 +20,20 @@ export type SyncMutationModel = runtime.Types.Result.DefaultSelection<Prisma.$Sy
 
 export type AggregateSyncMutation = {
   _count: SyncMutationCountAggregateOutputType | null
+  _avg: SyncMutationAvgAggregateOutputType | null
+  _sum: SyncMutationSumAggregateOutputType | null
   _min: SyncMutationMinAggregateOutputType | null
   _max: SyncMutationMaxAggregateOutputType | null
+}
+
+export type SyncMutationAvgAggregateOutputType = {
+  expectedVersion: number | null
+  attempts: number | null
+}
+
+export type SyncMutationSumAggregateOutputType = {
+  expectedVersion: number | null
+  attempts: number | null
 }
 
 export type SyncMutationMinAggregateOutputType = {
@@ -31,6 +43,9 @@ export type SyncMutationMinAggregateOutputType = {
   entityType: string | null
   entityId: string | null
   operation: string | null
+  expectedVersion: number | null
+  attempts: number | null
+  lastAttemptAt: Date | null
   status: $Enums.SyncStatus | null
   processedAt: Date | null
   errorMessage: string | null
@@ -45,6 +60,9 @@ export type SyncMutationMaxAggregateOutputType = {
   entityType: string | null
   entityId: string | null
   operation: string | null
+  expectedVersion: number | null
+  attempts: number | null
+  lastAttemptAt: Date | null
   status: $Enums.SyncStatus | null
   processedAt: Date | null
   errorMessage: string | null
@@ -60,6 +78,11 @@ export type SyncMutationCountAggregateOutputType = {
   entityId: number
   operation: number
   payload: number
+  expectedVersion: number
+  attempts: number
+  lastAttemptAt: number
+  conflictData: number
+  resultData: number
   status: number
   processedAt: number
   errorMessage: number
@@ -69,6 +92,16 @@ export type SyncMutationCountAggregateOutputType = {
 }
 
 
+export type SyncMutationAvgAggregateInputType = {
+  expectedVersion?: true
+  attempts?: true
+}
+
+export type SyncMutationSumAggregateInputType = {
+  expectedVersion?: true
+  attempts?: true
+}
+
 export type SyncMutationMinAggregateInputType = {
   id?: true
   userId?: true
@@ -76,6 +109,9 @@ export type SyncMutationMinAggregateInputType = {
   entityType?: true
   entityId?: true
   operation?: true
+  expectedVersion?: true
+  attempts?: true
+  lastAttemptAt?: true
   status?: true
   processedAt?: true
   errorMessage?: true
@@ -90,6 +126,9 @@ export type SyncMutationMaxAggregateInputType = {
   entityType?: true
   entityId?: true
   operation?: true
+  expectedVersion?: true
+  attempts?: true
+  lastAttemptAt?: true
   status?: true
   processedAt?: true
   errorMessage?: true
@@ -105,6 +144,11 @@ export type SyncMutationCountAggregateInputType = {
   entityId?: true
   operation?: true
   payload?: true
+  expectedVersion?: true
+  attempts?: true
+  lastAttemptAt?: true
+  conflictData?: true
+  resultData?: true
   status?: true
   processedAt?: true
   errorMessage?: true
@@ -151,6 +195,18 @@ export type SyncMutationAggregateArgs<ExtArgs extends runtime.Types.Extensions.I
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: SyncMutationAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: SyncMutationSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: SyncMutationMinAggregateInputType
@@ -181,6 +237,8 @@ export type SyncMutationGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   _count?: SyncMutationCountAggregateInputType | true
+  _avg?: SyncMutationAvgAggregateInputType
+  _sum?: SyncMutationSumAggregateInputType
   _min?: SyncMutationMinAggregateInputType
   _max?: SyncMutationMaxAggregateInputType
 }
@@ -193,12 +251,19 @@ export type SyncMutationGroupByOutputType = {
   entityId: string | null
   operation: string
   payload: runtime.JsonValue
+  expectedVersion: number | null
+  attempts: number
+  lastAttemptAt: Date | null
+  conflictData: runtime.JsonValue | null
+  resultData: runtime.JsonValue | null
   status: $Enums.SyncStatus
   processedAt: Date | null
   errorMessage: string | null
   createdAt: Date
   updatedAt: Date
   _count: SyncMutationCountAggregateOutputType | null
+  _avg: SyncMutationAvgAggregateOutputType | null
+  _sum: SyncMutationSumAggregateOutputType | null
   _min: SyncMutationMinAggregateOutputType | null
   _max: SyncMutationMaxAggregateOutputType | null
 }
@@ -229,6 +294,11 @@ export type SyncMutationWhereInput = {
   entityId?: Prisma.StringNullableFilter<"SyncMutation"> | string | null
   operation?: Prisma.StringFilter<"SyncMutation"> | string
   payload?: Prisma.JsonFilter<"SyncMutation">
+  expectedVersion?: Prisma.IntNullableFilter<"SyncMutation"> | number | null
+  attempts?: Prisma.IntFilter<"SyncMutation"> | number
+  lastAttemptAt?: Prisma.DateTimeNullableFilter<"SyncMutation"> | Date | string | null
+  conflictData?: Prisma.JsonNullableFilter<"SyncMutation">
+  resultData?: Prisma.JsonNullableFilter<"SyncMutation">
   status?: Prisma.EnumSyncStatusFilter<"SyncMutation"> | $Enums.SyncStatus
   processedAt?: Prisma.DateTimeNullableFilter<"SyncMutation"> | Date | string | null
   errorMessage?: Prisma.StringNullableFilter<"SyncMutation"> | string | null
@@ -245,6 +315,11 @@ export type SyncMutationOrderByWithRelationInput = {
   entityId?: Prisma.SortOrderInput | Prisma.SortOrder
   operation?: Prisma.SortOrder
   payload?: Prisma.SortOrder
+  expectedVersion?: Prisma.SortOrderInput | Prisma.SortOrder
+  attempts?: Prisma.SortOrder
+  lastAttemptAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  conflictData?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultData?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   processedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -265,6 +340,11 @@ export type SyncMutationWhereUniqueInput = Prisma.AtLeast<{
   entityId?: Prisma.StringNullableFilter<"SyncMutation"> | string | null
   operation?: Prisma.StringFilter<"SyncMutation"> | string
   payload?: Prisma.JsonFilter<"SyncMutation">
+  expectedVersion?: Prisma.IntNullableFilter<"SyncMutation"> | number | null
+  attempts?: Prisma.IntFilter<"SyncMutation"> | number
+  lastAttemptAt?: Prisma.DateTimeNullableFilter<"SyncMutation"> | Date | string | null
+  conflictData?: Prisma.JsonNullableFilter<"SyncMutation">
+  resultData?: Prisma.JsonNullableFilter<"SyncMutation">
   status?: Prisma.EnumSyncStatusFilter<"SyncMutation"> | $Enums.SyncStatus
   processedAt?: Prisma.DateTimeNullableFilter<"SyncMutation"> | Date | string | null
   errorMessage?: Prisma.StringNullableFilter<"SyncMutation"> | string | null
@@ -281,14 +361,21 @@ export type SyncMutationOrderByWithAggregationInput = {
   entityId?: Prisma.SortOrderInput | Prisma.SortOrder
   operation?: Prisma.SortOrder
   payload?: Prisma.SortOrder
+  expectedVersion?: Prisma.SortOrderInput | Prisma.SortOrder
+  attempts?: Prisma.SortOrder
+  lastAttemptAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  conflictData?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultData?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   processedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SyncMutationCountOrderByAggregateInput
+  _avg?: Prisma.SyncMutationAvgOrderByAggregateInput
   _max?: Prisma.SyncMutationMaxOrderByAggregateInput
   _min?: Prisma.SyncMutationMinOrderByAggregateInput
+  _sum?: Prisma.SyncMutationSumOrderByAggregateInput
 }
 
 export type SyncMutationScalarWhereWithAggregatesInput = {
@@ -302,6 +389,11 @@ export type SyncMutationScalarWhereWithAggregatesInput = {
   entityId?: Prisma.StringNullableWithAggregatesFilter<"SyncMutation"> | string | null
   operation?: Prisma.StringWithAggregatesFilter<"SyncMutation"> | string
   payload?: Prisma.JsonWithAggregatesFilter<"SyncMutation">
+  expectedVersion?: Prisma.IntNullableWithAggregatesFilter<"SyncMutation"> | number | null
+  attempts?: Prisma.IntWithAggregatesFilter<"SyncMutation"> | number
+  lastAttemptAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SyncMutation"> | Date | string | null
+  conflictData?: Prisma.JsonNullableWithAggregatesFilter<"SyncMutation">
+  resultData?: Prisma.JsonNullableWithAggregatesFilter<"SyncMutation">
   status?: Prisma.EnumSyncStatusWithAggregatesFilter<"SyncMutation"> | $Enums.SyncStatus
   processedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SyncMutation"> | Date | string | null
   errorMessage?: Prisma.StringNullableWithAggregatesFilter<"SyncMutation"> | string | null
@@ -316,6 +408,11 @@ export type SyncMutationCreateInput = {
   entityId?: string | null
   operation: string
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: number | null
+  attempts?: number
+  lastAttemptAt?: Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.SyncStatus
   processedAt?: Date | string | null
   errorMessage?: string | null
@@ -332,6 +429,11 @@ export type SyncMutationUncheckedCreateInput = {
   entityId?: string | null
   operation: string
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: number | null
+  attempts?: number
+  lastAttemptAt?: Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.SyncStatus
   processedAt?: Date | string | null
   errorMessage?: string | null
@@ -346,6 +448,11 @@ export type SyncMutationUpdateInput = {
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   operation?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumSyncStatusFieldUpdateOperationsInput | $Enums.SyncStatus
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -362,6 +469,11 @@ export type SyncMutationUncheckedUpdateInput = {
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   operation?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumSyncStatusFieldUpdateOperationsInput | $Enums.SyncStatus
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -377,6 +489,11 @@ export type SyncMutationCreateManyInput = {
   entityId?: string | null
   operation: string
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: number | null
+  attempts?: number
+  lastAttemptAt?: Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.SyncStatus
   processedAt?: Date | string | null
   errorMessage?: string | null
@@ -391,6 +508,11 @@ export type SyncMutationUpdateManyMutationInput = {
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   operation?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumSyncStatusFieldUpdateOperationsInput | $Enums.SyncStatus
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -406,6 +528,11 @@ export type SyncMutationUncheckedUpdateManyInput = {
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   operation?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumSyncStatusFieldUpdateOperationsInput | $Enums.SyncStatus
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -436,11 +563,21 @@ export type SyncMutationCountOrderByAggregateInput = {
   entityId?: Prisma.SortOrder
   operation?: Prisma.SortOrder
   payload?: Prisma.SortOrder
+  expectedVersion?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
+  lastAttemptAt?: Prisma.SortOrder
+  conflictData?: Prisma.SortOrder
+  resultData?: Prisma.SortOrder
   status?: Prisma.SortOrder
   processedAt?: Prisma.SortOrder
   errorMessage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type SyncMutationAvgOrderByAggregateInput = {
+  expectedVersion?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
 }
 
 export type SyncMutationMaxOrderByAggregateInput = {
@@ -450,6 +587,9 @@ export type SyncMutationMaxOrderByAggregateInput = {
   entityType?: Prisma.SortOrder
   entityId?: Prisma.SortOrder
   operation?: Prisma.SortOrder
+  expectedVersion?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
+  lastAttemptAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   processedAt?: Prisma.SortOrder
   errorMessage?: Prisma.SortOrder
@@ -464,11 +604,19 @@ export type SyncMutationMinOrderByAggregateInput = {
   entityType?: Prisma.SortOrder
   entityId?: Prisma.SortOrder
   operation?: Prisma.SortOrder
+  expectedVersion?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
+  lastAttemptAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   processedAt?: Prisma.SortOrder
   errorMessage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type SyncMutationSumOrderByAggregateInput = {
+  expectedVersion?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
 }
 
 export type SyncMutationCreateNestedManyWithoutUserInput = {
@@ -524,6 +672,11 @@ export type SyncMutationCreateWithoutUserInput = {
   entityId?: string | null
   operation: string
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: number | null
+  attempts?: number
+  lastAttemptAt?: Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.SyncStatus
   processedAt?: Date | string | null
   errorMessage?: string | null
@@ -538,6 +691,11 @@ export type SyncMutationUncheckedCreateWithoutUserInput = {
   entityId?: string | null
   operation: string
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: number | null
+  attempts?: number
+  lastAttemptAt?: Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.SyncStatus
   processedAt?: Date | string | null
   errorMessage?: string | null
@@ -582,6 +740,11 @@ export type SyncMutationScalarWhereInput = {
   entityId?: Prisma.StringNullableFilter<"SyncMutation"> | string | null
   operation?: Prisma.StringFilter<"SyncMutation"> | string
   payload?: Prisma.JsonFilter<"SyncMutation">
+  expectedVersion?: Prisma.IntNullableFilter<"SyncMutation"> | number | null
+  attempts?: Prisma.IntFilter<"SyncMutation"> | number
+  lastAttemptAt?: Prisma.DateTimeNullableFilter<"SyncMutation"> | Date | string | null
+  conflictData?: Prisma.JsonNullableFilter<"SyncMutation">
+  resultData?: Prisma.JsonNullableFilter<"SyncMutation">
   status?: Prisma.EnumSyncStatusFilter<"SyncMutation"> | $Enums.SyncStatus
   processedAt?: Prisma.DateTimeNullableFilter<"SyncMutation"> | Date | string | null
   errorMessage?: Prisma.StringNullableFilter<"SyncMutation"> | string | null
@@ -596,6 +759,11 @@ export type SyncMutationCreateManyUserInput = {
   entityId?: string | null
   operation: string
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: number | null
+  attempts?: number
+  lastAttemptAt?: Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.SyncStatus
   processedAt?: Date | string | null
   errorMessage?: string | null
@@ -610,6 +778,11 @@ export type SyncMutationUpdateWithoutUserInput = {
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   operation?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumSyncStatusFieldUpdateOperationsInput | $Enums.SyncStatus
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -624,6 +797,11 @@ export type SyncMutationUncheckedUpdateWithoutUserInput = {
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   operation?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumSyncStatusFieldUpdateOperationsInput | $Enums.SyncStatus
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -638,6 +816,11 @@ export type SyncMutationUncheckedUpdateManyWithoutUserInput = {
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   operation?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  expectedVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  conflictData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resultData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumSyncStatusFieldUpdateOperationsInput | $Enums.SyncStatus
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -655,6 +838,11 @@ export type SyncMutationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   entityId?: boolean
   operation?: boolean
   payload?: boolean
+  expectedVersion?: boolean
+  attempts?: boolean
+  lastAttemptAt?: boolean
+  conflictData?: boolean
+  resultData?: boolean
   status?: boolean
   processedAt?: boolean
   errorMessage?: boolean
@@ -671,6 +859,11 @@ export type SyncMutationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   entityId?: boolean
   operation?: boolean
   payload?: boolean
+  expectedVersion?: boolean
+  attempts?: boolean
+  lastAttemptAt?: boolean
+  conflictData?: boolean
+  resultData?: boolean
   status?: boolean
   processedAt?: boolean
   errorMessage?: boolean
@@ -687,6 +880,11 @@ export type SyncMutationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   entityId?: boolean
   operation?: boolean
   payload?: boolean
+  expectedVersion?: boolean
+  attempts?: boolean
+  lastAttemptAt?: boolean
+  conflictData?: boolean
+  resultData?: boolean
   status?: boolean
   processedAt?: boolean
   errorMessage?: boolean
@@ -703,6 +901,11 @@ export type SyncMutationSelectScalar = {
   entityId?: boolean
   operation?: boolean
   payload?: boolean
+  expectedVersion?: boolean
+  attempts?: boolean
+  lastAttemptAt?: boolean
+  conflictData?: boolean
+  resultData?: boolean
   status?: boolean
   processedAt?: boolean
   errorMessage?: boolean
@@ -710,7 +913,7 @@ export type SyncMutationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type SyncMutationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "clientMutationId" | "entityType" | "entityId" | "operation" | "payload" | "status" | "processedAt" | "errorMessage" | "createdAt" | "updatedAt", ExtArgs["result"]["syncMutation"]>
+export type SyncMutationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "clientMutationId" | "entityType" | "entityId" | "operation" | "payload" | "expectedVersion" | "attempts" | "lastAttemptAt" | "conflictData" | "resultData" | "status" | "processedAt" | "errorMessage" | "createdAt" | "updatedAt", ExtArgs["result"]["syncMutation"]>
 export type SyncMutationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -734,6 +937,11 @@ export type $SyncMutationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     entityId: string | null
     operation: string
     payload: runtime.JsonValue
+    expectedVersion: number | null
+    attempts: number
+    lastAttemptAt: Date | null
+    conflictData: runtime.JsonValue | null
+    resultData: runtime.JsonValue | null
     status: $Enums.SyncStatus
     processedAt: Date | null
     errorMessage: string | null
@@ -1170,6 +1378,11 @@ export interface SyncMutationFieldRefs {
   readonly entityId: Prisma.FieldRef<"SyncMutation", 'String'>
   readonly operation: Prisma.FieldRef<"SyncMutation", 'String'>
   readonly payload: Prisma.FieldRef<"SyncMutation", 'Json'>
+  readonly expectedVersion: Prisma.FieldRef<"SyncMutation", 'Int'>
+  readonly attempts: Prisma.FieldRef<"SyncMutation", 'Int'>
+  readonly lastAttemptAt: Prisma.FieldRef<"SyncMutation", 'DateTime'>
+  readonly conflictData: Prisma.FieldRef<"SyncMutation", 'Json'>
+  readonly resultData: Prisma.FieldRef<"SyncMutation", 'Json'>
   readonly status: Prisma.FieldRef<"SyncMutation", 'SyncStatus'>
   readonly processedAt: Prisma.FieldRef<"SyncMutation", 'DateTime'>
   readonly errorMessage: Prisma.FieldRef<"SyncMutation", 'String'>

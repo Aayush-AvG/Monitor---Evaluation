@@ -28,10 +28,12 @@ export type AggregateActivity = {
 
 export type ActivityAvgAggregateOutputType = {
   estimatedMinutes: number | null
+  version: number | null
 }
 
 export type ActivitySumAggregateOutputType = {
   estimatedMinutes: number | null
+  version: number | null
 }
 
 export type ActivityMinAggregateOutputType = {
@@ -48,6 +50,7 @@ export type ActivityMinAggregateOutputType = {
   estimatedMinutes: number | null
   createdAt: Date | null
   updatedAt: Date | null
+  version: number | null
 }
 
 export type ActivityMaxAggregateOutputType = {
@@ -64,6 +67,7 @@ export type ActivityMaxAggregateOutputType = {
   estimatedMinutes: number | null
   createdAt: Date | null
   updatedAt: Date | null
+  version: number | null
 }
 
 export type ActivityCountAggregateOutputType = {
@@ -80,16 +84,19 @@ export type ActivityCountAggregateOutputType = {
   estimatedMinutes: number
   createdAt: number
   updatedAt: number
+  version: number
   _all: number
 }
 
 
 export type ActivityAvgAggregateInputType = {
   estimatedMinutes?: true
+  version?: true
 }
 
 export type ActivitySumAggregateInputType = {
   estimatedMinutes?: true
+  version?: true
 }
 
 export type ActivityMinAggregateInputType = {
@@ -106,6 +113,7 @@ export type ActivityMinAggregateInputType = {
   estimatedMinutes?: true
   createdAt?: true
   updatedAt?: true
+  version?: true
 }
 
 export type ActivityMaxAggregateInputType = {
@@ -122,6 +130,7 @@ export type ActivityMaxAggregateInputType = {
   estimatedMinutes?: true
   createdAt?: true
   updatedAt?: true
+  version?: true
 }
 
 export type ActivityCountAggregateInputType = {
@@ -138,6 +147,7 @@ export type ActivityCountAggregateInputType = {
   estimatedMinutes?: true
   createdAt?: true
   updatedAt?: true
+  version?: true
   _all?: true
 }
 
@@ -241,6 +251,7 @@ export type ActivityGroupByOutputType = {
   estimatedMinutes: number | null
   createdAt: Date
   updatedAt: Date
+  version: number
   _count: ActivityCountAggregateOutputType | null
   _avg: ActivityAvgAggregateOutputType | null
   _sum: ActivitySumAggregateOutputType | null
@@ -280,6 +291,8 @@ export type ActivityWhereInput = {
   estimatedMinutes?: Prisma.IntNullableFilter<"Activity"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
+  version?: Prisma.IntFilter<"Activity"> | number
+  assignments?: Prisma.ActivityAssignmentListRelationFilter
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   creator?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -300,6 +313,8 @@ export type ActivityOrderByWithRelationInput = {
   estimatedMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  version?: Prisma.SortOrder
+  assignments?: Prisma.ActivityAssignmentOrderByRelationAggregateInput
   project?: Prisma.ProjectOrderByWithRelationInput
   assignedTo?: Prisma.UserOrderByWithRelationInput
   creator?: Prisma.UserOrderByWithRelationInput
@@ -323,6 +338,8 @@ export type ActivityWhereUniqueInput = Prisma.AtLeast<{
   estimatedMinutes?: Prisma.IntNullableFilter<"Activity"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
+  version?: Prisma.IntFilter<"Activity"> | number
+  assignments?: Prisma.ActivityAssignmentListRelationFilter
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   creator?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -343,6 +360,7 @@ export type ActivityOrderByWithAggregationInput = {
   estimatedMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   _count?: Prisma.ActivityCountOrderByAggregateInput
   _avg?: Prisma.ActivityAvgOrderByAggregateInput
   _max?: Prisma.ActivityMaxOrderByAggregateInput
@@ -367,6 +385,7 @@ export type ActivityScalarWhereWithAggregatesInput = {
   estimatedMinutes?: Prisma.IntNullableWithAggregatesFilter<"Activity"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Activity"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Activity"> | Date | string
+  version?: Prisma.IntWithAggregatesFilter<"Activity"> | number
 }
 
 export type ActivityCreateInput = {
@@ -380,6 +399,8 @@ export type ActivityCreateInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
+  assignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutActivityInput
   project: Prisma.ProjectCreateNestedOneWithoutActivitiesInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
   creator?: Prisma.UserCreateNestedOneWithoutCreatedActivitiesInput
@@ -400,6 +421,8 @@ export type ActivityUncheckedCreateInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
+  assignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutActivityInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutActivityInput
 }
 
@@ -414,6 +437,8 @@ export type ActivityUpdateInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  assignments?: Prisma.ActivityAssignmentUpdateManyWithoutActivityNestedInput
   project?: Prisma.ProjectUpdateOneRequiredWithoutActivitiesNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
   creator?: Prisma.UserUpdateOneWithoutCreatedActivitiesNestedInput
@@ -434,6 +459,8 @@ export type ActivityUncheckedUpdateInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  assignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutActivityNestedInput
 }
 
@@ -451,6 +478,7 @@ export type ActivityCreateManyInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
 }
 
 export type ActivityUpdateManyMutationInput = {
@@ -464,6 +492,7 @@ export type ActivityUpdateManyMutationInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ActivityUncheckedUpdateManyInput = {
@@ -480,6 +509,7 @@ export type ActivityUncheckedUpdateManyInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ActivityListRelationFilter = {
@@ -490,6 +520,11 @@ export type ActivityListRelationFilter = {
 
 export type ActivityOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ActivityScalarRelationFilter = {
+  is?: Prisma.ActivityWhereInput
+  isNot?: Prisma.ActivityWhereInput
 }
 
 export type ActivityCountOrderByAggregateInput = {
@@ -506,10 +541,12 @@ export type ActivityCountOrderByAggregateInput = {
   estimatedMinutes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type ActivityAvgOrderByAggregateInput = {
   estimatedMinutes?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type ActivityMaxOrderByAggregateInput = {
@@ -526,6 +563,7 @@ export type ActivityMaxOrderByAggregateInput = {
   estimatedMinutes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type ActivityMinOrderByAggregateInput = {
@@ -542,10 +580,12 @@ export type ActivityMinOrderByAggregateInput = {
   estimatedMinutes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type ActivitySumOrderByAggregateInput = {
   estimatedMinutes?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type ActivityNullableScalarRelationFilter = {
@@ -637,6 +677,20 @@ export type ActivityUncheckedUpdateManyWithoutCreatorNestedInput = {
   deleteMany?: Prisma.ActivityScalarWhereInput | Prisma.ActivityScalarWhereInput[]
 }
 
+export type ActivityCreateNestedOneWithoutAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutAssignmentsInput, Prisma.ActivityUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutAssignmentsInput
+  connect?: Prisma.ActivityWhereUniqueInput
+}
+
+export type ActivityUpdateOneRequiredWithoutAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.ActivityCreateWithoutAssignmentsInput, Prisma.ActivityUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutAssignmentsInput
+  upsert?: Prisma.ActivityUpsertWithoutAssignmentsInput
+  connect?: Prisma.ActivityWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ActivityUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.ActivityUpdateWithoutAssignmentsInput>, Prisma.ActivityUncheckedUpdateWithoutAssignmentsInput>
+}
+
 export type ActivityCreateNestedManyWithoutProjectInput = {
   create?: Prisma.XOR<Prisma.ActivityCreateWithoutProjectInput, Prisma.ActivityUncheckedCreateWithoutProjectInput> | Prisma.ActivityCreateWithoutProjectInput[] | Prisma.ActivityUncheckedCreateWithoutProjectInput[]
   connectOrCreate?: Prisma.ActivityCreateOrConnectWithoutProjectInput | Prisma.ActivityCreateOrConnectWithoutProjectInput[]
@@ -718,6 +772,8 @@ export type ActivityCreateWithoutAssignedToInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
+  assignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutActivityInput
   project: Prisma.ProjectCreateNestedOneWithoutActivitiesInput
   creator?: Prisma.UserCreateNestedOneWithoutCreatedActivitiesInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutActivityInput
@@ -736,6 +792,8 @@ export type ActivityUncheckedCreateWithoutAssignedToInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
+  assignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutActivityInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutActivityInput
 }
 
@@ -760,6 +818,8 @@ export type ActivityCreateWithoutCreatorInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
+  assignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutActivityInput
   project: Prisma.ProjectCreateNestedOneWithoutActivitiesInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutActivityInput
@@ -778,6 +838,8 @@ export type ActivityUncheckedCreateWithoutCreatorInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
+  assignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutActivityInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutActivityInput
 }
 
@@ -824,6 +886,7 @@ export type ActivityScalarWhereInput = {
   estimatedMinutes?: Prisma.IntNullableFilter<"Activity"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
+  version?: Prisma.IntFilter<"Activity"> | number
 }
 
 export type ActivityUpsertWithWhereUniqueWithoutCreatorInput = {
@@ -842,6 +905,94 @@ export type ActivityUpdateManyWithWhereWithoutCreatorInput = {
   data: Prisma.XOR<Prisma.ActivityUpdateManyMutationInput, Prisma.ActivityUncheckedUpdateManyWithoutCreatorInput>
 }
 
+export type ActivityCreateWithoutAssignmentsInput = {
+  id?: string
+  title: string
+  description?: string | null
+  status?: $Enums.ActivityStatus
+  startDate?: Date | string | null
+  dueDate?: Date | string | null
+  completedAt?: Date | string | null
+  estimatedMinutes?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version?: number
+  project: Prisma.ProjectCreateNestedOneWithoutActivitiesInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
+  creator?: Prisma.UserCreateNestedOneWithoutCreatedActivitiesInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutActivityInput
+}
+
+export type ActivityUncheckedCreateWithoutAssignmentsInput = {
+  id?: string
+  projectId: string
+  title: string
+  description?: string | null
+  status?: $Enums.ActivityStatus
+  assignedToId?: string | null
+  createdById?: string | null
+  startDate?: Date | string | null
+  dueDate?: Date | string | null
+  completedAt?: Date | string | null
+  estimatedMinutes?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version?: number
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutActivityInput
+}
+
+export type ActivityCreateOrConnectWithoutAssignmentsInput = {
+  where: Prisma.ActivityWhereUniqueInput
+  create: Prisma.XOR<Prisma.ActivityCreateWithoutAssignmentsInput, Prisma.ActivityUncheckedCreateWithoutAssignmentsInput>
+}
+
+export type ActivityUpsertWithoutAssignmentsInput = {
+  update: Prisma.XOR<Prisma.ActivityUpdateWithoutAssignmentsInput, Prisma.ActivityUncheckedUpdateWithoutAssignmentsInput>
+  create: Prisma.XOR<Prisma.ActivityCreateWithoutAssignmentsInput, Prisma.ActivityUncheckedCreateWithoutAssignmentsInput>
+  where?: Prisma.ActivityWhereInput
+}
+
+export type ActivityUpdateToOneWithWhereWithoutAssignmentsInput = {
+  where?: Prisma.ActivityWhereInput
+  data: Prisma.XOR<Prisma.ActivityUpdateWithoutAssignmentsInput, Prisma.ActivityUncheckedUpdateWithoutAssignmentsInput>
+}
+
+export type ActivityUpdateWithoutAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumActivityStatusFieldUpdateOperationsInput | $Enums.ActivityStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  project?: Prisma.ProjectUpdateOneRequiredWithoutActivitiesNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
+  creator?: Prisma.UserUpdateOneWithoutCreatedActivitiesNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutActivityNestedInput
+}
+
+export type ActivityUncheckedUpdateWithoutAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumActivityStatusFieldUpdateOperationsInput | $Enums.ActivityStatus
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutActivityNestedInput
+}
+
 export type ActivityCreateWithoutProjectInput = {
   id?: string
   title: string
@@ -853,6 +1004,8 @@ export type ActivityCreateWithoutProjectInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
+  assignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutActivityInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
   creator?: Prisma.UserCreateNestedOneWithoutCreatedActivitiesInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutActivityInput
@@ -871,6 +1024,8 @@ export type ActivityUncheckedCreateWithoutProjectInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
+  assignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutActivityInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutActivityInput
 }
 
@@ -911,6 +1066,8 @@ export type ActivityCreateWithoutTimeEntriesInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
+  assignments?: Prisma.ActivityAssignmentCreateNestedManyWithoutActivityInput
   project: Prisma.ProjectCreateNestedOneWithoutActivitiesInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedActivitiesInput
   creator?: Prisma.UserCreateNestedOneWithoutCreatedActivitiesInput
@@ -930,6 +1087,8 @@ export type ActivityUncheckedCreateWithoutTimeEntriesInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
+  assignments?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutActivityInput
 }
 
 export type ActivityCreateOrConnectWithoutTimeEntriesInput = {
@@ -959,6 +1118,8 @@ export type ActivityUpdateWithoutTimeEntriesInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  assignments?: Prisma.ActivityAssignmentUpdateManyWithoutActivityNestedInput
   project?: Prisma.ProjectUpdateOneRequiredWithoutActivitiesNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
   creator?: Prisma.UserUpdateOneWithoutCreatedActivitiesNestedInput
@@ -978,6 +1139,8 @@ export type ActivityUncheckedUpdateWithoutTimeEntriesInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  assignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput
 }
 
 export type ActivityCreateManyAssignedToInput = {
@@ -993,6 +1156,7 @@ export type ActivityCreateManyAssignedToInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
 }
 
 export type ActivityCreateManyCreatorInput = {
@@ -1008,6 +1172,7 @@ export type ActivityCreateManyCreatorInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
 }
 
 export type ActivityUpdateWithoutAssignedToInput = {
@@ -1021,6 +1186,8 @@ export type ActivityUpdateWithoutAssignedToInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  assignments?: Prisma.ActivityAssignmentUpdateManyWithoutActivityNestedInput
   project?: Prisma.ProjectUpdateOneRequiredWithoutActivitiesNestedInput
   creator?: Prisma.UserUpdateOneWithoutCreatedActivitiesNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutActivityNestedInput
@@ -1039,6 +1206,8 @@ export type ActivityUncheckedUpdateWithoutAssignedToInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  assignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutActivityNestedInput
 }
 
@@ -1055,6 +1224,7 @@ export type ActivityUncheckedUpdateManyWithoutAssignedToInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ActivityUpdateWithoutCreatorInput = {
@@ -1068,6 +1238,8 @@ export type ActivityUpdateWithoutCreatorInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  assignments?: Prisma.ActivityAssignmentUpdateManyWithoutActivityNestedInput
   project?: Prisma.ProjectUpdateOneRequiredWithoutActivitiesNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutActivityNestedInput
@@ -1086,6 +1258,8 @@ export type ActivityUncheckedUpdateWithoutCreatorInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  assignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutActivityNestedInput
 }
 
@@ -1102,6 +1276,7 @@ export type ActivityUncheckedUpdateManyWithoutCreatorInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ActivityCreateManyProjectInput = {
@@ -1117,6 +1292,7 @@ export type ActivityCreateManyProjectInput = {
   estimatedMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  version?: number
 }
 
 export type ActivityUpdateWithoutProjectInput = {
@@ -1130,6 +1306,8 @@ export type ActivityUpdateWithoutProjectInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  assignments?: Prisma.ActivityAssignmentUpdateManyWithoutActivityNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedActivitiesNestedInput
   creator?: Prisma.UserUpdateOneWithoutCreatedActivitiesNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutActivityNestedInput
@@ -1148,6 +1326,8 @@ export type ActivityUncheckedUpdateWithoutProjectInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  assignments?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutActivityNestedInput
 }
 
@@ -1164,6 +1344,7 @@ export type ActivityUncheckedUpdateManyWithoutProjectInput = {
   estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -1172,10 +1353,12 @@ export type ActivityUncheckedUpdateManyWithoutProjectInput = {
  */
 
 export type ActivityCountOutputType = {
+  assignments: number
   timeEntries: number
 }
 
 export type ActivityCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assignments?: boolean | ActivityCountOutputTypeCountAssignmentsArgs
   timeEntries?: boolean | ActivityCountOutputTypeCountTimeEntriesArgs
 }
 
@@ -1187,6 +1370,13 @@ export type ActivityCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
    * Select specific fields to fetch from the ActivityCountOutputType
    */
   select?: Prisma.ActivityCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ActivityCountOutputType without action
+ */
+export type ActivityCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ActivityAssignmentWhereInput
 }
 
 /**
@@ -1211,6 +1401,8 @@ export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   estimatedMinutes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  version?: boolean
+  assignments?: boolean | Prisma.Activity$assignmentsArgs<ExtArgs>
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Activity$assignedToArgs<ExtArgs>
   creator?: boolean | Prisma.Activity$creatorArgs<ExtArgs>
@@ -1232,6 +1424,7 @@ export type ActivitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   estimatedMinutes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  version?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Activity$assignedToArgs<ExtArgs>
   creator?: boolean | Prisma.Activity$creatorArgs<ExtArgs>
@@ -1251,6 +1444,7 @@ export type ActivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   estimatedMinutes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  version?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Activity$assignedToArgs<ExtArgs>
   creator?: boolean | Prisma.Activity$creatorArgs<ExtArgs>
@@ -1270,10 +1464,12 @@ export type ActivitySelectScalar = {
   estimatedMinutes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  version?: boolean
 }
 
-export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "title" | "description" | "status" | "assignedToId" | "createdById" | "startDate" | "dueDate" | "completedAt" | "estimatedMinutes" | "createdAt" | "updatedAt", ExtArgs["result"]["activity"]>
+export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "title" | "description" | "status" | "assignedToId" | "createdById" | "startDate" | "dueDate" | "completedAt" | "estimatedMinutes" | "createdAt" | "updatedAt" | "version", ExtArgs["result"]["activity"]>
 export type ActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assignments?: boolean | Prisma.Activity$assignmentsArgs<ExtArgs>
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Activity$assignedToArgs<ExtArgs>
   creator?: boolean | Prisma.Activity$creatorArgs<ExtArgs>
@@ -1294,6 +1490,7 @@ export type ActivityIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Activity"
   objects: {
+    assignments: Prisma.$ActivityAssignmentPayload<ExtArgs>[]
     project: Prisma.$ProjectPayload<ExtArgs>
     assignedTo: Prisma.$UserPayload<ExtArgs> | null
     creator: Prisma.$UserPayload<ExtArgs> | null
@@ -1313,6 +1510,7 @@ export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     estimatedMinutes: number | null
     createdAt: Date
     updatedAt: Date
+    version: number
   }, ExtArgs["result"]["activity"]>
   composites: {}
 }
@@ -1707,6 +1905,7 @@ readonly fields: ActivityFieldRefs;
  */
 export interface Prisma__ActivityClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  assignments<T extends Prisma.Activity$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   project<T extends Prisma.ProjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignedTo<T extends Prisma.Activity$assignedToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$assignedToArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   creator<T extends Prisma.Activity$creatorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Activity$creatorArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -1753,6 +1952,7 @@ export interface ActivityFieldRefs {
   readonly estimatedMinutes: Prisma.FieldRef<"Activity", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Activity", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Activity", 'DateTime'>
+  readonly version: Prisma.FieldRef<"Activity", 'Int'>
 }
     
 
@@ -2151,6 +2351,30 @@ export type ActivityDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Activities to delete.
    */
   limit?: number
+}
+
+/**
+ * Activity.assignments
+ */
+export type Activity$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ActivityAssignment
+   */
+  select?: Prisma.ActivityAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ActivityAssignment
+   */
+  omit?: Prisma.ActivityAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityAssignmentInclude<ExtArgs> | null
+  where?: Prisma.ActivityAssignmentWhereInput
+  orderBy?: Prisma.ActivityAssignmentOrderByWithRelationInput | Prisma.ActivityAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.ActivityAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ActivityAssignmentScalarFieldEnum | Prisma.ActivityAssignmentScalarFieldEnum[]
 }
 
 /**

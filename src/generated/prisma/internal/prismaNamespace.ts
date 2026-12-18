@@ -399,6 +399,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Organization: 'Organization',
   User: 'User',
+  ActivityAssignment: 'ActivityAssignment',
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
@@ -448,7 +449,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "user" | "session" | "account" | "verification" | "organizationMember" | "permissionPolicy" | "priority" | "output" | "indicator" | "province" | "district" | "projectDistrict" | "project" | "activity" | "outputAssignment" | "projectMember" | "team" | "teamMember" | "attendance" | "timeEntry" | "projectReport" | "approvalRequest" | "evidenceAsset" | "comment" | "notification" | "auditLog" | "syncMutation" | "organizationSettings" | "onboardingApplication" | "onboardingAppeal" | "accountRestriction" | "employmentRecord" | "registrationChallenge" | "registrationRateLimit" | "blockedRegistrationEmail"
+    modelProps: "organization" | "user" | "activityAssignment" | "session" | "account" | "verification" | "organizationMember" | "permissionPolicy" | "priority" | "output" | "indicator" | "province" | "district" | "projectDistrict" | "project" | "activity" | "outputAssignment" | "projectMember" | "team" | "teamMember" | "attendance" | "timeEntry" | "projectReport" | "approvalRequest" | "evidenceAsset" | "comment" | "notification" | "auditLog" | "syncMutation" | "organizationSettings" | "onboardingApplication" | "onboardingAppeal" | "accountRestriction" | "employmentRecord" | "registrationChallenge" | "registrationRateLimit" | "blockedRegistrationEmail"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -597,6 +598,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    ActivityAssignment: {
+      payload: Prisma.$ActivityAssignmentPayload<ExtArgs>
+      fields: Prisma.ActivityAssignmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ActivityAssignmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityAssignmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ActivityAssignmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityAssignmentPayload>
+        }
+        findFirst: {
+          args: Prisma.ActivityAssignmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityAssignmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ActivityAssignmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityAssignmentPayload>
+        }
+        findMany: {
+          args: Prisma.ActivityAssignmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityAssignmentPayload>[]
+        }
+        create: {
+          args: Prisma.ActivityAssignmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityAssignmentPayload>
+        }
+        createMany: {
+          args: Prisma.ActivityAssignmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ActivityAssignmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityAssignmentPayload>[]
+        }
+        delete: {
+          args: Prisma.ActivityAssignmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityAssignmentPayload>
+        }
+        update: {
+          args: Prisma.ActivityAssignmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityAssignmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.ActivityAssignmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ActivityAssignmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ActivityAssignmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityAssignmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.ActivityAssignmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivityAssignmentPayload>
+        }
+        aggregate: {
+          args: Prisma.ActivityAssignmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateActivityAssignment>
+        }
+        groupBy: {
+          args: Prisma.ActivityAssignmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ActivityAssignmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ActivityAssignmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ActivityAssignmentCountAggregateOutputType> | number
         }
       }
     }
@@ -3185,6 +3260,20 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const ActivityAssignmentScalarFieldEnum = {
+  id: 'id',
+  activityId: 'activityId',
+  userId: 'userId',
+  isPrimary: 'isPrimary',
+  assignedAt: 'assignedAt',
+  assignedById: 'assignedById',
+  removedAt: 'removedAt',
+  removedById: 'removedById'
+} as const
+
+export type ActivityAssignmentScalarFieldEnum = (typeof ActivityAssignmentScalarFieldEnum)[keyof typeof ActivityAssignmentScalarFieldEnum]
+
+
 export const SessionScalarFieldEnum = {
   id: 'id',
   expiresAt: 'expiresAt',
@@ -3372,7 +3461,8 @@ export const ProjectScalarFieldEnum = {
   archivedAt: 'archivedAt',
   createdById: 'createdById',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  version: 'version'
 } as const
 
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
@@ -3391,7 +3481,8 @@ export const ActivityScalarFieldEnum = {
   completedAt: 'completedAt',
   estimatedMinutes: 'estimatedMinutes',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  version: 'version'
 } as const
 
 export type ActivityScalarFieldEnum = (typeof ActivityScalarFieldEnum)[keyof typeof ActivityScalarFieldEnum]
@@ -3422,7 +3513,9 @@ export const ProjectMemberScalarFieldEnum = {
   projectId: 'projectId',
   userId: 'userId',
   role: 'role',
-  joinedAt: 'joinedAt'
+  joinedAt: 'joinedAt',
+  leftAt: 'leftAt',
+  removedById: 'removedById'
 } as const
 
 export type ProjectMemberScalarFieldEnum = (typeof ProjectMemberScalarFieldEnum)[keyof typeof ProjectMemberScalarFieldEnum]
@@ -3574,6 +3667,10 @@ export const AuditLogScalarFieldEnum = {
   beforeData: 'beforeData',
   afterData: 'afterData',
   metadata: 'metadata',
+  actorRole: 'actorRole',
+  scopeType: 'scopeType',
+  scopeId: 'scopeId',
+  reason: 'reason',
   ipAddress: 'ipAddress',
   userAgent: 'userAgent',
   createdAt: 'createdAt'
@@ -3590,6 +3687,11 @@ export const SyncMutationScalarFieldEnum = {
   entityId: 'entityId',
   operation: 'operation',
   payload: 'payload',
+  expectedVersion: 'expectedVersion',
+  attempts: 'attempts',
+  lastAttemptAt: 'lastAttemptAt',
+  conflictData: 'conflictData',
+  resultData: 'resultData',
   status: 'status',
   processedAt: 'processedAt',
   errorMessage: 'errorMessage',
@@ -3942,20 +4044,6 @@ export type ListEnumProjectStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
- * Reference to a field of type 'ActivityStatus'
- */
-export type EnumActivityStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ActivityStatus'>
-    
-
-
-/**
- * Reference to a field of type 'ActivityStatus[]'
- */
-export type ListEnumActivityStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ActivityStatus[]'>
-    
-
-
-/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -3966,6 +4054,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ActivityStatus'
+ */
+export type EnumActivityStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ActivityStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ActivityStatus[]'
+ */
+export type ListEnumActivityStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ActivityStatus[]'>
     
 
 
@@ -4345,6 +4447,7 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   organization?: Prisma.OrganizationOmit
   user?: Prisma.UserOmit
+  activityAssignment?: Prisma.ActivityAssignmentOmit
   session?: Prisma.SessionOmit
   account?: Prisma.AccountOmit
   verification?: Prisma.VerificationOmit

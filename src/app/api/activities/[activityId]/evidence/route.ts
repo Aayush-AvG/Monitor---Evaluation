@@ -6,6 +6,7 @@ import {
   getProjectAccess,
   getStrategyAccess,
 } from "@/lib/strategy/access";
+import { writeAuditLog } from "@/lib/audit/write-audit-log";
 
 type RouteContext = {
   params: Promise<{ activityId: string }>;
@@ -158,19 +159,30 @@ export async function POST(
       },
     });
 
-    await tx.auditLog.create({
-      data: {
-        actorId: result.access.userId,
-        action: "ACTIVITY_EVIDENCE_ADDED",
-        entityType: "ACTIVITY",
-        entityId: activityId,
-        afterData: {
-          evidenceId: created.id,
-          fileName: created.fileName,
-          description: created.description,
-        },
-      },
-    });
+ await writeAuditLog(tx, {
+  actorId: result.access.userId,
+  actorRole: result.access.isAdmin
+    ? "ADMIN"
+    : result.access.membershipRole ?? "MEMBER",
+  action: "ACTIVITY_EVIDENCE_ADDED",
+  entityType: "EVIDENCE_ASSET",
+  entityId: created.id,
+  scopeType: "PROJECT",
+  scopeId: result.activity.projectId,
+  afterData: {
+    evidenceId: created.id,
+    targetType: created.targetType,
+    targetId: created.targetId,
+    fileName: created.fileName,
+    mimeType: created.mimeType,
+    fileSize: created.fileSize,
+    description: created.description,
+  },
+  metadata: {
+    activityId,
+    activityTitle: result.activity.title,
+  },
+});
 
     return created;
   });
@@ -234,19 +246,26 @@ export async function DELETE(
       where: { id: evidence.id },
     });
 
-    await tx.auditLog.create({
-      data: {
-        actorId: result.access.userId,
-        action: "ACTIVITY_EVIDENCE_REMOVED",
-        entityType: "ACTIVITY",
-        entityId: activityId,
-        beforeData: {
-          evidenceId: evidence.id,
-          fileName: evidence.fileName,
-          description: evidence.description,
-        },
-      },
-    });
+  await writeAuditLog(tx, {
+  actorId: result.access.userId,
+  actorRole: result.access.isAdmin
+    ? "ADMIN"
+    : result.access.membershipRole ?? "MEMBER",
+  action: "ACTIVITY_EVIDENCE_REMOVED",
+  entityType: "EVIDENCE_ASSET",
+  entityId: evidence.id,
+  scopeType: "PROJECT",
+  scopeId: result.activity.projectId,
+  beforeData: {
+    evidenceId: evidence.id,
+    fileName: evidence.fileName,
+    description: evidence.description,
+  },
+  metadata: {
+    activityId,
+    activityTitle: result.activity.title,
+  },
+});
   });
 
   return NextResponse.json({ success: true });

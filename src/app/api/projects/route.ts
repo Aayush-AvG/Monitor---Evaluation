@@ -1,15 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-
+import { writeAuditLog } from "@/lib/audit/write-audit-log";
 import { prisma } from "@/lib/prisma";
-import {
-  getOutputAccess,
-  getStrategyAccess,
-} from "@/lib/strategy/access";
+import { getStrategyAccess } from "@/lib/strategy/access";
 
 const dateSchema = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD format.")
+  .refine((value) => {
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+
+    return (
+      date.getUTCFullYear() === year &&
+      date.getUTCMonth() === month - 1 &&
+      date.getUTCDate() === day
+    );
+  }, "Enter a valid calendar date.")
   .nullable()
   .optional();
 
@@ -26,13 +33,33 @@ const createProjectSchema = z.object({
     .optional(),
   budgetCurrency: z.enum(["NPR", "USD", "INR"]).default("NPR"),
   districtIds: z.array(z.string().min(1)).min(1).max(77),
-}).refine(
-  (data) => new Set(data.districtIds).size === data.districtIds.length,
-  {
-    message: "A district cannot be selected more than once.",
-    path: ["districtIds"],
-  },
-);
+  leadIds: z.array(z.string().min(1)).min(1).max(200),
+  employeeIds: z.array(z.string().min(1)).max(500).default([]),
+}).superRefine((data, ctx) => {
+  const fields = [
+    ["districtIds", data.districtIds],
+    ["leadIds", data.leadIds],
+    ["employeeIds", data.employeeIds],
+  ] as const;
+
+  for (const [field, values] of fields) {
+    if (new Set(values).size !== values.length) {
+      ctx.addIssue({
+        code: "custom",
+        message: `Duplicate values are not allowed in ${field}.`,
+        path: [field],
+      });
+    }
+  }
+
+  if (data.leadIds.some((id) => data.employeeIds.includes(id))) {
+    ctx.addIssue({
+      code: "custom",
+      message: "A person cannot be both a Lead and an Employee on the same Project.",
+      path: ["employeeIds"],
+    });
+  }
+});
 
 function toDate(value: string | null | undefined) {
   return value ? new Date(`${value}T00:00:00.000Z`) : null;
@@ -79,54 +106,23 @@ async function generateProjectCode(
 export async function GET(request: NextRequest) {
   const access = await getStrategyAccess(request);
 
-  if (!access.authorized) {
-    return access.response;
-  }
+  if (!access.authorized) return access.response;
 
-  const now = new Date();
-
-  const assignments = await prisma.outputAssignment.findMany({
-    where: {
-      organizationId: access.organizationId,
-      userId: access.isAdmin ? undefined : access.userId,
-      revokedAt: null,
-      startAt: { lte: now },
-      OR: [{ endAt: null }, { endAt: { gt: now } }],
-    },
-    select: {
-      outputId: true,
-      role: true,
-    },
-  });
-
-  const leadOutputIds = [
-    ...new Set(
-      assignments
-        .filter((item) => item.role === "LEAD")
-        .map((item) => item.outputId),
-    ),
-  ];
-
-  const accessibleOutputIds = [
-    ...new Set(assignments.map((item) => item.outputId)),
-  ];
-
-  const projectOutputIds = access.isAdmin
-    ? undefined
-    : accessibleOutputIds;
-
-  const manageableOutputIds = access.isAdmin
-    ? undefined
-    : leadOutputIds;
-
-  const [projects, outputs, provinces] = await Promise.all([
+  const [projects, outputs, provinces, members] = await Promise.all([
     prisma.project.findMany({
       where: {
         organizationId: access.organizationId,
         archivedAt: null,
-        ...(projectOutputIds
-          ? { outputId: { in: projectOutputIds } }
-          : {}),
+        ...(access.isAdmin
+          ? {}
+          : {
+             memberships: {
+  some: {
+    userId: access.userId,
+    leftAt: null,
+  },
+},
+            }),
         output: {
           archivedAt: null,
           priority: { archivedAt: null },
@@ -174,34 +170,40 @@ export async function GET(request: NextRequest) {
             district: { name: "asc" },
           },
         },
+       memberships: {
+  where: { leftAt: null },
+  select: { role: true },
+},
         _count: {
-          select: { activities: true },
+          select: {
+            activities: true,
+            memberships: true,
+          },
         },
       },
       orderBy: { updatedAt: "desc" },
     }),
 
-    prisma.output.findMany({
-      where: {
-        organizationId: access.organizationId,
-        archivedAt: null,
-        priority: { archivedAt: null },
-        ...(manageableOutputIds
-          ? { id: { in: manageableOutputIds } }
-          : {}),
-      },
-      select: {
-        id: true,
-        title: true,
-        priority: {
+    access.isAdmin
+      ? prisma.output.findMany({
+          where: {
+            organizationId: access.organizationId,
+            archivedAt: null,
+            priority: { archivedAt: null },
+          },
           select: {
             id: true,
             title: true,
+            priority: {
+              select: {
+                id: true,
+                title: true,
+              },
+            },
           },
-        },
-      },
-      orderBy: { createdAt: "desc" },
-    }),
+          orderBy: { createdAt: "desc" },
+        })
+      : Promise.resolve([]),
 
     prisma.province.findMany({
       select: {
@@ -217,18 +219,49 @@ export async function GET(request: NextRequest) {
       },
       orderBy: { name: "asc" },
     }),
+
+    access.isAdmin
+      ? prisma.user.findMany({
+          where: {
+            accountStatus: "ACTIVE",
+            organizationMemberships: {
+              some: {
+                organizationId: access.organizationId,
+              },
+            },
+          },
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+          },
+          orderBy: { fullName: "asc" },
+        })
+      : Promise.resolve([]),
   ]);
 
   return NextResponse.json({
     projects,
     outputs,
     provinces,
-    canManage: access.isAdmin || leadOutputIds.length > 0,
+    members,
+    canManage: access.isAdmin,
     isAdmin: access.isAdmin,
   });
 }
 
 export async function POST(request: NextRequest) {
+  const access = await getStrategyAccess(request);
+
+  if (!access.authorized) return access.response;
+
+  if (!access.isAdmin) {
+    return NextResponse.json(
+      { error: "Only an Admin can create Projects." },
+      { status: 403 },
+    );
+  }
+
   const body = await request.json().catch(() => null);
   const parsed = createProjectSchema.safeParse(body);
 
@@ -262,27 +295,11 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const outputAccess = await getOutputAccess(request, data.outputId);
-
-  if (!outputAccess.authorized) {
-    return outputAccess.response;
-  }
-
-  if (!outputAccess.canLead) {
-    return NextResponse.json(
-      {
-        error:
-          "Only an Admin or a Lead assigned to this Output can create a project under it.",
-      },
-      { status: 403 },
-    );
-  }
-
-  const [output, districts] = await Promise.all([
+  const [output, districts, users] = await Promise.all([
     prisma.output.findFirst({
       where: {
         id: data.outputId,
-        organizationId: outputAccess.organizationId,
+        organizationId: access.organizationId,
         archivedAt: null,
         priority: { archivedAt: null },
       },
@@ -307,6 +324,21 @@ export async function POST(request: NextRequest) {
         },
       },
     }),
+
+    prisma.user.findMany({
+      where: {
+        id: {
+          in: [...data.leadIds, ...data.employeeIds],
+        },
+        accountStatus: "ACTIVE",
+        organizationMemberships: {
+          some: {
+            organizationId: access.organizationId,
+          },
+        },
+      },
+      select: { id: true },
+    }),
   ]);
 
   if (!output) {
@@ -323,70 +355,127 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  try {
-    const project = await prisma.$transaction(async (tx) => {
-      const code = await generateProjectCode(
-        tx,
-        outputAccess.organizationId,
-        data.name,
-      );
+  const requestedUserIds = new Set([
+    ...data.leadIds,
+    ...data.employeeIds,
+  ]);
 
-      const created = await tx.project.create({
-        data: {
-          organizationId: outputAccess.organizationId,
-          outputId: output.id,
-          name: data.name,
-          code,
-          description: data.description || null,
-          startDate: toDate(data.startDate),
-          endDate: toDate(data.endDate),
-          budgetAmount: data.budgetAmount || null,
-          budgetCurrency: data.budgetCurrency,
-          createdById: outputAccess.userId,
-          districts: {
-            create: data.districtIds.map((districtId) => ({
-              districtId,
-            })),
-          },
-        },
-        select: {
-          id: true,
-          name: true,
-          code: true,
-          budgetAmount: true,
-          budgetCurrency: true,
-          startDate: true,
-          endDate: true,
-        },
-      });
+  if (users.length !== requestedUserIds.size) {
+    return NextResponse.json(
+      {
+        error: "One or more selected staff members are inactive or are not members of this organization.",
+      },
+      { status: 400 },
+    );
+  }
 
-      await tx.auditLog.create({
-        data: {
-          actorId: outputAccess.userId,
-          action: "PROJECT_CREATED",
-          entityType: "PROJECT",
-          entityId: created.id,
-          afterData: {
-            name: created.name,
-            code: created.code,
-            outputId: output.id,
-            outputTitle: output.title,
-            priorityTitle: output.priority.title,
-            budgetAmount: created.budgetAmount?.toString() ?? null,
-            budgetCurrency: created.budgetCurrency,
-            startDate: created.startDate?.toISOString() ?? null,
-            endDate: created.endDate?.toISOString() ?? null,
-            districts: districts.map((district) => ({
-              id: district.id,
-              name: district.name,
-              province: district.province.name,
-            })),
-          },
-        },
-      });
+    try {
+    let project = null;
 
-      return created;
-    });
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      try {
+        project = await prisma.$transaction(async (tx) => {
+          const code = await generateProjectCode(
+            tx,
+            access.organizationId,
+            data.name,
+          );
+
+          const created = await tx.project.create({
+            data: {
+              organizationId: access.organizationId,
+              outputId: output.id,
+              name: data.name,
+              code,
+              description: data.description || null,
+              startDate: toDate(data.startDate),
+              endDate: toDate(data.endDate),
+              budgetAmount: data.budgetAmount || null,
+              budgetCurrency: data.budgetCurrency,
+              createdById: access.userId,
+
+              districts: {
+                create: data.districtIds.map((districtId) => ({
+                  districtId,
+                })),
+              },
+
+              memberships: {
+                create: [
+                  ...data.leadIds.map((userId) => ({
+                    userId,
+                    role: "LEAD" as const,
+                  })),
+                  ...data.employeeIds.map((userId) => ({
+                    userId,
+                    role: "EMPLOYEE" as const,
+                  })),
+                ],
+              },
+            },
+            select: {
+              id: true,
+              name: true,
+              code: true,
+              budgetAmount: true,
+              budgetCurrency: true,
+              startDate: true,
+              endDate: true,
+            },
+          });
+
+         await writeAuditLog(tx, {
+  actorId: access.userId,
+  actorRole: "ADMIN",
+  action: "PROJECT_CREATED",
+  entityType: "PROJECT",
+  entityId: created.id,
+  scopeType: "OUTPUT",
+  scopeId: output.id,
+  afterData: {
+    name: created.name,
+    code: created.code,
+    outputId: output.id,
+    outputTitle: output.title,
+    priorityTitle: output.priority.title,
+    leadIds: data.leadIds,
+    employeeIds: data.employeeIds,
+    budgetAmount: created.budgetAmount?.toString() ?? null,
+    budgetCurrency: created.budgetCurrency,
+    startDate: created.startDate?.toISOString() ?? null,
+    endDate: created.endDate?.toISOString() ?? null,
+    districts: districts.map((district) => ({
+      id: district.id,
+      name: district.name,
+      province: district.province.name,
+    })),
+  },
+  metadata: {
+    organizationId: access.organizationId,
+    projectCode: created.code,
+  },
+});
+
+          return created;
+        });
+
+        break;
+      } catch (error) {
+        const isUniqueConflict =
+          typeof error === "object" &&
+          error !== null &&
+          "code" in error &&
+          error.code === "P2002";
+
+        if (!isUniqueConflict || attempt === 3) {
+          throw error;
+        }
+      }
+    }
+
+    if (!project) {
+      throw new Error("Unable to create Project after retrying.");
+    }
 
     return NextResponse.json(
       { success: true, project },
@@ -397,8 +486,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(
       {
-        error:
-          "Project creation failed. If the project code was generated simultaneously by another request, please retry.",
+        error: "Project creation failed. Please retry.",
       },
       { status: 500 },
     );

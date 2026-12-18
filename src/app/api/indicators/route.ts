@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-
+import { writeAuditLog } from "@/lib/audit/write-audit-log";
 import { prisma } from "@/lib/prisma";
 import { getStrategyAccess } from "@/lib/strategy/access";
 
@@ -281,20 +281,25 @@ export async function POST(request: NextRequest) {
         },
       });
 
-      await tx.auditLog.create({
-        data: {
-          actorId: access.userId,
-          action: "INDICATOR_CREATED",
-          entityType: "INDICATOR",
-          entityId: created.id,
-          afterData: {
-            title: created.title,
-            outputId: created.outputId,
-            indicatorType: created.indicatorType,
-            targetValue: created.targetValue?.toString() ?? null,
-          },
-        },
-      });
+    await writeAuditLog(tx, {
+  actorId: access.userId,
+  actorRole: access.role,
+  action: "INDICATOR_CREATED",
+  entityType: "INDICATOR",
+  entityId: created.id,
+  scopeType: "OUTPUT",
+  scopeId: created.outputId,
+  afterData: {
+    title: created.title,
+    description: created.description,
+    outputId: created.outputId,
+    indicatorType: created.indicatorType,
+    unit: created.unit,
+    baselineValue: created.baselineValue?.toString() ?? null,
+    targetValue: created.targetValue?.toString() ?? null,
+    measurementFrequency: created.measurementFrequency,
+  },
+});
 
       return created;
     });

@@ -33,11 +33,15 @@ type ProjectOption = {
   };
 };
 
+
+
 type StaffMember = {
   id: string;
   fullName: string;
-  outputId: string;
+  projectId: string;
 };
+
+
 
 type ActivityRecord = {
   id: string;
@@ -145,15 +149,19 @@ export function ActivitiesWorkspace() {
     [projects, draft.projectId],
   );
 
-  const eligibleMembers = useMemo(
-    () =>
-      selectedProject
-        ? members.filter(
-            (member) => member.outputId === selectedProject.outputId,
-          )
-        : [],
-    [members, selectedProject],
-  );
+ 
+
+const eligibleMembers = useMemo(
+  () =>
+    selectedProject
+      ? members.filter(
+          (member) => member.projectId === selectedProject.id,
+        )
+      : [],
+  [members, selectedProject],
+);
+
+
 
   const loadActivities = useCallback(async () => {
     setLoading(true);

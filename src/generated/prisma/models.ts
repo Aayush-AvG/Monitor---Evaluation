@@ -10,6 +10,7 @@
  */
 export type * from './models/Organization'
 export type * from './models/User'
+export type * from './models/ActivityAssignment'
 export type * from './models/Session'
 export type * from './models/Account'
 export type * from './models/Verification'

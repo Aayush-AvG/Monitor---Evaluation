@@ -183,7 +183,9 @@ export type commentTarget = (typeof commentTarget)[keyof typeof commentTarget]
 export const SyncStatus = {
   PENDING: 'PENDING',
   PROCESSING: 'PROCESSING',
+  RETRYABLE: 'RETRYABLE',
   COMPLETED: 'COMPLETED',
+  CONFLICT: 'CONFLICT',
   FAILED: 'FAILED'
 } as const
 

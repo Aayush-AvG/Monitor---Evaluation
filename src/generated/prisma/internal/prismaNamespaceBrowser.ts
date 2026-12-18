@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Organization: 'Organization',
   User: 'User',
+  ActivityAssignment: 'ActivityAssignment',
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
@@ -133,6 +134,20 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const ActivityAssignmentScalarFieldEnum = {
+  id: 'id',
+  activityId: 'activityId',
+  userId: 'userId',
+  isPrimary: 'isPrimary',
+  assignedAt: 'assignedAt',
+  assignedById: 'assignedById',
+  removedAt: 'removedAt',
+  removedById: 'removedById'
+} as const
+
+export type ActivityAssignmentScalarFieldEnum = (typeof ActivityAssignmentScalarFieldEnum)[keyof typeof ActivityAssignmentScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {
@@ -322,7 +337,8 @@ export const ProjectScalarFieldEnum = {
   archivedAt: 'archivedAt',
   createdById: 'createdById',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  version: 'version'
 } as const
 
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
@@ -341,7 +357,8 @@ export const ActivityScalarFieldEnum = {
   completedAt: 'completedAt',
   estimatedMinutes: 'estimatedMinutes',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  version: 'version'
 } as const
 
 export type ActivityScalarFieldEnum = (typeof ActivityScalarFieldEnum)[keyof typeof ActivityScalarFieldEnum]
@@ -372,7 +389,9 @@ export const ProjectMemberScalarFieldEnum = {
   projectId: 'projectId',
   userId: 'userId',
   role: 'role',
-  joinedAt: 'joinedAt'
+  joinedAt: 'joinedAt',
+  leftAt: 'leftAt',
+  removedById: 'removedById'
 } as const
 
 export type ProjectMemberScalarFieldEnum = (typeof ProjectMemberScalarFieldEnum)[keyof typeof ProjectMemberScalarFieldEnum]
@@ -524,6 +543,10 @@ export const AuditLogScalarFieldEnum = {
   beforeData: 'beforeData',
   afterData: 'afterData',
   metadata: 'metadata',
+  actorRole: 'actorRole',
+  scopeType: 'scopeType',
+  scopeId: 'scopeId',
+  reason: 'reason',
   ipAddress: 'ipAddress',
   userAgent: 'userAgent',
   createdAt: 'createdAt'
@@ -540,6 +563,11 @@ export const SyncMutationScalarFieldEnum = {
   entityId: 'entityId',
   operation: 'operation',
   payload: 'payload',
+  expectedVersion: 'expectedVersion',
+  attempts: 'attempts',
+  lastAttemptAt: 'lastAttemptAt',
+  conflictData: 'conflictData',
+  resultData: 'resultData',
   status: 'status',
   processedAt: 'processedAt',
   errorMessage: 'errorMessage',

@@ -1,6 +1,6 @@
 
 import { AppShell } from "@/components/layout/app-shell";
-import { ActivityDetailWorkspace } from "@/modules/activities/components/activitiy-detail-workspace";
+import { ActivityDetailWorkspace } from "@/modules/activities/components/activity-detail-workspace";
 
 type ActivityDetailPageProps = {
   params: Promise<{ activityId: string }>;

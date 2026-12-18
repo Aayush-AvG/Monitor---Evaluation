@@ -8,13 +8,20 @@ unresolved items are explicitly marked\
 Nepal\
 **Current application:** Next.js App Router, TypeScript, PostgreSQL,
 Prisma, Better Auth\
-**Last consolidated:** 15 December 2026
+**Last consolidated:** 16 December 2026 (attendance, multi-Lead, cross-project staffing and funding-inheritance decisions)
 
 > This document is the continuity source for future product design and
 > implementation. It records the intended system, agreed workflows,
 > technical principles, and the state visible in the supplied
 > application archive. It is not a claim that every described feature
 > has already been implemented.
+
+> **Important update (16 December 2026):** This revision supersedes the
+> earlier Output-level Lead/Employee assignment proposal. Operational
+> responsibility is Project-scoped and supports multiple Leads, contextual
+> membership across Projects, multi-staff Activity assignments, ad-hoc
+> non-consecutive event sessions, session-level attendance statuses and
+> hierarchical funding inheritance. See Section 22.
 
 ------------------------------------------------------------------------
 
@@ -139,49 +146,50 @@ organization or administrator records.
 The core working roles are:
 
 -   **Admin:** organization-wide authority.
--   **Lead:** authority only within the Outputs to which the person is
-    explicitly assigned as a Lead, including the Projects and Activities
-    governed by those Outputs.
--   **Employee:** performs assigned work and submits updates within
-    authorized scope.
+-   **Project Lead:** accountable for a specific Project and authorized
+    to manage that Project, its membership and its Activities.
+-   **Project Employee/Member:** participates in a specific Project and
+    may be assigned to its Activities.
 
-A person may be: - Lead on Output A. - Employee on Output B. - An
-ordinary employee on a project where they have no Lead assignment.
+A person may Lead one Project and be an Employee/member of another.
+Project role is contextual, not a global identity label.
+
+A person may be: - Lead on Project A. - Employee on Project B. - A
+member of several Projects with different contextual roles.
 
 Do not store a single global `isLead` flag and use it to grant broad
 access.
 
-### Important design refinement
+### Agreed project-scoped responsibility model (supersedes earlier Output-level assignment proposal)
 
-The current application schema includes `ProjectMember` with a
-`ProjectRole` (`LEAD` / `EMPLOYEE`). The intended refined authority
-model is **Output-level assignment**, with multiple Leads and Employees
-assignable to an Output. Leads assigned to an Output manage the Projects
-and Activities under that Output, within granted permissions.
+The Admin owns organization-wide strategy configuration: creating and
+managing Priorities and Outputs. Outputs describe the result the
+organization intends to achieve; **an Output does not have a person in
+charge and must not require a Lead/Employee assignment**.
 
-The eventual design may retain project membership as a participation or
-exception layer, but project-level role must not accidentally override
-the agreed Output-scoped authority model. A person can have different
-roles across Outputs. Any project-specific exception must be explicit,
-scoped, auditable and subordinate to the organization-wide Admin
-authority.
+Projects are the point where operational responsibility begins:
 
-## 2.5 Output assignment model
+- Admin creates a Project under an Output.
+- Every Project must have at least one designated Project Lead at
+  creation; multiple Leads are allowed.
+- Admin may optionally add Employees as initial Project Members.
+- Project Leads may subsequently add or remove eligible Employees from
+  that Project, subject to account status and organization policy.
+- A person may be Lead on one Project and Employee on another, or hold
+  Lead roles in several Projects.
+- Admin retains organization-wide authority and can intervene in any
+  Project.
 
-An Output should support: - Multiple assigned Leads. - Multiple assigned
-Employees. - Assignment start and end dates where needed. -
-Active/inactive status. - Assigning Admin and timestamp. - Optional
-scope-specific permission overrides. - History of assignment changes.
+Project membership is the eligibility boundary for Activity assignment.
+Only active members of a Project may be assigned to its Activities.
+An Activity may have multiple assigned staff members and one primary
+accountable assignee. Project Leads are eligible assignees by virtue of
+their membership; one may be the default primary accountable person.
 
-The same user can hold more than one assignment and role across
-different Outputs. A Lead's authority is inherited only into the
-Projects and Activities belonging to the Output(s) where that Lead
-assignment is active.
-
-When a Project is linked to an Output, the system must know which Output
-governs the Project. If multi-output projects are introduced later, the
-authority and reporting rules must be made explicit rather than
-inferred.
+The current `ProjectMember` model is therefore a relevant foundation,
+but its role constraints, support for multiple Leads, membership history
+and Lead-controlled membership management must be verified and refined. Do not build new operational permissions around Output-level
+Lead assignments unless this product decision is explicitly changed.
 
 ## 2.6 Permission engine
 
@@ -190,8 +198,7 @@ and reused by every route and action.
 
 Every protected operation should consider: - Account
 active/restricted/suspended status. - Organization membership and Admin
-authority. - Active Output assignment. - Project scope and any explicit
-project membership. - Role permission. - User-specific or
+authority. - Active Project membership and Project Lead role. - Project scope. - Role permission. - User-specific or
 assignment-specific overrides. - Record ownership. - Record status and
 workflow stage. - Explicit denials. - Whether the requested action is
 allowed on behalf of another user.
@@ -258,24 +265,26 @@ An Output describes a deliverable or result area that contributes to a
 Priority.
 
 Expected fields: - Parent Priority. - Title and description. - Status
-and date range. - Assigned Leads and Employees. - Linked indicators. -
+and date range. - Linked indicators and targets where relevant. -
 Contributing Projects. - Created/updated actor and timestamps. - Archive
 state.
 
-Output-level assignment is the central responsibility model for Leads
-and Employees.
+An Output has no owner/in-charge assignment. Admin manages the strategy
+layer; Project Leads and Members are assigned at the Project layer.
 
 ## 3.4 Projects
 
 A Project is an organized intervention contributing to an Output.
 Expected fields include: - Project name and unique project code. -
 Parent Output. - Objectives and description. - Start/end dates. -
-Status. - Project Lead/contact as a descriptive field if useful, without
-replacing scoped assignments. - Assigned team and membership history. -
-One or more covered districts (at least one is required). - Linked
-activities and indicators. - Funding source(s) and budget configuration
-where enabled. - Reporting frequency and workflow settings. -
-Created/updated actor and timestamps. - Archive state.
+Status. - One or more mandatory Project Leads. - Optional Project
+Employees (initially assigned by Admin; thereafter manageable by
+authorized Project Leads and Admin). - Membership history, contextual
+role and active/inactive state. - One or more covered districts (at
+least one is required). - Linked activities and indicators. - Funding
+source(s), funding mode and budget configuration where enabled. -
+Reporting frequency and workflow settings. - Created/updated actor and
+timestamps. - Archive state.
 
 A Project may cover multiple districts. Its province or provinces should
 be derived from the selected districts using the authoritative Nepal
@@ -284,7 +293,7 @@ geography reference data.
 ## 3.5 Strategy alignment
 
 MEN should identify structural gaps such as: - Priority with no
-Outputs. - Output with no assigned Lead. - Output with no contributing
+Outputs. - Output with no contributing Project or no meaningful indicator/target where one is expected. - Output with no contributing
 Project. - Project with no Activities. - Activity not connected to a
 meaningful project/output result. - Indicator with no responsible person
 or reporting frequency. - Indicator with missing measurements. -
@@ -427,23 +436,31 @@ Activities must support two distinct operational patterns:
 
 ### Type A --- Operational task/work activity
 
-Used for planned work assigned to staff.
+Used for planned work assigned to one or more staff members who are
+active members of the parent Project. A staff member may participate in
+multiple Projects at the same time and may have a different contextual
+role in each: Project Lead in one Project and Project Employee in
+another. Project roles must never be treated as global job titles.
 
 Fields and capabilities: - Title and description. - Expected result or
-deliverable. - Parent Project. - Optional Output/Indicator links. -
-Assigned employee(s). - Responsible Lead. - Start date and due date. -
-Status and progress. - Work notes and updates. - Estimated effort where
-useful. - Dependencies/milestones where useful. - Evidence. - Submission
-and review state. - Change history.
+deliverable. - Parent Project. - Optional Output/Indicator links. - One
+or more assigned Project Members. - One primary accountable assignee,
+which may default to one of the Project Leads. - Start date and due date.
+- Status and progress. - Work notes and updates. - Estimated effort
+where useful. - Dependencies/milestones where useful. - Evidence. -
+Submission and review state. - Change history.
 
 ### Type B --- Event activity
 
 Used for meetings, workshops, training, consultations, awareness
 campaigns, rallies, community engagement and similar events.
 
-An event is one Activity with an event date range and potentially
-multiple sessions. A multi-day workshop should normally be one Event
-Activity with several Sessions, not a separate Activity for each day.
+An event is one Activity/event record. Its initiation/first occurrence
+is recorded when the event is created, but future sessions do not need
+to be scheduled in advance. A multi-day or recurring workshop should
+normally remain one Event Activity with independently created Sessions,
+not a separate Activity for every date. Sessions may be non-consecutive
+and may be added whenever the next occurrence is actually arranged.
 
 Event-level information may include: - Event title and type. - Parent
 Project. - Description and intended outcome. - Organizer. -
@@ -452,20 +469,37 @@ Linked Outputs/Indicators. - Funding source inherited from the
 Project. - External participant register. - Sessions. - Attendance by
 session. - Event notes and evidence. - Review/completion status.
 
-Do not add a separate activity-level funding field as the default;
-funding source and budget are inherited from the Project.
+Funding attribution follows the hierarchy described in Section 13.2.
+An Activity inherits applicable funding from its Project by default, but
+may also have a specific additional or overriding funding allocation.
+A funding source assigned at a lower level must not propagate upward.
 
-## 5.3 Event sessions
+## 5.3 Event sessions and ad-hoc next-date workflow
 
-One Event Activity can contain multiple sessions. Each Session may
-have: - Session title/topic. - Date and start/end time. - Facilitator. -
-Venue/location (may differ between sessions). - Participant
-attendance. - Session notes and observations. - Evidence and
-attachments. - Created/updated actor and timestamps. - Attendance
+One Event Activity can contain multiple independently scheduled
+Sessions. The first/initial date may be entered when the Event Activity
+is created. Later dates are not assumed to be consecutive and do not
+need to be known in advance.
+
+When staff return to record attendance for another occurrence, the
+workflow must let them create the next Session at that moment by entering
+its actual date (and, where useful, start/end time, venue, facilitator
+and topic). They then enter or update attendance for that specific
+Session. The system must not force staff to pre-create a complete series
+calendar or invent future dates.
+
+Each Session may have: - Session title/topic. - Actual date and
+start/end time. - Facilitator(s). - Venue/location (may differ between
+sessions). - Participant roster/registration where useful. - Individual
+attendance statuses. - Aggregate attendance count where names are not
+needed. - Session notes and observations. - Optional photos/videos and
+other evidence. - Created/updated actor and timestamps. - Attendance
 correction history.
 
-This supports a workshop held over several days, with different topics,
-facilitators, venues or participant attendance on each day.
+The event's first date is its initial occurrence, not a claim that all
+later dates are scheduled. A workshop can recur after any gap. Each
+occurrence is a distinct Session under the same Event Activity, with
+its own date, venue, staff and attendance record.
 
 ## 5.4 Activity location hierarchy --- Nepal
 
@@ -494,27 +528,25 @@ the default current administrative level.
 An Activity may have multiple delivery locations where necessary. Event
 Sessions may each have their own venue.
 
-## 5.5 Mapping
+## 5.5 Geographic data, not a map interface
 
-Use Leaflet for interactive map rendering. Leaflet is a map display
-library, not a source of authoritative administrative boundaries or a
-geocoder.
+The agreed requirement is reliable structured geographic reference data,
+not an interactive map product. Do not add Leaflet, map tiles, a routing
+engine, road directions or a paid mapping/geocoding service as a
+requirement.
 
-Initial geographic scope is Nepal only. Do not introduce a paid/global
-mapping platform or commercial geocoding API as a dependency without a
-separate decision.
+Use maintained Nepal administrative reference data for province,
+district and (when sufficiently verified) local-government/ward lookup.
+Keep source provenance, source version, import date and stable source
+identifiers. Province and district reference data may be stored in MEN;
+more granular reference data should be introduced only when validated
+and operationally needed. Do not invent wards or localities.
 
-Useful map functions: - Project district coverage map. - Activity/event
-location map. - District and local-government filters. - Geographic
-reporting. - Participant reach mapping where safe and appropriate. -
-Coverage gaps and activity distribution. - Exportable geographic
-summaries.
-
-A lack of recorded activity is not proof that no activity occurred.
-Label it "no recorded data" or equivalent.
-
-Preserve historical geographic identity when administrative names or
-boundaries change. Do not silently rewrite old records to new geography.
+Store structured activity/event venue details and optional coordinates
+only where useful. Geographic reporting can use administrative IDs and
+tables/exports without requiring map rendering. Preserve historical
+geographic identity when names or boundaries change; do not silently
+rewrite old records.
 
 ------------------------------------------------------------------------
 
@@ -522,55 +554,128 @@ boundaries change. Do not silently rewrite old records to new geography.
 
 ## 6.1 Participants are not employees
 
-Event participants are often villagers, beneficiaries, community members
-or representatives of external organizations. They are not necessarily
-MEN users and should not need login accounts.
+Event participants are people who attend an NGO activity: community
+members, villagers, beneficiaries, students, government representatives,
+volunteers or representatives of other organizations. They are not MEN
+users and must not need login accounts.
 
-Maintain a separate participant model rather than creating a User
-account for every attendee.
+Participation must be open to people from outside the Project's usual
+village, municipality, district or partner organization. A person must
+not be rejected from attendance because they come from another village,
+community or NGO. The attendance record captures where they are from and
+any relevant affiliation; it is descriptive information, not an
+eligibility gate unless a particular event has an explicitly documented
+eligibility rule.
 
-## 6.2 Participant register
+## 6.2 Participant information and origin
 
-Reference fields based on the supplied HOPE Foundation attendance
-form: - Name. - Organization/community. - Participant category. -
-Gender. - Age group. - Disability information. - Ethnicity/caste. -
-Contact details.
+The attendance workflow is normally operated by the staff/officials
+conducting the activity. They record who attended and the relevant
+counts; participants are not expected to individually operate MEN or
+sign a digital attendance screen.
 
-These fields must be purpose-limited and configurable. Do not collect
-every field by default if the activity/reporting purpose does not
-require it. Sensitive attributes such as disability and ethnicity/caste
-require stricter access, a clear purpose and an appropriate
-legal/consent basis. Support anonymous or aggregate reporting when
-individual identity is not necessary.
+A reusable Participant Registry may be used where continuity and
+reporting justify it. Support capturing, where appropriate:
 
-The physical signature and per-activity funding fields are not required
-in the agreed design.
+- Full name or a locally appropriate identifier.
+- Village/tole/locality of origin.
+- Municipality/Rural Municipality, district and province of origin.
+- Organization/community affiliation, including another NGO or partner.
+- Participant category (community member, government representative,
+  elected representative, CSO/NGO representative, student, project
+  staff, volunteer, community leader, service provider, other).
+- Optional contact details.
+- Optional demographic attributes only where a clear reporting purpose
+  exists, including age group, gender, disability and ethnicity/caste.
 
-## 6.3 Unique participants versus attendance instances
+Affiliation is not exclusive: a participant may be associated with a
+community and an organization, and may attend an event conducted by a
+different NGO. Avoid treating organization/community as a mandatory
+single-choice identity.
+
+Demographic information is voluntary, purpose-limited and access
+restricted. Include "Prefer not to disclose" where a demographic field
+is collected. Support aggregate or anonymous counts when individual
+identity is unnecessary. Do not collect sensitive details by default.
+
+## 6.3 Attendance register and capture method
+
+The digital register is an operational record maintained by authorized
+staff, not a signature-collection exercise. **Do not require or include
+participant signature/thumbprint fields in the standard attendance
+workflow or standard printable register.** The purpose is to record who
+attended, how many attended, their participant category and where they
+came from, with optional affiliation to another NGO/community.
+
+The digital attendance record should retain the useful programmatic
+context of the supplied HOPE Foundation form. Officials may continue to
+use their existing paper register in the field and enter/transcribe the
+records into MEN later. The first requirement is a complete digital
+recording workflow and Excel export; recreating the supplied paper form
+as a generated PDF is not a mandatory first-release requirement. The
+data should still support later printable/PDF layouts if needed. Record
+fields should include:
+
+- Project/programme and project code.
+- Funding partner/donor where applicable.
+- Activity title and activity code.
+- Activity/event type.
+- Date and event/session duration.
+- Venue, municipality, district and province.
+- Facilitator/organizer.
+- Participant serial number and full name where identified.
+- Organization/community affiliation and participant category.
+- Origin locality and administrative geography.
+- Optional contact and voluntary demographic fields.
+
+The form should clearly state that demographic information is
+voluntary and include an appropriate data-protection notice. The
+attendance record should identify the staff member who entered or
+corrected it; staff attribution is not a participant signature.
+
+## 6.4 Unique participants versus attendance instances
 
 Distinguish: - A reusable participant record, where keeping one is
-justified. - A participant's attendance at a particular Session. - A
-participant's attendance across multiple Sessions in one Event. -
-Aggregate unique participant counts.
+justified. - A participant's registration/invitation for a particular
+Session or Event. - Their attendance at each Session. - Aggregate unique
+participant counts across an Event, Project or reporting period.
 
-Do not count the same person multiple times as multiple unique
-participants merely because they attended multiple sessions. Define the
-deduplication rules and handle uncertain identity transparently.
+Do not count the same known person multiple times as multiple unique
+participants merely because they attended multiple sessions. Define
+careful deduplication rules and handle uncertain identity transparently.
+Do not force registration or a persistent identity record when an
+aggregate count is sufficient.
 
-## 6.4 Session attendance
+## 6.5 Session attendance
 
 Attendance is recorded per Session, not only at the overall Event level.
+A workshop series may have non-consecutive sessions on unrelated dates.
+The same participant roster can be reused, but attendance is captured
+independently for every session. Participants may attend only selected
+sessions; no assumption of consecutive attendance is allowed.
 
-The system should support: - Present/absent or other configured
-attendance status. - Registration and attendance timestamps where
-useful. - Attendance entered by an authorized staff member. -
-Corrections with reason and audit trail. - Reuse of the same participant
-roster across Sessions. - Participants attending only selected
-Sessions. - Session-level and Event-level totals. - Unique participant
-totals using defined rules.
+Support: - Staff-entered attendance status per participant per Session.
+- A reusable Event participant roster where appropriate, without
+assuming everyone attends every Session. - A clear status choice such as
+Present, Partially attended/Half day, Absent, and Excused (with the
+organization able to configure labels/rules). - Session-level totals by
+status. - Unique participant totals using defined rules. - Corrections
+with reason and audit trail. - Guests from outside the Project's usual
+geography or partner network. - A manual aggregate attendance count
+when names are not required.
 
-Employee work logs and employee attendance remain separate from external
-participant attendance.
+The normal workflow is: open the Event Activity, choose an existing
+Session or select **Record another session**, enter the actual date for
+that occurrence, load/reuse the event's participant roster if applicable,
+mark each person's attendance status for that date, and save. A person
+may be Present on one date, Absent on another and Partially attended on
+a third. Registration for the event does not imply attendance at every
+session. Attendance can be transcribed into MEN later from a paper
+register by the authorized official; participant signatures are not
+required in MEN's standard register.
+
+Employee work logs and optional employee attendance remain separate
+from external participant/session attendance.
 
 ------------------------------------------------------------------------
 
@@ -726,17 +831,20 @@ creates a new revision or submission event, not an erased past.
 
 Employee attendance and project time allocation are separate concepts.
 
-## 9.1 Employee attendance
+## 9.1 Optional employee attendance meter
 
-Support: - Manual daily attendance. - Clock-in/clock-out if
-organizational policy requires it. - Field work and remote work
-statuses. - Leave and holiday statuses. - Half-day or other configured
-statuses. - Notes and source. - Corrections with reason and audit
-history. - Reviewer/approver where required.
+A generic employee attendance meter can be useful for NGOs that want
+basic staff presence records, but it is **optional/configurable**, not a
+mandatory core workflow for every organization. It is distinct from
+participant attendance at Events/Sessions and from project time logs.
 
-Possible statuses include Present, Absent, Leave, Holiday, Field Work,
-Remote Work and Half Day. The organization must configure the actual
-policy.
+If enabled, support configurable daily statuses (for example Present,
+Absent, Leave, Holiday, Field Work, Remote Work and Half Day), optional
+clock-in/out only where policy requires it, correction reason/history,
+and restricted manager views. Do not infer employee productivity from
+presence alone. Organizations that do not need staff attendance should
+be able to disable this feature without affecting project delivery,
+participant attendance or reporting.
 
 ## 9.2 Daily work log
 
@@ -777,6 +885,21 @@ Evidence review states may include submitted, under review,
 accepted/verified, clarification requested and rejected. Preserve who
 reviewed it and why.
 
+The Evidence/Document Vault is a useful optional capability, not a
+mandatory step for every activity. Organize documents by the records
+they relate to (organization, grant, project, activity, event/session,
+indicator or report). Project-related documents should be accessible
+only to Admins and authorized members of that Project, with narrower
+permissions for sensitive material where needed. Support folders or
+collections, metadata, version history and permission-aware search.
+
+Optional photos/videos intended for communications or social-media use
+may be attached to an activity/event, but media collection must not be a
+condition of attendance or participation. Any future public-use or
+social-media workflow must include appropriate consent and review.
+Evidence verification can be introduced later as a formal workflow;
+initial capture/storage must not falsely imply that an item is verified.
+
 ------------------------------------------------------------------------
 
 # 11. Reporting, approvals and management accountability
@@ -808,12 +931,37 @@ measurement/report must identify the period it represents. Historical
 reports must remain reproducible even if an indicator target, definition
 or project configuration later changes.
 
-## 11.4 Exports
+## 11.4 Hierarchical reporting and exports
+
+Reporting is a core capability and must be detailed, descriptive and
+permission-aware. The access hierarchy is:
+
+- **Admin:** organization-wide view across all Projects, Leads,
+  Employees, activities, sessions, attendance, budgets, indicators,
+  evidence and performance records.
+- **Project Lead:** detailed view of the Projects they Lead, including
+  their Project Members' assigned work, activity progress, attendance
+  records relevant to those Projects, time/work contributions where
+  enabled, and project results.
+- **Project Employee/Member:** personal view of their own assigned work,
+  submissions, progress history and permitted personal attendance/work
+  records. They do not automatically gain access to all colleagues'
+  individual records.
+
+Useful reporting dimensions include activity completion and timeliness,
+work allocation, session attendance, participant reach, project/member
+contributions, indicator progress, budget versus expenditure, evidence
+status and reporting-period comparisons. Show definitions, time ranges,
+filters and data freshness. Do not present attendance as a standalone
+measure of employee efficiency or use simplistic rankings without
+context. Distinguish team-level aggregates from individual-level
+records.
 
 Exports must apply the same permissions and filters as the UI. Store
 enough metadata to reproduce a report: - Date range. - Reporting
 period. - Filters. - Scope. - Included data/version context. - Exporting
-user and timestamp.
+user and timestamp. Support detailed PDF, Excel and CSV outputs where
+appropriate, including configurable bilingual attendance registers.
 
 ------------------------------------------------------------------------
 
@@ -830,8 +978,7 @@ milestones and reporting deadlines.
 
 ## 12.2 Output dashboard
 
-Show: - Parent Priority. - Assigned Leads and Employees. - Linked
-Indicators. - Contributing Projects. - Project and Activity operational
+Show: - Parent Priority. - Linked Indicators and targets. - Contributing Projects. - Project and Activity operational
 summaries. - Result measurements. - Risks and pending actions. -
 Geographic coverage.
 
@@ -880,14 +1027,45 @@ Severity. - Owner. - Mitigation/response plan. - Due date. - Status. -
 Escalation and review history. - Links to Priority, Output, Project or
 Activity.
 
-## 13.2 Financial monitoring
+## 13.2 Funding partners, grants and financial management (important core capability)
 
-Support: - Project budgets. - Funding sources. - Budget lines. -
-Commitments. - Expenditure. - Budget revisions. - Budget versus actual
-expenditure. - Financial delivery compared with performance progress.
+Funding partner/donor information is optional for an individual Project,
+but the platform should support it as a first-class organizational
+capability because NGO projects commonly rely on grants and partner
+funding.
+
+Separate these concepts:
+
+- **Funding Partner/Donor:** organization or individual providing funds
+  (bilateral/multilateral agency, INGO, local NGO, government body,
+  foundation, corporate donor, individual donor or other).
+- **Grant/Funding Agreement:** a specific award/agreement with its own
+  reference, dates, currency, amount, restrictions, reporting
+  requirements and status.
+- **Project Funding:** relationship between Projects and Grants. A
+  Project may be supported by multiple Grants; a Grant may support
+  multiple Projects, subject to recorded allocations.
+- **Budget:** approved Project budget and budget lines, potentially
+  linked to one or more funding sources.
+- **Expenditure:** actual spending, commitments, revisions and
+  remaining balance.
+
+Support partner profiles, grant documents, funding periods, donor
+reporting deadlines, budget allocations and budget-versus-actual
+reporting. Funding is optional at every level; self-funded/internal work
+must be representable without inventing a donor. Multiple sources may
+apply at the same level. Funding inheritance is downward-only and should
+be visible as inherited versus directly assigned. Lower-level funding
+may supplement inherited funding. Funding mode should distinguish
+donor-funded, self-funded/internal and mixed funding. Do not double-count
+an inherited donor when producing consolidated reports; preserve the
+level at which the source was actually assigned and any amount allocated
+at each level.
 
 Financial data must remain distinct from performance evidence. Do not
-infer that spending equals achievement.
+infer that spending equals achievement. Budget and expenditure
+management is an agreed priority, not merely a speculative future
+module.
 
 ## 13.3 Leave and holidays
 
@@ -926,6 +1104,8 @@ Human review is mandatory.
 
 ## 13.8 Other optional modules
 
+-   Optional employee attendance meter (separate from participant
+    attendance and time allocation).
 -   Decision register.
 -   Meetings, agendas, minutes and action points.
 -   Field visits.
@@ -1112,10 +1292,11 @@ blobs. Store metadata and relationships in PostgreSQL. Storage provider
 and deployment strategy remain a future technical decision; do not
 hardcode a vendor before it is selected.
 
-## 16.7 Mapping
+## 16.7 Geographic reference data
 
-Use Leaflet for the initial Nepal-only map experience. Keep the
-geographic reference dataset independent of the map rendering library.
+Maintain searchable Nepal administrative reference data independently
+of any map library. Interactive maps, map tiles, routing and road
+directions are not part of the agreed product requirement.
 
 ## 16.8 Desktop and mobile
 
@@ -1148,8 +1329,7 @@ This is a planning inventory, not a final migration-ready schema.
 ## Strategy and assignment
 
 -   Priority.
--   Output.
--   Output assignment (user, role, scope, dates, assigner, status).
+-   Output (no owner/assignee relation).
 -   Indicator.
 -   Indicator target/revision.
 -   Indicator disaggregation definition.
@@ -1161,9 +1341,11 @@ This is a planning inventory, not a final migration-ready schema.
 -   Project.
 -   Project district coverage.
 -   Nepal province/district/local-government/ward reference records.
--   Project team/membership where needed.
+-   Project membership (one or more Leads and optional Employees;
+    contextual per-Project role, membership history and status).
 -   Activity.
--   Activity assignment.
+-   Activity assignment (one or more active Project Members, with one
+    primary accountable assignee).
 -   Activity update/revision.
 -   Milestone and dependency.
 -   Activity location(s).
@@ -1171,15 +1353,21 @@ This is a planning inventory, not a final migration-ready schema.
 ## Events and participants
 
 -   Event details for Event-type Activities.
--   Event Session.
--   Participant.
+-   Event Session created initially or ad hoc when a later occurrence is
+    ready to be recorded; actual session date is required.
+-   Per-session participant attendance status (Present, Partially
+    attended, Absent, Excused or configured equivalent).
+-   Participant (optional reusable identity record, origin geography
+    and non-exclusive organization/community affiliations).
 -   Participant registration/relationship.
--   Session attendance.
+-   Session attendance (staff-entered; no standard participant
+    signature/thumbprint requirement).
+-   Attendance aggregate/count record where names are not needed.
 -   Attendance correction/history.
 
 ## Workforce
 
--   Employee attendance.
+-   Optional/configurable employee attendance meter.
 -   Daily work log.
 -   Work-log time allocation.
 -   Leave type/request.
@@ -1202,6 +1390,24 @@ This is a planning inventory, not a final migration-ready schema.
 -   Approval/review action.
 -   Report.
 -   Report export/saved report/dashboard definition.
+
+## Funding and finance
+
+-   Funding partner/donor.
+-   Grant/funding agreement.
+-   Funding attribution/allocation at Priority, Output, Project and
+    Activity levels, with multiple sources and optional/no funding.
+-   Downward-only inherited funding attribution and explicit
+    lower-level additions/overrides; no upward propagation.
+-   Funding mode (donor-funded, self-funded/internal, or mixed).
+-   Funding attribution at Priority, Output, Project and Activity levels.
+-   Funding inheritance/source assignment records with source level and
+    direct-versus-inherited distinction.
+-   Funding mode (donor-funded, self-funded/internal, mixed).
+-   Grant/funding agreement and grant allocations.
+-   Budget.
+-   Budget line.
+-   Commitment/expenditure.
 
 ## Extensions
 
@@ -1235,7 +1441,7 @@ feature batch requires them and the workflows have been validated.
 
 ------------------------------------------------------------------------
 
-# 18. Existing codebase snapshot --- supplied MEN(4).zip
+# 18. Existing codebase snapshot --- supplied MEN(6).zip
 
 This section records what was visible in the supplied archive, so future
 work can distinguish current implementation from the target design.
@@ -1270,10 +1476,13 @@ The current schema is an early working foundation, not the completed
 ideal MEN domain model.
 
 Known gaps between the visible schema and intended product: - Current
-`ProjectMember` role model is project-level; intended authority is
-refined to Output-level assignments. - Current Activity model is a basic
-operational task model; Event Activity, Sessions and external
-participant attendance are not represented in the visible schema. -
+`ProjectMember` is a useful starting point but must be refined to support
+one or more Project Leads, optional Project Employees, contextual roles,
+Lead-managed membership and membership history. - Output-level person assignments
+are not the target authority model; Outputs have no owner. - Current
+Activity model is a basic operational task model; Event Sessions and
+external participant attendance are not represented in the visible
+schema. -
 Current geography coverage and Nepal administrative reference hierarchy
 need to be added. - Current Indicator model defines indicators but the
 full measurement, target revision, disaggregation and verification
@@ -1341,20 +1550,21 @@ immediately.
 ## Batch 0 --- Architecture and foundation
 
 -   Confirm terminology and core relationships.
--   Confirm Output-level authority model.
+-   Confirm Project-scoped authority model with one or more Project Leads.
 -   Define centralized permission service.
 -   Establish audit conventions.
 -   Define API/service patterns and validation.
 -   Confirm geography data source and ID strategy.
 -   Define record versioning and offline mutation contract.
 
-## Batch 1 --- Strategy and assignment foundation
+## Batch 1 --- Strategy and project responsibility foundation
 
--   Priorities and Outputs.
--   Output-level Lead and Employee assignments.
--   Assignment history and scope.
--   Server-side permission enforcement.
+-   Admin-managed Priorities and Outputs; no Output owner field.
 -   Strategy-to-Project relationship.
+-   One or more mandatory Project Leads (at least one; multiple allowed).
+-   Optional Project Employees initially assigned by Admin.
+-   Project Leads can manage Project membership thereafter, subject to policy.
+-   Project membership history and server-side permission enforcement.
 -   Strategy alignment summaries.
 
 ## Batch 2 --- Project foundation
@@ -1363,25 +1573,39 @@ immediately.
 -   Required one-or-more district coverage.
 -   Project-to-Output relationship.
 -   Project status and dates.
--   Team and assignments consistent with Output authority.
+-   Project membership and Lead-controlled team management.
 -   Project overview/dashboard.
+-   Validate that only active Project Members can be assigned to Activities.
+-   Support multiple Activity assignees and one primary accountable assignee.
+-   Support the same staff member across multiple Projects with a separate contextual role in each Project.
 
 ## Batch 3 --- Activities and Events
 
 -   Operational Activity type.
 -   Event Activity type.
--   Multiple Event Sessions.
+-   Meeting/event/workshop classifications with configurable behavior.
+-   Initial Event date plus ad-hoc creation of later independently scheduled
+    Sessions when staff record the next occurrence; no forced advance schedule.
+-   Per-session attendance statuses including Present, Partially attended,
+    Absent and Excused.
 -   Nepal location hierarchy and project-district restriction.
--   Activity assignments and progress updates.
--   Session venue and notes.
+-   Activity assignments restricted to Project Members; Project Lead
+    is default primary accountable person.
+-   Session venue, facilitator and notes.
 
 ## Batch 4 --- Workforce and participant operations
 
 -   Employee calendar and team calendar.
 -   Daily Work Log and time allocations.
 -   Employee attendance and correction history.
--   External participant register.
+-   External participant registry with origin village/municipality/
+    district/province and non-exclusive organization/community affiliation.
+-   Staff-entered attendance without participant signature/thumbprint.
 -   Session attendance and unique participant counting.
+-   Digital attendance capture/transcription workflow based on the
+    supplied form's fields, with Excel export; generated printable/PDF
+    layouts may be added later if validated as necessary.
+-   Optional employee attendance meter kept separate.
 -   Delegated updates with actor attribution and notification.
 
 ## Batch 5 --- Review and accountability
@@ -1404,28 +1628,36 @@ immediately.
 -   Verification and evidence links.
 -   Reported versus verified dashboards.
 
-## Batch 7 --- Evidence and reporting
+## Batch 7 --- Evidence vault and detailed reporting
 
--   Evidence upload and access controls.
--   Evidence review and verification.
--   Standard reports and exports.
--   Project, Output and organization reporting.
--   Geographic reporting.
+-   Optional project-scoped document/evidence vault with member-only
+    access and version history.
+-   Optional photos/videos for communications, with consent controls.
+-   Evidence review and later verification workflow.
+-   Detailed hierarchical reports: Admin organization-wide, Lead's
+    Projects/team, Employee's own records.
+-   Attendance, contribution, efficiency-context, indicator and
+    financial reporting.
+-   PDF, Excel and CSV reporting exports; attendance data export to Excel.
+    Generated bilingual attendance-register PDFs are a later optional
+    enhancement, not a prerequisite for the digital attendance base.
 
-## Batch 8 --- Offline-first field operation
+## Batch 8 --- Offline-first field operation (mandatory capability)
 
 -   Local data store.
 -   Durable mutation queue.
 -   Idempotent API operations.
 -   Conflict detection and resolution.
--   Offline attendance, event attendance and activity updates.
--   Queued evidence uploads.
+-   Offline event/session attendance, activity updates and work records.
+-   Queued evidence/media uploads.
 -   Sync status and user-facing recovery.
 
-## Batch 9 --- Management modules
+## Batch 9 --- Funding, finance and management modules
 
--   Risk and issue register.
+-   Funding partners and grants.
+-   Project-grant allocations.
 -   Budget and expenditure monitoring.
+-   Risk and issue register.
 -   Leave and holidays.
 -   Organizational calendar.
 -   Search and import.
@@ -1486,32 +1718,99 @@ unnecessary administrative work.
 
 ------------------------------------------------------------------------
 
-# 22. Decisions still requiring explicit confirmation
+# 22. Agreed decisions and remaining open questions
 
-Do not silently invent answers to these questions. Keep them open until
-the organization confirms them:
+## 22.1 Agreed product decisions (do not reopen without a reason)
 
-1.  Exact fiscal year and reporting calendar.
-2.  Organization currency and budget policy.
-3.  Formal indicator threshold rules by indicator direction/type.
-4.  Which Output/Project/Activity indicator calculations are needed
-    first.
-5.  Exact unique-participant deduplication policy and retention of
-    participant identity.
-6.  Which participant demographic fields are genuinely required and who
-    may access them.
-7.  Attendance policy, work schedules, grace periods and overtime.
-8.  Which Activity types require Admin finalization.
-9.  Whether a Project may contribute to more than one Output; if yes,
-    the resulting Lead authority and reporting rules.
-10. The authoritative Nepal geography dataset and its update process.
-11. File storage provider and retention policy.
-12. Essential offline workflows for the first field deployment.
-13. Expected number of staff, projects, participants and records.
-14. Backup, recovery and hosting choices when the project moves beyond
-    local development.
-15. Whether departments/teams need formal organization-wide structure or
-    only project/output teams.
+1. MEN is a single-organization platform, initially focused on NGO
+   operations in Nepal.
+2. Admin creates and manages Priorities and Outputs. Outputs have no
+   assigned person-in-charge/owner.
+3. Admin creates Projects under Outputs. Every Project has one mandatory
+   primary Project Lead.
+4. Admin may optionally assign Project Employees at creation. The
+   Project Lead may subsequently manage that Project's Employee
+   membership; Admin retains organization-wide authority.
+5. Only active members of a Project may be assigned to its Activities.
+   The Project Lead is the default primary accountable person for a new
+   Activity.
+6. Event activities support independently scheduled Sessions. Workshop
+   sessions may be non-consecutive and attendance is captured separately
+   for each session.
+7. External participant attendance is entered by authorized staff.
+   Standard participant signature/thumbprint collection is removed.
+8. Participants may come from another village, municipality, district,
+   NGO or community. Origin and affiliation are recorded; outside origin
+   is not a reason to reject attendance.
+9. Participant demographic data is voluntary, purpose-limited and
+   restricted. Aggregate counts are allowed when named identities are
+   unnecessary.
+10. A generic employee attendance meter is optional/configurable and
+    separate from participant attendance and project time allocation.
+11. Indicators and measurement are already a primary part of MEN, not a
+    newly invented optional module. The existing indicator foundation
+    must be strengthened with targets, measurement periods, reporting,
+    evidence and verification.
+12. Funding and finance support multiple funding partners/sources or no
+    external donor at each relevant strategy/delivery level. Funding can
+    be attributed to a Priority, Output, Project or Activity. Funding
+    attribution inherits downward only: a higher-level source is available
+    to lower levels by default, while a source added at a lower level does
+    not alter its ancestors. Lower levels may add their own sources.
+    Funding mode distinguishes donor-funded, self-funded/internal and
+    mixed funding. Project budget/expenditure management is an important
+    NGO capability.
+13. Offline field operation is mandatory because some Nepal work areas
+    have weak or no network connectivity.
+14. A project-scoped document/evidence vault is useful but optional for
+    organizations/workflows. Project documents are visible only to
+    Admins and authorized members, with stricter permissions where
+    appropriate.
+15. Optional event/activity photos or videos may support communications
+    and social-media use, with appropriate consent. Formal verification
+    can be added later; captured media is not automatically verified.
+16. Reporting is mandatory and detailed, with hierarchical access:
+    Admin sees the organization, Project Leads see their assigned Projects
+    and teams, and Employees see their own permitted records. Reports may
+    include attendance, contributions, delivery timeliness, indicators
+    and finance, with context rather than simplistic staff rankings.
+    Digital attendance is the initial requirement and must be exportable
+    to Excel; field officials may transcribe paper registers later.
+17. Geography is structured reference data, not a map-interface
+    requirement. Do not add Leaflet, map tiles, routing or road directions
+    as part of the agreed scope.
+
+## 22.2 Remaining design questions
+
+1. Whether all Project Leads have identical authority or whether a
+   primary/coordinating Lead role is needed for some workflows.
+2. Whether Activity assignment permits an unassigned draft before
+   publication, while requiring a primary accountable assignee later.
+3. Organization-wide Participant Registry matching, duplicate resolution
+   and privacy/retention rules. The registry means a reusable directory
+   of participant identities/origin details across the organization;
+   event/session registration and attendance remain separate records.
+   Anonymous/aggregate attendance remains available when identities are
+   unnecessary.
+4. Which participant demographic fields are enabled for which activity
+   purposes and which roles can view them.
+5. Whether event registration/expected attendance is needed in addition
+   to recording actual attendance, and whether invitation lists are needed.
+6. Exact attendance status rules (for example, whether Partially attended
+   is duration-based or a simple staff-selected status).
+7. Organization fiscal year, reporting calendar and default currency.
+8. Budget structure: budget lines, revisions, commitments, actual
+   expenditure and approval rules for the first finance release.
+9. Grant/funding attribution details: allocation amounts, restrictions,
+   funding period validation and reporting treatment for inherited sources.
+10. Exact employee attendance policies if the optional meter is enabled.
+11. Which event/activity types need formal review or Admin finalization.
+12. Whether a Project may contribute to more than one Output; if so,
+    governance and reporting implications.
+13. File storage provider, retention and backup policy.
+14. Offline conflict-resolution rules for concurrent edits to attendance,
+    participant details, measurements and project records.
+15. Expected staff, project, participant and evidence volumes.
 
 ------------------------------------------------------------------------
 
@@ -1530,14 +1829,19 @@ When continuing MEN development:
     an agreed requirement, a recommendation or an unresolved decision.
 5.  Do not turn planned features into claims of existing functionality.
 6.  Do not change the single-organization model into multi-tenant SaaS.
-7.  Respect Output-level Lead/Employee assignments as the intended
-    authority model.
+7.  Respect the agreed Project-scoped model: Admin owns strategy; each
+    Project has one or more Leads and optional Employees; Project roles
+    are contextual; Leads manage membership within their Project; Activity
+    assignees must be active Project Members.
 8.  Preserve the fixed app theme and existing working conventions.
 9.  Do not reopen completed authentication work without an actual issue.
 10. Do not remove or downgrade the bootstrap Admin account.
 11. Keep participant records separate from employee User accounts.
-12. Keep employee attendance separate from external participant session
-    attendance.
+    Attendance is entered by authorized staff per actual Session date;
+    later non-consecutive sessions can be created ad hoc from the
+    attendance workflow.
+12. Keep employee attendance (optional) separate from external participant session
+    attendance. Never require participant signatures/thumbprints in the standard register.
 13. Keep operational delivery progress separate from result measurement.
 14. Keep reported values separate from verified values.
 15. Keep the system offline-capable by design; never assume permanent

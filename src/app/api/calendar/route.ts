@@ -18,7 +18,8 @@ export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
   const fromValue = searchParams.get("from");
   const toValue = searchParams.get("to");
-  const requestedView = searchParams.get("view") === "team" ? "team" : "personal";
+  const requestedView =
+    searchParams.get("view") === "team" ? "team" : "personal";
 
   if (!isDateOnly(fromValue) || !isDateOnly(toValue)) {
     return NextResponse.json(
@@ -42,31 +43,36 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const assignments = access.isAdmin
+  const projectBaseWhere = {
+    organizationId: access.organizationId,
+    archivedAt: null,
+    output: {
+      archivedAt: null,
+      priority: {
+        archivedAt: null,
+      },
+    },
+  };
+
+  const leadMemberships = access.isAdmin
     ? []
-    : await prisma.outputAssignment.findMany({
+    : await prisma.projectMember.findMany({
         where: {
-          organizationId: access.organizationId,
           userId: access.userId,
-          revokedAt: null,
-          startAt: { lte: new Date() },
-          OR: [{ endAt: null }, { endAt: { gt: new Date() } }],
+          role: "LEAD",
+          leftAt: null,
+          project: projectBaseWhere,
         },
         select: {
-          outputId: true,
-          role: true,
+          projectId: true,
         },
       });
 
-  const leadOutputIds = [
-    ...new Set(
-      assignments
-        .filter((assignment) => assignment.role === "LEAD")
-        .map((assignment) => assignment.outputId),
-    ),
+  const leadProjectIds = [
+    ...new Set(leadMemberships.map((membership) => membership.projectId)),
   ];
 
-  const canViewTeam = access.isAdmin || leadOutputIds.length > 0;
+  const canViewTeam = access.isAdmin || leadProjectIds.length > 0;
 
   if (requestedView === "team" && !canViewTeam) {
     return NextResponse.json(
@@ -75,30 +81,45 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  
   const activityScope =
     requestedView === "personal"
-      ? { assignedToId: access.userId }
+      ? {
+          assignedToId: access.userId,
+          project: {
+            memberships: {
+              some: {
+                userId: access.userId,
+                leftAt: null,
+              },
+            },
+          },
+        }
       : access.isAdmin
         ? {}
         : {
             OR: [
-              { project: { outputId: { in: leadOutputIds } } },
-              { assignedToId: access.userId },
+              {
+                projectId: {
+                  in: leadProjectIds,
+                },
+              },
+              {
+                assignedToId: access.userId,
+                project: {
+                  memberships: {
+                    some: {
+                      userId: access.userId,
+                      leftAt: null,
+                    },
+                  },
+                },
+              },
             ],
           };
 
-
   const activities = await prisma.activity.findMany({
     where: {
-      project: {
-        organizationId: access.organizationId,
-        archivedAt: null,
-        output: {
-          archivedAt: null,
-          priority: { archivedAt: null },
-        },
-      },
+      project: projectBaseWhere,
       AND: [
         {
           OR: [

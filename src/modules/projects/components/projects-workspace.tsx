@@ -29,6 +29,12 @@ type OutputOption = {
   };
 };
 
+type StaffOption = {
+  id: string;
+  fullName: string;
+  email: string;
+};
+
 type ProvinceOption = {
   id: string;
   name: string;
@@ -68,11 +74,13 @@ type Project = {
 };
 
 type ProjectsResponse = {
-  projects: Project[];
+   projects: Project[];
   outputs: OutputOption[];
   provinces: ProvinceOption[];
+  members: StaffOption[];
   canManage: boolean;
   isAdmin: boolean;
+
 };
 
 type ProjectDraft = {
@@ -85,6 +93,8 @@ type ProjectDraft = {
   budgetCurrency: "NPR" | "USD" | "INR";
   provinceIds: string[];
   districtIds: string[];
+    leadIds: string[];
+  employeeIds: string[];
 };
 
 const emptyDraft: ProjectDraft = {
@@ -97,6 +107,8 @@ const emptyDraft: ProjectDraft = {
   budgetCurrency: "NPR",
   provinceIds: [],
   districtIds: [],
+    leadIds: [],
+  employeeIds: [],
 };
 
 function formatDate(value: string | null) {
@@ -158,7 +170,7 @@ export function ProjectsWorkspace() {
   const [outputs, setOutputs] = useState<OutputOption[]>([]);
   const [provinces, setProvinces] = useState<ProvinceOption[]>([]);
   const [canManage, setCanManage] = useState(false);
-
+const [members, setMembers] = useState<StaffOption[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
@@ -167,8 +179,8 @@ export function ProjectsWorkspace() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
-  const loadProjects = useCallback(async () => {
-    setLoading(true);
+const loadProjects = useCallback(async () => {
+  setLoading(true);
     setError("");
 
     try {
@@ -183,12 +195,13 @@ export function ProjectsWorkspace() {
         throw new Error(data.error || "Unable to load projects.");
       }
 
-      const result = data as ProjectsResponse;
+    const result = data as ProjectsResponse;
 
-      setProjects(result.projects ?? []);
-      setOutputs(result.outputs ?? []);
-      setProvinces(result.provinces ?? []);
-      setCanManage(result.canManage ?? false);
+setProjects(result.projects ?? []);
+setOutputs(result.outputs ?? []);
+setProvinces(result.provinces ?? []);
+setMembers(result.members ?? []);
+setCanManage(result.canManage ?? false);
 
       const requestedOutputId =
         new URLSearchParams(window.location.search).get("outputId");
@@ -315,7 +328,15 @@ export function ProjectsWorkspace() {
       setError("Enter a valid non-negative budget amount.");
       return;
     }
+if (draft.leadIds.length === 0) {
+  setError("Assign at least one Project Lead.");
+  return;
+}
 
+if (draft.leadIds.some((id) => draft.employeeIds.includes(id))) {
+  setError("A person cannot be both a Lead and an Employee on the same Project.");
+  return;
+}
     setSaving(true);
     setError("");
     setNotice("");
@@ -335,6 +356,8 @@ export function ProjectsWorkspace() {
           budgetAmount: draft.budgetAmount.trim() || null,
           budgetCurrency: draft.budgetCurrency,
           districtIds,
+          leadIds: draft.leadIds,
+employeeIds: draft.employeeIds,
         }),
       });
 
@@ -429,8 +452,8 @@ export function ProjectsWorkspace() {
 
       {!canManage && !loading && (
         <div className="planning-message planning-message-info">
-          You can view projects within your assigned Outputs. Project creation
-          is available to Admins and assigned Output Leads.
+        You can view Projects where you are assigned as a Lead or Employee.
+Project creation is restricted to Admins.
         </div>
       )}
 
@@ -464,7 +487,75 @@ export function ProjectsWorkspace() {
                     </option>
                   ))}
                 </select>
+
               </label>
+
+              <label className="planning-field">
+  <span>Project Leads (required)</span>
+  <select
+    multiple
+    size={Math.min(Math.max(members.length, 3), 6)}
+    value={draft.leadIds}
+    onChange={(event) => {
+      const leadIds = Array.from(
+        event.currentTarget.selectedOptions,
+        (option) => option.value,
+      );
+
+      setDraft((current) => ({
+        ...current,
+        leadIds,
+        employeeIds: current.employeeIds.filter(
+          (id) => !leadIds.includes(id),
+        ),
+      }));
+    }}
+    required
+  >
+    {members.map((member) => (
+      <option key={member.id} value={member.id}>
+        {member.fullName} — {member.email}
+      </option>
+    ))}
+  </select>
+  <p className="planning-field-hint">
+    Select one or more Leads responsible for this Project.
+  </p>
+</label>
+
+<label className="planning-field">
+  <span>Project Employees (optional)</span>
+  <select
+    multiple
+    size={Math.min(Math.max(members.length, 3), 6)}
+    value={draft.employeeIds}
+    onChange={(event) => {
+      const employeeIds = Array.from(
+        event.currentTarget.selectedOptions,
+        (option) => option.value,
+      );
+
+      setDraft((current) => ({
+        ...current,
+        employeeIds,
+        leadIds: current.leadIds.filter(
+          (id) => !employeeIds.includes(id),
+        ),
+      }));
+    }}
+  >
+    {members
+      .filter((member) => !draft.leadIds.includes(member.id))
+      .map((member) => (
+        <option key={member.id} value={member.id}>
+          {member.fullName} — {member.email}
+        </option>
+      ))}
+  </select>
+  <p className="planning-field-hint">
+    Employees can be added now or later.
+  </p>
+</label>
 
               <label className="planning-field">
                 <span>Project name</span>
@@ -604,7 +695,8 @@ export function ProjectsWorkspace() {
                   !draft.name.trim() ||
                   !draft.outputId ||
                   draft.provinceIds.length === 0 ||
-                  draft.districtIds.length === 0
+                  draft.districtIds.length === 0 ||
+                  draft.leadIds.length === 0 
                 }
               >
                 {saving ? (
@@ -640,8 +732,7 @@ export function ProjectsWorkspace() {
             </div>
             <h3>No projects found</h3>
             <p>
-              Projects will appear here once they have been created under an
-              Output you can access.
+             Projects will appear here once you have been assigned to them.
             </p>
 
             {canManage && outputs.length > 0 && (

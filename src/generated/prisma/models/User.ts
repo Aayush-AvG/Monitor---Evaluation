@@ -276,6 +276,9 @@ export type UserWhereInput = {
   accountRestrictions?: Prisma.AccountRestrictionListRelationFilter
   employmentRecords?: Prisma.EmploymentRecordListRelationFilter
   employmentActions?: Prisma.EmploymentRecordListRelationFilter
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentListRelationFilter
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentListRelationFilter
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -329,6 +332,9 @@ export type UserOrderByWithRelationInput = {
   accountRestrictions?: Prisma.AccountRestrictionOrderByRelationAggregateInput
   employmentRecords?: Prisma.employmentRecordOrderByRelationAggregateInput
   employmentActions?: Prisma.employmentRecordOrderByRelationAggregateInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentOrderByRelationAggregateInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentOrderByRelationAggregateInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -385,6 +391,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   accountRestrictions?: Prisma.AccountRestrictionListRelationFilter
   employmentRecords?: Prisma.EmploymentRecordListRelationFilter
   employmentActions?: Prisma.EmploymentRecordListRelationFilter
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentListRelationFilter
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentListRelationFilter
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentListRelationFilter
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -473,6 +482,9 @@ export type UserCreateInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -525,6 +537,9 @@ export type UserUncheckedCreateInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUpdateInput = {
@@ -577,6 +592,9 @@ export type UserUpdateInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -629,6 +647,9 @@ export type UserUncheckedUpdateInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -808,6 +829,52 @@ export type UserUncheckedUpdateManyWithoutApprovedByNestedInput = {
   update?: Prisma.UserUpdateWithWhereUniqueWithoutApprovedByInput | Prisma.UserUpdateWithWhereUniqueWithoutApprovedByInput[]
   updateMany?: Prisma.UserUpdateManyWithWhereWithoutApprovedByInput | Prisma.UserUpdateManyWithWhereWithoutApprovedByInput[]
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserCreateNestedOneWithoutActivityAssignmentsReceivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivityAssignmentsReceivedInput, Prisma.UserUncheckedCreateWithoutActivityAssignmentsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivityAssignmentsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutActivityAssignmentsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivityAssignmentsCreatedInput, Prisma.UserUncheckedCreateWithoutActivityAssignmentsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivityAssignmentsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutActivityAssignmentsRemovedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivityAssignmentsRemovedInput, Prisma.UserUncheckedCreateWithoutActivityAssignmentsRemovedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivityAssignmentsRemovedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutActivityAssignmentsReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivityAssignmentsReceivedInput, Prisma.UserUncheckedCreateWithoutActivityAssignmentsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivityAssignmentsReceivedInput
+  upsert?: Prisma.UserUpsertWithoutActivityAssignmentsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutActivityAssignmentsReceivedInput, Prisma.UserUpdateWithoutActivityAssignmentsReceivedInput>, Prisma.UserUncheckedUpdateWithoutActivityAssignmentsReceivedInput>
+}
+
+export type UserUpdateOneWithoutActivityAssignmentsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivityAssignmentsCreatedInput, Prisma.UserUncheckedCreateWithoutActivityAssignmentsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivityAssignmentsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutActivityAssignmentsCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutActivityAssignmentsCreatedInput, Prisma.UserUpdateWithoutActivityAssignmentsCreatedInput>, Prisma.UserUncheckedUpdateWithoutActivityAssignmentsCreatedInput>
+}
+
+export type UserUpdateOneWithoutActivityAssignmentsRemovedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivityAssignmentsRemovedInput, Prisma.UserUncheckedCreateWithoutActivityAssignmentsRemovedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivityAssignmentsRemovedInput
+  upsert?: Prisma.UserUpsertWithoutActivityAssignmentsRemovedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutActivityAssignmentsRemovedInput, Prisma.UserUpdateWithoutActivityAssignmentsRemovedInput>, Prisma.UserUncheckedUpdateWithoutActivityAssignmentsRemovedInput>
 }
 
 export type UserCreateNestedOneWithoutSessionsInput = {
@@ -1399,6 +1466,9 @@ export type UserCreateWithoutApprovedUsersInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedUsersInput = {
@@ -1450,6 +1520,9 @@ export type UserUncheckedCreateWithoutApprovedUsersInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedUsersInput = {
@@ -1506,6 +1579,9 @@ export type UserCreateWithoutApprovedByInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedByInput = {
@@ -1557,6 +1633,9 @@ export type UserUncheckedCreateWithoutApprovedByInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedByInput = {
@@ -1629,6 +1708,9 @@ export type UserUpdateWithoutApprovedUsersInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedUsersInput = {
@@ -1680,6 +1762,9 @@ export type UserUncheckedUpdateWithoutApprovedUsersInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutApprovedByInput = {
@@ -1714,6 +1799,702 @@ export type UserScalarWhereInput = {
   approvedById?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+}
+
+export type UserCreateWithoutActivityAssignmentsReceivedInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutActivityAssignmentsReceivedInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutActivityAssignmentsReceivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivityAssignmentsReceivedInput, Prisma.UserUncheckedCreateWithoutActivityAssignmentsReceivedInput>
+}
+
+export type UserCreateWithoutActivityAssignmentsCreatedInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutActivityAssignmentsCreatedInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutActivityAssignmentsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivityAssignmentsCreatedInput, Prisma.UserUncheckedCreateWithoutActivityAssignmentsCreatedInput>
+}
+
+export type UserCreateWithoutActivityAssignmentsRemovedInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserUncheckedCreateWithoutActivityAssignmentsRemovedInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+}
+
+export type UserCreateOrConnectWithoutActivityAssignmentsRemovedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivityAssignmentsRemovedInput, Prisma.UserUncheckedCreateWithoutActivityAssignmentsRemovedInput>
+}
+
+export type UserUpsertWithoutActivityAssignmentsReceivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutActivityAssignmentsReceivedInput, Prisma.UserUncheckedUpdateWithoutActivityAssignmentsReceivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivityAssignmentsReceivedInput, Prisma.UserUncheckedCreateWithoutActivityAssignmentsReceivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutActivityAssignmentsReceivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutActivityAssignmentsReceivedInput, Prisma.UserUncheckedUpdateWithoutActivityAssignmentsReceivedInput>
+}
+
+export type UserUpdateWithoutActivityAssignmentsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutActivityAssignmentsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUpsertWithoutActivityAssignmentsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutActivityAssignmentsCreatedInput, Prisma.UserUncheckedUpdateWithoutActivityAssignmentsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivityAssignmentsCreatedInput, Prisma.UserUncheckedCreateWithoutActivityAssignmentsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutActivityAssignmentsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutActivityAssignmentsCreatedInput, Prisma.UserUncheckedUpdateWithoutActivityAssignmentsCreatedInput>
+}
+
+export type UserUpdateWithoutActivityAssignmentsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutActivityAssignmentsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUpsertWithoutActivityAssignmentsRemovedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutActivityAssignmentsRemovedInput, Prisma.UserUncheckedUpdateWithoutActivityAssignmentsRemovedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivityAssignmentsRemovedInput, Prisma.UserUncheckedCreateWithoutActivityAssignmentsRemovedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutActivityAssignmentsRemovedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutActivityAssignmentsRemovedInput, Prisma.UserUncheckedUpdateWithoutActivityAssignmentsRemovedInput>
+}
+
+export type UserUpdateWithoutActivityAssignmentsRemovedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutActivityAssignmentsRemovedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -1765,6 +2546,9 @@ export type UserCreateWithoutSessionsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1816,6 +2600,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1883,6 +2670,9 @@ export type UserUpdateWithoutSessionsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1934,6 +2724,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -1985,6 +2778,9 @@ export type UserCreateWithoutAccountsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -2036,6 +2832,9 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -2103,6 +2902,9 @@ export type UserUpdateWithoutAccountsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -2154,6 +2956,9 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutOrganizationMembershipsInput = {
@@ -2205,6 +3010,9 @@ export type UserCreateWithoutOrganizationMembershipsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutOrganizationMembershipsInput = {
@@ -2256,6 +3064,9 @@ export type UserUncheckedCreateWithoutOrganizationMembershipsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutOrganizationMembershipsInput = {
@@ -2323,6 +3134,9 @@ export type UserUpdateWithoutOrganizationMembershipsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrganizationMembershipsInput = {
@@ -2374,6 +3188,9 @@ export type UserUncheckedUpdateWithoutOrganizationMembershipsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutCreatedPrioritiesInput = {
@@ -2425,6 +3242,9 @@ export type UserCreateWithoutCreatedPrioritiesInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPrioritiesInput = {
@@ -2476,6 +3296,9 @@ export type UserUncheckedCreateWithoutCreatedPrioritiesInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPrioritiesInput = {
@@ -2543,6 +3366,9 @@ export type UserUpdateWithoutCreatedPrioritiesInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPrioritiesInput = {
@@ -2594,6 +3420,9 @@ export type UserUncheckedUpdateWithoutCreatedPrioritiesInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutCreatedOutputsInput = {
@@ -2645,6 +3474,9 @@ export type UserCreateWithoutCreatedOutputsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedOutputsInput = {
@@ -2696,6 +3528,9 @@ export type UserUncheckedCreateWithoutCreatedOutputsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedOutputsInput = {
@@ -2763,6 +3598,9 @@ export type UserUpdateWithoutCreatedOutputsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedOutputsInput = {
@@ -2814,6 +3652,9 @@ export type UserUncheckedUpdateWithoutCreatedOutputsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutCreatedIndicatorsInput = {
@@ -2865,6 +3706,9 @@ export type UserCreateWithoutCreatedIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedIndicatorsInput = {
@@ -2916,6 +3760,9 @@ export type UserUncheckedCreateWithoutCreatedIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedIndicatorsInput = {
@@ -2972,6 +3819,9 @@ export type UserCreateWithoutResponsibleIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutResponsibleIndicatorsInput = {
@@ -3023,6 +3873,9 @@ export type UserUncheckedCreateWithoutResponsibleIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutResponsibleIndicatorsInput = {
@@ -3079,6 +3932,9 @@ export type UserCreateWithoutRecordedIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedIndicatorsInput = {
@@ -3130,6 +3986,9 @@ export type UserUncheckedCreateWithoutRecordedIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedIndicatorsInput = {
@@ -3186,6 +4045,9 @@ export type UserCreateWithoutVerifiedIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedIndicatorsInput = {
@@ -3237,6 +4099,9 @@ export type UserUncheckedCreateWithoutVerifiedIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedIndicatorsInput = {
@@ -3304,6 +4169,9 @@ export type UserUpdateWithoutCreatedIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedIndicatorsInput = {
@@ -3355,6 +4223,9 @@ export type UserUncheckedUpdateWithoutCreatedIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithoutResponsibleIndicatorsInput = {
@@ -3417,6 +4288,9 @@ export type UserUpdateWithoutResponsibleIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResponsibleIndicatorsInput = {
@@ -3468,6 +4342,9 @@ export type UserUncheckedUpdateWithoutResponsibleIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithoutRecordedIndicatorsInput = {
@@ -3530,6 +4407,9 @@ export type UserUpdateWithoutRecordedIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedIndicatorsInput = {
@@ -3581,6 +4461,9 @@ export type UserUncheckedUpdateWithoutRecordedIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithoutVerifiedIndicatorsInput = {
@@ -3643,6 +4526,9 @@ export type UserUpdateWithoutVerifiedIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedIndicatorsInput = {
@@ -3694,6 +4580,9 @@ export type UserUncheckedUpdateWithoutVerifiedIndicatorsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutCreatedProjectsInput = {
@@ -3745,6 +4634,9 @@ export type UserCreateWithoutCreatedProjectsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedProjectsInput = {
@@ -3796,6 +4688,9 @@ export type UserUncheckedCreateWithoutCreatedProjectsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedProjectsInput = {
@@ -3863,6 +4758,9 @@ export type UserUpdateWithoutCreatedProjectsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedProjectsInput = {
@@ -3914,6 +4812,9 @@ export type UserUncheckedUpdateWithoutCreatedProjectsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutAssignedActivitiesInput = {
@@ -3965,6 +4866,9 @@ export type UserCreateWithoutAssignedActivitiesInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedActivitiesInput = {
@@ -4016,6 +4920,9 @@ export type UserUncheckedCreateWithoutAssignedActivitiesInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedActivitiesInput = {
@@ -4072,6 +4979,9 @@ export type UserCreateWithoutCreatedActivitiesInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedActivitiesInput = {
@@ -4123,6 +5033,9 @@ export type UserUncheckedCreateWithoutCreatedActivitiesInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedActivitiesInput = {
@@ -4190,6 +5103,9 @@ export type UserUpdateWithoutAssignedActivitiesInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedActivitiesInput = {
@@ -4241,6 +5157,9 @@ export type UserUncheckedUpdateWithoutAssignedActivitiesInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedActivitiesInput = {
@@ -4303,6 +5222,9 @@ export type UserUpdateWithoutCreatedActivitiesInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedActivitiesInput = {
@@ -4354,6 +5276,9 @@ export type UserUncheckedUpdateWithoutCreatedActivitiesInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutOutputAssignmentsInput = {
@@ -4405,6 +5330,9 @@ export type UserCreateWithoutOutputAssignmentsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutOutputAssignmentsInput = {
@@ -4456,6 +5384,9 @@ export type UserUncheckedCreateWithoutOutputAssignmentsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutOutputAssignmentsInput = {
@@ -4512,6 +5443,9 @@ export type UserCreateWithoutOutputAssignmentsCreatedInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutOutputAssignmentsCreatedInput = {
@@ -4563,6 +5497,9 @@ export type UserUncheckedCreateWithoutOutputAssignmentsCreatedInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutOutputAssignmentsCreatedInput = {
@@ -4619,6 +5556,9 @@ export type UserCreateWithoutOutputAssignmentsRevokedInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutOutputAssignmentsRevokedInput = {
@@ -4670,6 +5610,9 @@ export type UserUncheckedCreateWithoutOutputAssignmentsRevokedInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutOutputAssignmentsRevokedInput = {
@@ -4737,6 +5680,9 @@ export type UserUpdateWithoutOutputAssignmentsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOutputAssignmentsInput = {
@@ -4788,6 +5734,9 @@ export type UserUncheckedUpdateWithoutOutputAssignmentsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithoutOutputAssignmentsCreatedInput = {
@@ -4850,6 +5799,9 @@ export type UserUpdateWithoutOutputAssignmentsCreatedInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOutputAssignmentsCreatedInput = {
@@ -4901,6 +5853,9 @@ export type UserUncheckedUpdateWithoutOutputAssignmentsCreatedInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithoutOutputAssignmentsRevokedInput = {
@@ -4963,6 +5918,9 @@ export type UserUpdateWithoutOutputAssignmentsRevokedInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOutputAssignmentsRevokedInput = {
@@ -5014,6 +5972,9 @@ export type UserUncheckedUpdateWithoutOutputAssignmentsRevokedInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutProjectMembershipsInput = {
@@ -5065,6 +6026,9 @@ export type UserCreateWithoutProjectMembershipsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutProjectMembershipsInput = {
@@ -5116,6 +6080,9 @@ export type UserUncheckedCreateWithoutProjectMembershipsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutProjectMembershipsInput = {
@@ -5183,6 +6150,9 @@ export type UserUpdateWithoutProjectMembershipsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
@@ -5234,6 +6204,9 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutTeamMembershipsInput = {
@@ -5285,6 +6258,9 @@ export type UserCreateWithoutTeamMembershipsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutTeamMembershipsInput = {
@@ -5336,6 +6312,9 @@ export type UserUncheckedCreateWithoutTeamMembershipsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutTeamMembershipsInput = {
@@ -5403,6 +6382,9 @@ export type UserUpdateWithoutTeamMembershipsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
@@ -5454,6 +6436,9 @@ export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutAttendanceRecordsInput = {
@@ -5505,6 +6490,9 @@ export type UserCreateWithoutAttendanceRecordsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutAttendanceRecordsInput = {
@@ -5556,6 +6544,9 @@ export type UserUncheckedCreateWithoutAttendanceRecordsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutAttendanceRecordsInput = {
@@ -5612,6 +6603,9 @@ export type UserCreateWithoutRecordedAttendanceInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedAttendanceInput = {
@@ -5663,6 +6657,9 @@ export type UserUncheckedCreateWithoutRecordedAttendanceInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedAttendanceInput = {
@@ -5730,6 +6727,9 @@ export type UserUpdateWithoutAttendanceRecordsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendanceRecordsInput = {
@@ -5781,6 +6781,9 @@ export type UserUncheckedUpdateWithoutAttendanceRecordsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithoutRecordedAttendanceInput = {
@@ -5843,6 +6846,9 @@ export type UserUpdateWithoutRecordedAttendanceInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedAttendanceInput = {
@@ -5894,6 +6900,9 @@ export type UserUncheckedUpdateWithoutRecordedAttendanceInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutTimeEntriesInput = {
@@ -5945,6 +6954,9 @@ export type UserCreateWithoutTimeEntriesInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutTimeEntriesInput = {
@@ -5996,6 +7008,9 @@ export type UserUncheckedCreateWithoutTimeEntriesInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutTimeEntriesInput = {
@@ -6063,6 +7078,9 @@ export type UserUpdateWithoutTimeEntriesInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTimeEntriesInput = {
@@ -6114,6 +7132,9 @@ export type UserUncheckedUpdateWithoutTimeEntriesInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutReportsInput = {
@@ -6165,6 +7186,9 @@ export type UserCreateWithoutReportsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutReportsInput = {
@@ -6216,6 +7240,9 @@ export type UserUncheckedCreateWithoutReportsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutReportsInput = {
@@ -6283,6 +7310,9 @@ export type UserUpdateWithoutReportsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReportsInput = {
@@ -6334,6 +7364,9 @@ export type UserUncheckedUpdateWithoutReportsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutRequestedApprovalsInput = {
@@ -6385,6 +7418,9 @@ export type UserCreateWithoutRequestedApprovalsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutRequestedApprovalsInput = {
@@ -6436,6 +7472,9 @@ export type UserUncheckedCreateWithoutRequestedApprovalsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutRequestedApprovalsInput = {
@@ -6492,6 +7531,9 @@ export type UserCreateWithoutReviewedApprovalsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutReviewedApprovalsInput = {
@@ -6543,6 +7585,9 @@ export type UserUncheckedCreateWithoutReviewedApprovalsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutReviewedApprovalsInput = {
@@ -6610,6 +7655,9 @@ export type UserUpdateWithoutRequestedApprovalsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedApprovalsInput = {
@@ -6661,6 +7709,9 @@ export type UserUncheckedUpdateWithoutRequestedApprovalsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithoutReviewedApprovalsInput = {
@@ -6723,6 +7774,9 @@ export type UserUpdateWithoutReviewedApprovalsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedApprovalsInput = {
@@ -6774,6 +7828,9 @@ export type UserUncheckedUpdateWithoutReviewedApprovalsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutUploadedEvidenceInput = {
@@ -6825,6 +7882,9 @@ export type UserCreateWithoutUploadedEvidenceInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutUploadedEvidenceInput = {
@@ -6876,6 +7936,9 @@ export type UserUncheckedCreateWithoutUploadedEvidenceInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutUploadedEvidenceInput = {
@@ -6943,6 +8006,9 @@ export type UserUpdateWithoutUploadedEvidenceInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedEvidenceInput = {
@@ -6994,6 +8060,9 @@ export type UserUncheckedUpdateWithoutUploadedEvidenceInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutCommentsInput = {
@@ -7045,6 +8114,9 @@ export type UserCreateWithoutCommentsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutCommentsInput = {
@@ -7096,6 +8168,9 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutCommentsInput = {
@@ -7163,6 +8238,9 @@ export type UserUpdateWithoutCommentsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommentsInput = {
@@ -7214,6 +8292,9 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -7265,6 +8346,9 @@ export type UserCreateWithoutNotificationsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -7316,6 +8400,9 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -7383,6 +8470,9 @@ export type UserUpdateWithoutNotificationsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -7434,6 +8524,9 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -7485,6 +8578,9 @@ export type UserCreateWithoutAuditLogsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -7536,6 +8632,9 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -7603,6 +8702,9 @@ export type UserUpdateWithoutAuditLogsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -7654,6 +8756,9 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutSyncMutationsInput = {
@@ -7705,6 +8810,9 @@ export type UserCreateWithoutSyncMutationsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutSyncMutationsInput = {
@@ -7756,6 +8864,9 @@ export type UserUncheckedCreateWithoutSyncMutationsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutSyncMutationsInput = {
@@ -7823,6 +8934,9 @@ export type UserUpdateWithoutSyncMutationsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSyncMutationsInput = {
@@ -7874,6 +8988,9 @@ export type UserUncheckedUpdateWithoutSyncMutationsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutOnboardingApplicationInput = {
@@ -7925,6 +9042,9 @@ export type UserCreateWithoutOnboardingApplicationInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutOnboardingApplicationInput = {
@@ -7976,6 +9096,9 @@ export type UserUncheckedCreateWithoutOnboardingApplicationInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutOnboardingApplicationInput = {
@@ -8032,6 +9155,9 @@ export type UserCreateWithoutReviewedApplicationsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutReviewedApplicationsInput = {
@@ -8083,6 +9209,9 @@ export type UserUncheckedCreateWithoutReviewedApplicationsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutReviewedApplicationsInput = {
@@ -8150,6 +9279,9 @@ export type UserUpdateWithoutOnboardingApplicationInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOnboardingApplicationInput = {
@@ -8201,6 +9333,9 @@ export type UserUncheckedUpdateWithoutOnboardingApplicationInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithoutReviewedApplicationsInput = {
@@ -8263,6 +9398,9 @@ export type UserUpdateWithoutReviewedApplicationsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedApplicationsInput = {
@@ -8314,6 +9452,9 @@ export type UserUncheckedUpdateWithoutReviewedApplicationsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutReviewedAppealsInput = {
@@ -8365,6 +9506,9 @@ export type UserCreateWithoutReviewedAppealsInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutReviewedAppealsInput = {
@@ -8416,6 +9560,9 @@ export type UserUncheckedCreateWithoutReviewedAppealsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutReviewedAppealsInput = {
@@ -8483,6 +9630,9 @@ export type UserUpdateWithoutReviewedAppealsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedAppealsInput = {
@@ -8534,6 +9684,9 @@ export type UserUncheckedUpdateWithoutReviewedAppealsInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutAccountRestrictionsInput = {
@@ -8585,6 +9738,9 @@ export type UserCreateWithoutAccountRestrictionsInput = {
   restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountRestrictionsInput = {
@@ -8636,6 +9792,9 @@ export type UserUncheckedCreateWithoutAccountRestrictionsInput = {
   restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountRestrictionsInput = {
@@ -8692,6 +9851,9 @@ export type UserCreateWithoutRestrictionsCreatedInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutRestrictionsCreatedInput = {
@@ -8743,6 +9905,9 @@ export type UserUncheckedCreateWithoutRestrictionsCreatedInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutRestrictionsCreatedInput = {
@@ -8799,6 +9964,9 @@ export type UserCreateWithoutRestrictionsRestoredInput = {
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutRestrictionsRestoredInput = {
@@ -8850,6 +10018,9 @@ export type UserUncheckedCreateWithoutRestrictionsRestoredInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutRestrictionsRestoredInput = {
@@ -8917,6 +10088,9 @@ export type UserUpdateWithoutAccountRestrictionsInput = {
   restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountRestrictionsInput = {
@@ -8968,6 +10142,9 @@ export type UserUncheckedUpdateWithoutAccountRestrictionsInput = {
   restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithoutRestrictionsCreatedInput = {
@@ -9030,6 +10207,9 @@ export type UserUpdateWithoutRestrictionsCreatedInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRestrictionsCreatedInput = {
@@ -9081,6 +10261,9 @@ export type UserUncheckedUpdateWithoutRestrictionsCreatedInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithoutRestrictionsRestoredInput = {
@@ -9143,6 +10326,9 @@ export type UserUpdateWithoutRestrictionsRestoredInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRestrictionsRestoredInput = {
@@ -9194,6 +10380,9 @@ export type UserUncheckedUpdateWithoutRestrictionsRestoredInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutEmploymentRecordsInput = {
@@ -9245,6 +10434,9 @@ export type UserCreateWithoutEmploymentRecordsInput = {
   restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutEmploymentRecordsInput = {
@@ -9296,6 +10488,9 @@ export type UserUncheckedCreateWithoutEmploymentRecordsInput = {
   restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutEmploymentRecordsInput = {
@@ -9352,6 +10547,9 @@ export type UserCreateWithoutEmploymentActionsInput = {
   restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
   accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutEmploymentActionsInput = {
@@ -9403,6 +10601,9 @@ export type UserUncheckedCreateWithoutEmploymentActionsInput = {
   restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
   accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
   employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutEmploymentActionsInput = {
@@ -9470,6 +10671,9 @@ export type UserUpdateWithoutEmploymentRecordsInput = {
   restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmploymentRecordsInput = {
@@ -9521,6 +10725,9 @@ export type UserUncheckedUpdateWithoutEmploymentRecordsInput = {
   restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUpsertWithoutEmploymentActionsInput = {
@@ -9583,6 +10790,9 @@ export type UserUpdateWithoutEmploymentActionsInput = {
   restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmploymentActionsInput = {
@@ -9634,6 +10844,9 @@ export type UserUncheckedUpdateWithoutEmploymentActionsInput = {
   restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateManyApprovedByInput = {
@@ -9699,6 +10912,9 @@ export type UserUpdateWithoutApprovedByInput = {
   accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedByInput = {
@@ -9750,6 +10966,9 @@ export type UserUncheckedUpdateWithoutApprovedByInput = {
   accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
   employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
   employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutApprovedByInput = {
@@ -9808,6 +11027,9 @@ export type UserCountOutputType = {
   accountRestrictions: number
   employmentRecords: number
   employmentActions: number
+  activityAssignmentsReceived: number
+  activityAssignmentsCreated: number
+  activityAssignmentsRemoved: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -9847,6 +11069,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   accountRestrictions?: boolean | UserCountOutputTypeCountAccountRestrictionsArgs
   employmentRecords?: boolean | UserCountOutputTypeCountEmploymentRecordsArgs
   employmentActions?: boolean | UserCountOutputTypeCountEmploymentActionsArgs
+  activityAssignmentsReceived?: boolean | UserCountOutputTypeCountActivityAssignmentsReceivedArgs
+  activityAssignmentsCreated?: boolean | UserCountOutputTypeCountActivityAssignmentsCreatedArgs
+  activityAssignmentsRemoved?: boolean | UserCountOutputTypeCountActivityAssignmentsRemovedArgs
 }
 
 /**
@@ -10111,6 +11336,27 @@ export type UserCountOutputTypeCountEmploymentActionsArgs<ExtArgs extends runtim
   where?: Prisma.employmentRecordWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountActivityAssignmentsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ActivityAssignmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountActivityAssignmentsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ActivityAssignmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountActivityAssignmentsRemovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ActivityAssignmentWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -10163,6 +11409,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   accountRestrictions?: boolean | Prisma.User$accountRestrictionsArgs<ExtArgs>
   employmentRecords?: boolean | Prisma.User$employmentRecordsArgs<ExtArgs>
   employmentActions?: boolean | Prisma.User$employmentActionsArgs<ExtArgs>
+  activityAssignmentsReceived?: boolean | Prisma.User$activityAssignmentsReceivedArgs<ExtArgs>
+  activityAssignmentsCreated?: boolean | Prisma.User$activityAssignmentsCreatedArgs<ExtArgs>
+  activityAssignmentsRemoved?: boolean | Prisma.User$activityAssignmentsRemovedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -10253,6 +11502,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   accountRestrictions?: boolean | Prisma.User$accountRestrictionsArgs<ExtArgs>
   employmentRecords?: boolean | Prisma.User$employmentRecordsArgs<ExtArgs>
   employmentActions?: boolean | Prisma.User$employmentActionsArgs<ExtArgs>
+  activityAssignmentsReceived?: boolean | Prisma.User$activityAssignmentsReceivedArgs<ExtArgs>
+  activityAssignmentsCreated?: boolean | Prisma.User$activityAssignmentsCreatedArgs<ExtArgs>
+  activityAssignmentsRemoved?: boolean | Prisma.User$activityAssignmentsRemovedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -10303,6 +11555,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     accountRestrictions: Prisma.$AccountRestrictionPayload<ExtArgs>[]
     employmentRecords: Prisma.$employmentRecordPayload<ExtArgs>[]
     employmentActions: Prisma.$employmentRecordPayload<ExtArgs>[]
+    activityAssignmentsReceived: Prisma.$ActivityAssignmentPayload<ExtArgs>[]
+    activityAssignmentsCreated: Prisma.$ActivityAssignmentPayload<ExtArgs>[]
+    activityAssignmentsRemoved: Prisma.$ActivityAssignmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -10749,6 +12004,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   accountRestrictions<T extends Prisma.User$accountRestrictionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountRestrictionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountRestrictionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   employmentRecords<T extends Prisma.User$employmentRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$employmentRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$employmentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   employmentActions<T extends Prisma.User$employmentActionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$employmentActionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$employmentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  activityAssignmentsReceived<T extends Prisma.User$activityAssignmentsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$activityAssignmentsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  activityAssignmentsCreated<T extends Prisma.User$activityAssignmentsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$activityAssignmentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  activityAssignmentsRemoved<T extends Prisma.User$activityAssignmentsRemovedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$activityAssignmentsRemovedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12090,6 +13348,78 @@ export type User$employmentActionsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.EmploymentRecordScalarFieldEnum | Prisma.EmploymentRecordScalarFieldEnum[]
+}
+
+/**
+ * User.activityAssignmentsReceived
+ */
+export type User$activityAssignmentsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ActivityAssignment
+   */
+  select?: Prisma.ActivityAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ActivityAssignment
+   */
+  omit?: Prisma.ActivityAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityAssignmentInclude<ExtArgs> | null
+  where?: Prisma.ActivityAssignmentWhereInput
+  orderBy?: Prisma.ActivityAssignmentOrderByWithRelationInput | Prisma.ActivityAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.ActivityAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ActivityAssignmentScalarFieldEnum | Prisma.ActivityAssignmentScalarFieldEnum[]
+}
+
+/**
+ * User.activityAssignmentsCreated
+ */
+export type User$activityAssignmentsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ActivityAssignment
+   */
+  select?: Prisma.ActivityAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ActivityAssignment
+   */
+  omit?: Prisma.ActivityAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityAssignmentInclude<ExtArgs> | null
+  where?: Prisma.ActivityAssignmentWhereInput
+  orderBy?: Prisma.ActivityAssignmentOrderByWithRelationInput | Prisma.ActivityAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.ActivityAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ActivityAssignmentScalarFieldEnum | Prisma.ActivityAssignmentScalarFieldEnum[]
+}
+
+/**
+ * User.activityAssignmentsRemoved
+ */
+export type User$activityAssignmentsRemovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ActivityAssignment
+   */
+  select?: Prisma.ActivityAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ActivityAssignment
+   */
+  omit?: Prisma.ActivityAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivityAssignmentInclude<ExtArgs> | null
+  where?: Prisma.ActivityAssignmentWhereInput
+  orderBy?: Prisma.ActivityAssignmentOrderByWithRelationInput | Prisma.ActivityAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.ActivityAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ActivityAssignmentScalarFieldEnum | Prisma.ActivityAssignmentScalarFieldEnum[]
 }
 
 /**

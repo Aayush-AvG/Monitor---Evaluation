@@ -52,6 +52,11 @@ export type Organization = Prisma.OrganizationModel
  */
 export type User = Prisma.UserModel
 /**
+ * Model ActivityAssignment
+ * 
+ */
+export type ActivityAssignment = Prisma.ActivityAssignmentModel
+/**
  * Model Session
  * 
  */

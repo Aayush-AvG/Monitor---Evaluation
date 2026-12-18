@@ -30,6 +30,8 @@ export type ProjectMemberMinAggregateOutputType = {
   userId: string | null
   role: $Enums.ProjectRole | null
   joinedAt: Date | null
+  leftAt: Date | null
+  removedById: string | null
 }
 
 export type ProjectMemberMaxAggregateOutputType = {
@@ -38,6 +40,8 @@ export type ProjectMemberMaxAggregateOutputType = {
   userId: string | null
   role: $Enums.ProjectRole | null
   joinedAt: Date | null
+  leftAt: Date | null
+  removedById: string | null
 }
 
 export type ProjectMemberCountAggregateOutputType = {
@@ -46,6 +50,8 @@ export type ProjectMemberCountAggregateOutputType = {
   userId: number
   role: number
   joinedAt: number
+  leftAt: number
+  removedById: number
   _all: number
 }
 
@@ -56,6 +62,8 @@ export type ProjectMemberMinAggregateInputType = {
   userId?: true
   role?: true
   joinedAt?: true
+  leftAt?: true
+  removedById?: true
 }
 
 export type ProjectMemberMaxAggregateInputType = {
@@ -64,6 +72,8 @@ export type ProjectMemberMaxAggregateInputType = {
   userId?: true
   role?: true
   joinedAt?: true
+  leftAt?: true
+  removedById?: true
 }
 
 export type ProjectMemberCountAggregateInputType = {
@@ -72,6 +82,8 @@ export type ProjectMemberCountAggregateInputType = {
   userId?: true
   role?: true
   joinedAt?: true
+  leftAt?: true
+  removedById?: true
   _all?: true
 }
 
@@ -153,6 +165,8 @@ export type ProjectMemberGroupByOutputType = {
   userId: string
   role: $Enums.ProjectRole
   joinedAt: Date
+  leftAt: Date | null
+  removedById: string | null
   _count: ProjectMemberCountAggregateOutputType | null
   _min: ProjectMemberMinAggregateOutputType | null
   _max: ProjectMemberMaxAggregateOutputType | null
@@ -182,6 +196,8 @@ export type ProjectMemberWhereInput = {
   userId?: Prisma.StringFilter<"ProjectMember"> | string
   role?: Prisma.EnumProjectRoleFilter<"ProjectMember"> | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFilter<"ProjectMember"> | Date | string
+  leftAt?: Prisma.DateTimeNullableFilter<"ProjectMember"> | Date | string | null
+  removedById?: Prisma.StringNullableFilter<"ProjectMember"> | string | null
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
@@ -192,6 +208,8 @@ export type ProjectMemberOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
+  leftAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  removedById?: Prisma.SortOrderInput | Prisma.SortOrder
   project?: Prisma.ProjectOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
 }
@@ -206,6 +224,8 @@ export type ProjectMemberWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.StringFilter<"ProjectMember"> | string
   role?: Prisma.EnumProjectRoleFilter<"ProjectMember"> | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFilter<"ProjectMember"> | Date | string
+  leftAt?: Prisma.DateTimeNullableFilter<"ProjectMember"> | Date | string | null
+  removedById?: Prisma.StringNullableFilter<"ProjectMember"> | string | null
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "projectId_userId">
@@ -216,6 +236,8 @@ export type ProjectMemberOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
+  leftAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  removedById?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProjectMemberCountOrderByAggregateInput
   _max?: Prisma.ProjectMemberMaxOrderByAggregateInput
   _min?: Prisma.ProjectMemberMinOrderByAggregateInput
@@ -230,12 +252,16 @@ export type ProjectMemberScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"ProjectMember"> | string
   role?: Prisma.EnumProjectRoleWithAggregatesFilter<"ProjectMember"> | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeWithAggregatesFilter<"ProjectMember"> | Date | string
+  leftAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ProjectMember"> | Date | string | null
+  removedById?: Prisma.StringNullableWithAggregatesFilter<"ProjectMember"> | string | null
 }
 
 export type ProjectMemberCreateInput = {
   id?: string
   role: $Enums.ProjectRole
   joinedAt?: Date | string
+  leftAt?: Date | string | null
+  removedById?: string | null
   project: Prisma.ProjectCreateNestedOneWithoutMembershipsInput
   user: Prisma.UserCreateNestedOneWithoutProjectMembershipsInput
 }
@@ -246,12 +272,16 @@ export type ProjectMemberUncheckedCreateInput = {
   userId: string
   role: $Enums.ProjectRole
   joinedAt?: Date | string
+  leftAt?: Date | string | null
+  removedById?: string | null
 }
 
 export type ProjectMemberUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  removedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   project?: Prisma.ProjectUpdateOneRequiredWithoutMembershipsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutProjectMembershipsNestedInput
 }
@@ -262,6 +292,8 @@ export type ProjectMemberUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  removedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProjectMemberCreateManyInput = {
@@ -270,12 +302,16 @@ export type ProjectMemberCreateManyInput = {
   userId: string
   role: $Enums.ProjectRole
   joinedAt?: Date | string
+  leftAt?: Date | string | null
+  removedById?: string | null
 }
 
 export type ProjectMemberUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  removedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProjectMemberUncheckedUpdateManyInput = {
@@ -284,6 +320,8 @@ export type ProjectMemberUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  removedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProjectMemberListRelationFilter = {
@@ -307,6 +345,8 @@ export type ProjectMemberCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
+  leftAt?: Prisma.SortOrder
+  removedById?: Prisma.SortOrder
 }
 
 export type ProjectMemberMaxOrderByAggregateInput = {
@@ -315,6 +355,8 @@ export type ProjectMemberMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
+  leftAt?: Prisma.SortOrder
+  removedById?: Prisma.SortOrder
 }
 
 export type ProjectMemberMinOrderByAggregateInput = {
@@ -323,6 +365,8 @@ export type ProjectMemberMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
+  leftAt?: Prisma.SortOrder
+  removedById?: Prisma.SortOrder
 }
 
 export type ProjectMemberCreateNestedManyWithoutUserInput = {
@@ -417,6 +461,8 @@ export type ProjectMemberCreateWithoutUserInput = {
   id?: string
   role: $Enums.ProjectRole
   joinedAt?: Date | string
+  leftAt?: Date | string | null
+  removedById?: string | null
   project: Prisma.ProjectCreateNestedOneWithoutMembershipsInput
 }
 
@@ -425,6 +471,8 @@ export type ProjectMemberUncheckedCreateWithoutUserInput = {
   projectId: string
   role: $Enums.ProjectRole
   joinedAt?: Date | string
+  leftAt?: Date | string | null
+  removedById?: string | null
 }
 
 export type ProjectMemberCreateOrConnectWithoutUserInput = {
@@ -462,12 +510,16 @@ export type ProjectMemberScalarWhereInput = {
   userId?: Prisma.StringFilter<"ProjectMember"> | string
   role?: Prisma.EnumProjectRoleFilter<"ProjectMember"> | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFilter<"ProjectMember"> | Date | string
+  leftAt?: Prisma.DateTimeNullableFilter<"ProjectMember"> | Date | string | null
+  removedById?: Prisma.StringNullableFilter<"ProjectMember"> | string | null
 }
 
 export type ProjectMemberCreateWithoutProjectInput = {
   id?: string
   role: $Enums.ProjectRole
   joinedAt?: Date | string
+  leftAt?: Date | string | null
+  removedById?: string | null
   user: Prisma.UserCreateNestedOneWithoutProjectMembershipsInput
 }
 
@@ -476,6 +528,8 @@ export type ProjectMemberUncheckedCreateWithoutProjectInput = {
   userId: string
   role: $Enums.ProjectRole
   joinedAt?: Date | string
+  leftAt?: Date | string | null
+  removedById?: string | null
 }
 
 export type ProjectMemberCreateOrConnectWithoutProjectInput = {
@@ -509,12 +563,16 @@ export type ProjectMemberCreateManyUserInput = {
   projectId: string
   role: $Enums.ProjectRole
   joinedAt?: Date | string
+  leftAt?: Date | string | null
+  removedById?: string | null
 }
 
 export type ProjectMemberUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  removedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   project?: Prisma.ProjectUpdateOneRequiredWithoutMembershipsNestedInput
 }
 
@@ -523,6 +581,8 @@ export type ProjectMemberUncheckedUpdateWithoutUserInput = {
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  removedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProjectMemberUncheckedUpdateManyWithoutUserInput = {
@@ -530,6 +590,8 @@ export type ProjectMemberUncheckedUpdateManyWithoutUserInput = {
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  removedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProjectMemberCreateManyProjectInput = {
@@ -537,12 +599,16 @@ export type ProjectMemberCreateManyProjectInput = {
   userId: string
   role: $Enums.ProjectRole
   joinedAt?: Date | string
+  leftAt?: Date | string | null
+  removedById?: string | null
 }
 
 export type ProjectMemberUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  removedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutProjectMembershipsNestedInput
 }
 
@@ -551,6 +617,8 @@ export type ProjectMemberUncheckedUpdateWithoutProjectInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  removedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProjectMemberUncheckedUpdateManyWithoutProjectInput = {
@@ -558,6 +626,8 @@ export type ProjectMemberUncheckedUpdateManyWithoutProjectInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumProjectRoleFieldUpdateOperationsInput | $Enums.ProjectRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leftAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  removedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -568,6 +638,8 @@ export type ProjectMemberSelect<ExtArgs extends runtime.Types.Extensions.Interna
   userId?: boolean
   role?: boolean
   joinedAt?: boolean
+  leftAt?: boolean
+  removedById?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projectMember"]>
@@ -578,6 +650,8 @@ export type ProjectMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   userId?: boolean
   role?: boolean
   joinedAt?: boolean
+  leftAt?: boolean
+  removedById?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projectMember"]>
@@ -588,6 +662,8 @@ export type ProjectMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   userId?: boolean
   role?: boolean
   joinedAt?: boolean
+  leftAt?: boolean
+  removedById?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projectMember"]>
@@ -598,9 +674,11 @@ export type ProjectMemberSelectScalar = {
   userId?: boolean
   role?: boolean
   joinedAt?: boolean
+  leftAt?: boolean
+  removedById?: boolean
 }
 
-export type ProjectMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "userId" | "role" | "joinedAt", ExtArgs["result"]["projectMember"]>
+export type ProjectMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "userId" | "role" | "joinedAt" | "leftAt" | "removedById", ExtArgs["result"]["projectMember"]>
 export type ProjectMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -626,6 +704,8 @@ export type $ProjectMemberPayload<ExtArgs extends runtime.Types.Extensions.Inter
     userId: string
     role: $Enums.ProjectRole
     joinedAt: Date
+    leftAt: Date | null
+    removedById: string | null
   }, ExtArgs["result"]["projectMember"]>
   composites: {}
 }
@@ -1056,6 +1136,8 @@ export interface ProjectMemberFieldRefs {
   readonly userId: Prisma.FieldRef<"ProjectMember", 'String'>
   readonly role: Prisma.FieldRef<"ProjectMember", 'ProjectRole'>
   readonly joinedAt: Prisma.FieldRef<"ProjectMember", 'DateTime'>
+  readonly leftAt: Prisma.FieldRef<"ProjectMember", 'DateTime'>
+  readonly removedById: Prisma.FieldRef<"ProjectMember", 'String'>
 }
     
 

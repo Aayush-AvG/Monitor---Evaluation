@@ -1,3 +1,4 @@
+
 import "server-only";
 
 import { NextResponse } from "next/server";
@@ -78,24 +79,27 @@ export async function getStrategyAccess(request: Request) {
     organizationId: membership.organizationId,
     role: membership.role,
     isAdmin,
-    // Remains Admin-only until each route uses explicit scoped checks.
     canManage: isAdmin,
   } satisfies BaseAccess;
 }
 
+/**
+ * Output access remains assignment-based for strategy-level work.
+ * It must not be used to authorize Project or Activity access.
+ */
 async function getOutputAccessForUser(
   base: BaseAccess,
   outputId: string,
 ) {
- if (base.isAdmin) {
-  return {
-    ...base,
-    outputRole: "ADMIN" as const,
-    canView: true,
-    canLead: true,
-    canWork: true,
-  };
-}
+  if (base.isAdmin) {
+    return {
+      ...base,
+      outputRole: "ADMIN" as const,
+      canView: true,
+      canLead: true,
+      canWork: true,
+    };
+  }
 
   const now = new Date();
 
@@ -106,30 +110,35 @@ async function getOutputAccessForUser(
       userId: base.userId,
       revokedAt: null,
       startAt: { lte: now },
-      OR: [{ endAt: null }, { endAt: { gt: now } }],
+      OR: [
+        { endAt: null },
+        { endAt: { gt: now } },
+      ],
     },
-    select: { role: true },
+    select: {
+      role: true,
+    },
   });
 
   const isLead = assignments.some(
-    (assignment) => assignment.role === "LEAD",
+    (item) => item.role === "LEAD",
   );
 
   const isEmployee = assignments.some(
-    (assignment) => assignment.role === "EMPLOYEE",
+    (item) => item.role === "EMPLOYEE",
   );
 
   return {
-  ...base,
-  outputRole: isLead
-    ? ("LEAD" as const)
-    : isEmployee
-      ? ("EMPLOYEE" as const)
-      : null,
-  canView: isLead || isEmployee,
-  canLead: isLead,
-  canWork: isEmployee,
-};
+    ...base,
+    outputRole: isLead
+      ? ("LEAD" as const)
+      : isEmployee
+        ? ("EMPLOYEE" as const)
+        : null,
+    canView: isLead || isEmployee,
+    canLead: isLead,
+    canWork: isLead || isEmployee,
+  };
 }
 
 export async function getOutputAccess(
@@ -149,7 +158,9 @@ export async function getOutputAccess(
       archivedAt: null,
       priority: { archivedAt: null },
     },
-    select: { id: true },
+    select: {
+      id: true,
+    },
   });
 
   if (!output) {
@@ -168,6 +179,22 @@ export async function getOutputAccess(
   };
 }
 
+/**
+ * Project access is based on direct ProjectMember membership.
+ *
+ * ADMIN:
+ *   Can view, lead, and work on every Project.
+ *
+ * LEAD:
+ *   Can view, lead, and work on assigned Projects.
+ *
+ * EMPLOYEE:
+ *   Can view and work on assigned Projects,
+ *   but cannot manage Project-level work.
+ *
+ * No Project membership:
+ *   No Project access, regardless of Output assignments.
+ */
 export async function getProjectAccess(
   request: Request,
   projectId: string,
@@ -191,6 +218,16 @@ export async function getProjectAccess(
     select: {
       id: true,
       outputId: true,
+    memberships: {
+  where: {
+    userId: base.userId,
+    leftAt: null,
+  },
+  select: {
+    role: true,
+  },
+  take: 1,
+},
     },
   });
 
@@ -204,9 +241,22 @@ export async function getProjectAccess(
     };
   }
 
+  const membershipRole =
+    project.memberships[0]?.role ?? null;
+
+  const canLead =
+    base.isAdmin || membershipRole === "LEAD";
+
+  const canWork =
+    canLead || membershipRole === "EMPLOYEE";
+
   return {
-    ...(await getOutputAccessForUser(base, project.outputId)),
+    ...base,
     projectId: project.id,
     outputId: project.outputId,
+    membershipRole,
+    canView: canWork,
+    canLead,
+    canWork,
   };
 }

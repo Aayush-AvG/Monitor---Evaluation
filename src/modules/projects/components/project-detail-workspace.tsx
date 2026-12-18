@@ -1,9 +1,8 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-
+import { ProjectMembersPanel } from "@/modules/projects/components/project-members-panel";
 import {
   ArrowLeft,
   ArrowRight,
@@ -35,6 +34,8 @@ type ProjectDetail = {
   endDate: string | null;
   createdAt: string;
   updatedAt: string;
+  memberships: ProjectMember[];
+  version: number;
   output: {
     id: string;
     title: string;
@@ -71,11 +72,10 @@ type ProjectDetail = {
   };
 };
 
-type TeamAssignment = {
+type ProjectMember = {
   id: string;
   role: "LEAD" | "EMPLOYEE";
-  startAt: string;
-  endAt: string | null;
+  joinedAt: string;
   user: {
     id: string;
     fullName: string;
@@ -85,7 +85,7 @@ type TeamAssignment = {
 
 type ProjectDetailResponse = {
   project: ProjectDetail;
-  team: TeamAssignment[];
+  team: ProjectMember[];
   permissions: {
     canView: boolean;
     canLead: boolean;
@@ -198,6 +198,7 @@ export function ProjectDetailWorkspace({
           },
           body: JSON.stringify({
             status: selectedStatus,
+  expectedVersion: data.project.version,
           }),
         },
       );
@@ -254,7 +255,8 @@ export function ProjectDetailWorkspace({
     );
   }
 
-  const { project, team, permissions } = data;
+  const { project, permissions } = data;
+  const team = project.memberships;
 
   const leads = team.filter((member) => member.role === "LEAD");
   const employees = team.filter(
@@ -380,62 +382,11 @@ export function ProjectDetailWorkspace({
           </div>
         </article>
 
-        <article className="content-card project-detail-card">
-          <div className="project-detail-card-heading">
-            <div className="project-detail-icon">
-              <CheckCircle2 size={18} />
-            </div>
-            <div>
-              <h2 className="card-title">Project status</h2>
-              <p className="card-subtitle">
-                {permissions.canManage
-                  ? "Update the current delivery status."
-                  : "Current project delivery status."}
-              </p>
-            </div>
-          </div>
-
-          <div className="project-detail-current-status">
-            <span className={`planning-status ${statusClass(project.status)}`}>
-              {statusLabel(project.status)}
-            </span>
-          </div>
-
-          {permissions.canManage ? (
-            <div className="project-detail-status-form">
-              <label className="planning-field">
-                <span>Change status</span>
-                <select
-                  value={selectedStatus}
-                  onChange={(event) =>
-                    setSelectedStatus(event.target.value as ProjectStatus)
-                  }
-                >
-                  {statuses.map((status) => (
-                    <option key={status} value={status}>
-                      {statusLabel(status)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <button
-                type="button"
-                className="button-primary"
-                onClick={() => void updateStatus()}
-                disabled={
-                  saving || selectedStatus === project.status
-                }
-              >
-                {saving ? "Saving..." : "Save status"}
-              </button>
-            </div>
-          ) : (
-            <p className="project-detail-muted">
-              Only an Admin or assigned Output Lead can change Project status.
-            </p>
-          )}
-        </article>
+       <ProjectMembersPanel
+  projectId={project.id}
+  initialMembers={team}
+  canManage={permissions.canManage}
+/>
 
         <article className="content-card project-detail-card">
           <div className="project-detail-card-heading">
@@ -483,15 +434,15 @@ export function ProjectDetailWorkspace({
               <Users size={18} />
             </div>
             <div>
-              <h2 className="card-title">Output team</h2>
+              <h2 className="card-title">Project team</h2>
               <p className="card-subtitle">
-                Current assignments inherited from the parent Output.
+                Staff members assigned directly to this Project.
               </p>
             </div>
           </div>
 
           <div className="project-detail-team-section">
-            <h3>Leads ({leads.length})</h3>
+            <h3>Project Leads ({leads.length})</h3>
 
             {leads.length > 0 ? (
               leads.map((member) => (
@@ -501,12 +452,14 @@ export function ProjectDetailWorkspace({
                 </div>
               ))
             ) : (
-              <p className="project-detail-muted">No active Leads assigned.</p>
+              <p className="project-detail-muted">
+                No Project Leads have been assigned.
+              </p>
             )}
           </div>
 
           <div className="project-detail-team-section">
-            <h3>Employees ({employees.length})</h3>
+            <h3>Project Employees ({employees.length})</h3>
 
             {employees.length > 0 ? (
               employees.map((member) => (
@@ -517,17 +470,10 @@ export function ProjectDetailWorkspace({
               ))
             ) : (
               <p className="project-detail-muted">
-                No active Employees assigned.
+                No Project Employees have been assigned.
               </p>
             )}
           </div>
-
-          {permissions.isAdmin && (
-            <Link href="/strategy" className="text-link">
-              Manage Output assignments
-              <ArrowRight size={13} />
-            </Link>
-          )}
         </article>
       </section>
 

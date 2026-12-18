@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-
+import { writeAuditLog } from "@/lib/audit/write-audit-log";
 import { prisma } from "@/lib/prisma";
 import { getStrategyAccess } from "@/lib/strategy/access";
 
@@ -122,22 +122,23 @@ export async function PATCH(
           data: { archivedAt },
         });
 
-        await tx.auditLog.create({
-          data: {
-            actorId: access.userId,
-            action: archiveParsed.data.archived
-              ? "INDICATOR_ARCHIVED"
-              : "INDICATOR_RESTORED",
-            entityType: "INDICATOR",
-            entityId: indicatorId,
-            beforeData: {
-              archivedAt: existing.archivedAt?.toISOString() ?? null,
-            },
-            afterData: {
-              archivedAt: result.archivedAt?.toISOString() ?? null,
-            },
-          },
-        });
+     await writeAuditLog(tx, {
+  actorId: access.userId,
+  actorRole: access.role,
+  action: archiveParsed.data.archived
+    ? "INDICATOR_ARCHIVED"
+    : "INDICATOR_RESTORED",
+  entityType: "INDICATOR",
+  entityId: indicatorId,
+  scopeType: "OUTPUT",
+  scopeId: existing.outputId,
+  beforeData: {
+    archivedAt: existing.archivedAt?.toISOString() ?? null,
+  },
+  afterData: {
+    archivedAt: result.archivedAt?.toISOString() ?? null,
+  },
+});
 
         return result;
       });
@@ -248,27 +249,35 @@ export async function PATCH(
         },
       });
 
-      await tx.auditLog.create({
-        data: {
-          actorId: access.userId,
-          action: "INDICATOR_UPDATED",
-          entityType: "INDICATOR",
-          entityId: indicatorId,
-          beforeData: {
-            title: existing.title,
-            outputId: existing.outputId,
-            unit: existing.unit,
-            targetValue: existing.targetValue?.toString() ?? null,
-          },
-          afterData: {
-            title: result.title,
-            outputId: result.outputId,
-            unit: result.unit,
-            targetValue: result.targetValue?.toString() ?? null,
-          },
-        },
-      });
-
+await writeAuditLog(tx, {
+  actorId: access.userId,
+  actorRole: access.role,
+  action: "INDICATOR_UPDATED",
+  entityType: "INDICATOR",
+  entityId: indicatorId,
+  scopeType: "OUTPUT",
+  scopeId: result.outputId,
+  beforeData: {
+    title: existing.title,
+    description: existing.description,
+    outputId: existing.outputId,
+    indicatorType: existing.indicatorType,
+    unit: existing.unit,
+    baselineValue: existing.baselineValue?.toString() ?? null,
+    targetValue: existing.targetValue?.toString() ?? null,
+    measurementFrequency: existing.measurementFrequency,
+  },
+  afterData: {
+    title: result.title,
+    description: result.description,
+    outputId: result.outputId,
+    indicatorType: result.indicatorType,
+    unit: result.unit,
+    baselineValue: result.baselineValue?.toString() ?? null,
+    targetValue: result.targetValue?.toString() ?? null,
+    measurementFrequency: result.measurementFrequency,
+  },
+});
       return result;
     });
 

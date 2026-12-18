@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-
+import { writeAuditLog } from "@/lib/audit/write-audit-log";
 import { prisma } from "@/lib/prisma";
 import { getStrategyAccess } from "@/lib/strategy/access";
 
@@ -74,20 +74,25 @@ export async function POST(
         },
       });
 
-      await tx.auditLog.create({
-        data: {
-          actorId: access.userId,
-          action: "OUTPUT_CREATED",
-          entityType: "OUTPUT",
-          entityId: created.id,
-          afterData: {
-            title: created.title,
-            priorityId: priority.id,
-            priorityTitle: priority.title,
-            status: created.status,
-          },
-        },
-      });
+  await writeAuditLog(tx, {
+  actorId: access.userId,
+  actorRole: "ADMIN",
+  action: "OUTPUT_CREATED",
+  entityType: "OUTPUT",
+  entityId: created.id,
+  scopeType: "PRIORITY",
+  scopeId: priority.id,
+  afterData: {
+    title: created.title,
+    description: created.description,
+    priorityId: priority.id,
+    priorityTitle: priority.title,
+    status: created.status,
+  },
+  metadata: {
+    organizationId: access.organizationId,
+  },
+});
 
       return created;
     });

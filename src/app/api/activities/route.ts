@@ -1,7 +1,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-
+import { writeAuditLog } from "@/lib/audit/write-audit-log";
 import { prisma } from "@/lib/prisma";
 import {
   getProjectAccess,
@@ -34,6 +34,8 @@ function toDate(value: string | null | undefined) {
   return value ? new Date(`${value}T00:00:00.000Z`) : null;
 }
 
+
+
 export async function GET(request: NextRequest) {
   const access = await getStrategyAccess(request);
 
@@ -41,121 +43,108 @@ export async function GET(request: NextRequest) {
     return access.response;
   }
 
-  const now = new Date();
-
-  const assignments = await prisma.outputAssignment.findMany({
-    where: {
-      organizationId: access.organizationId,
-      revokedAt: null,
-      startAt: { lte: now },
-      OR: [{ endAt: null }, { endAt: { gt: now } }],
-      ...(access.isAdmin ? {} : { userId: access.userId }),
+  const projectBaseWhere = {
+    organizationId: access.organizationId,
+    archivedAt: null,
+    output: {
+      archivedAt: null,
+      priority: {
+        archivedAt: null,
+      },
     },
-    select: {
-      outputId: true,
-      userId: true,
-      role: true,
-      user: {
+  };
+
+  // Find this user's Project memberships.
+  const ownMemberships = access.isAdmin
+    ? []
+    : await prisma.projectMember.findMany({
+        where: {
+          userId: access.userId,
+          leftAt: null,
+        },
         select: {
-          id: true,
-          fullName: true,
-          accountStatus: true,
+          projectId: true,
+          role: true,
+        },
+      });
+
+  const ownProjectIds = [
+    ...new Set(ownMemberships.map((membership) => membership.projectId)),
+  ];
+
+  const leadProjectIds = [
+    ...new Set(
+      ownMemberships
+        .filter((membership) => membership.role === "LEAD")
+        .map((membership) => membership.projectId),
+    ),
+  ];
+
+  // Admins see all Projects.
+  // Leads see Projects they lead.
+  const projects = await prisma.project.findMany({
+    where: access.isAdmin
+      ? projectBaseWhere
+      : {
+          ...projectBaseWhere,
+          id: {
+            in: leadProjectIds,
+          },
+        },
+    select: {
+      id: true,
+      name: true,
+      outputId: true,
+      output: {
+        select: {
+          title: true,
+          priority: {
+            select: {
+              title: true,
+            },
+          },
         },
       },
     },
+    orderBy: {
+      name: "asc",
+    },
   });
 
-  const leadOutputIds = [
-    ...new Set(
-      assignments
-        .filter((assignment) => assignment.role === "LEAD")
-        .map((assignment) => assignment.outputId),
-    ),
-  ];
-
-  const employeeOutputIds = [
-    ...new Set(
-      assignments
-        .filter((assignment) => assignment.role === "EMPLOYEE")
-        .map((assignment) => assignment.outputId),
-    ),
-  ];
-
-  const accessibleOutputIds = [
-    ...new Set([...leadOutputIds, ...employeeOutputIds]),
-  ];
+  const manageableProjectIds = projects.map((project) => project.id);
 
   const activityWhere = access.isAdmin
     ? {
-        project: {
-          organizationId: access.organizationId,
-          archivedAt: null,
-          output: {
-            archivedAt: null,
-            priority: { archivedAt: null },
-          },
-        },
+        project: projectBaseWhere,
       }
     : {
+        project: projectBaseWhere,
         OR: [
-          ...(leadOutputIds.length > 0
-            ? [
-                {
-                  project: {
-                    outputId: { in: leadOutputIds },
-                    organizationId: access.organizationId,
-                    archivedAt: null,
-                    output: {
-                      archivedAt: null,
-                      priority: { archivedAt: null },
-                    },
-                  },
-                },
-              ]
+          ...(leadProjectIds.length > 0
+            ? [{ projectId: { in: leadProjectIds } }]
             : []),
-          ...(employeeOutputIds.length > 0
+          ...(ownProjectIds.length > 0
             ? [
                 {
-                  project: {
-                    outputId: { in: employeeOutputIds },
-                    organizationId: access.organizationId,
-                    archivedAt: null,
-                    output: {
-                      archivedAt: null,
-                      priority: { archivedAt: null },
-                    },
-                  },
-                  assignedToId: access.userId,
-                },
+  projectId: { in: ownProjectIds },
+  OR: [
+    { assignedToId: access.userId },
+    {
+      assignments: {
+        some: {
+          userId: access.userId,
+          removedAt: null,
+        },
+      },
+    },
+  ],
+},
               ]
             : []),
         ],
       };
 
-  const projectWhere = access.isAdmin
-    ? {
-        organizationId: access.organizationId,
-        archivedAt: null,
-        output: {
-          archivedAt: null,
-          priority: { archivedAt: null },
-        },
-      }
-    : {
-        organizationId: access.organizationId,
-        archivedAt: null,
-        outputId: { in: leadOutputIds },
-        output: {
-          archivedAt: null,
-          priority: { archivedAt: null },
-        },
-      };
-
-  const memberOutputIds = access.isAdmin
-    ? undefined
-    : leadOutputIds;
-
-  const [activities, projects, memberRows] = await Promise.all([
+  const [activities, memberRows] = await Promise.all([
     prisma.activity.findMany({
       where: activityWhere,
       select: {
@@ -191,45 +180,23 @@ export async function GET(request: NextRequest) {
           },
         },
       },
-      orderBy: { createdAt: "desc" },
-    }),
-
-    prisma.project.findMany({
-      where: projectWhere,
-      select: {
-        id: true,
-        name: true,
-        outputId: true,
-        output: {
-          select: {
-            title: true,
-            priority: {
-              select: {
-                title: true,
-              },
-            },
-          },
-        },
+      orderBy: {
+        createdAt: "desc",
       },
-      orderBy: { name: "asc" },
     }),
 
-    prisma.outputAssignment.findMany({
+    prisma.projectMember.findMany({
       where: {
-        organizationId: access.organizationId,
-        role: "EMPLOYEE",
-        revokedAt: null,
-        startAt: { lte: now },
-        OR: [{ endAt: null }, { endAt: { gt: now } }],
-        ...(memberOutputIds
-          ? { outputId: { in: memberOutputIds } }
-          : {}),
+        projectId: {
+          in: manageableProjectIds,
+        },
+        leftAt: null,
         user: {
           accountStatus: "ACTIVE",
         },
       },
       select: {
-        outputId: true,
+        projectId: true,
         user: {
           select: {
             id: true,
@@ -237,34 +204,28 @@ export async function GET(request: NextRequest) {
           },
         },
       },
-      orderBy: { createdAt: "asc" },
+      orderBy: {
+        joinedAt: "asc",
+      },
     }),
   ]);
 
-  const uniqueMembers = new Map<
-    string,
-    { id: string; fullName: string; outputId: string }
-  >();
-
-  for (const row of memberRows) {
-    const key = `${row.outputId}:${row.user.id}`;
-
-    uniqueMembers.set(key, {
-      id: row.user.id,
-      fullName: row.user.fullName,
-      outputId: row.outputId,
-    });
-  }
+  const members = memberRows.map((row) => ({
+    id: row.user.id,
+    fullName: row.user.fullName,
+    projectId: row.projectId,
+  }));
 
   return NextResponse.json({
     activities,
     projects,
-    members: [...uniqueMembers.values()],
-    canManage: access.isAdmin || leadOutputIds.length > 0,
+    members,
+    canManage: access.isAdmin || leadProjectIds.length > 0,
     isAdmin: access.isAdmin,
-    canView: access.isAdmin || accessibleOutputIds.length > 0,
+    canView: access.isAdmin || ownProjectIds.length > 0,
   });
 }
+
 
 export async function POST(request: NextRequest) {
   const access = await getStrategyAccess(request);
@@ -315,7 +276,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Only an administrator or an active Lead assigned to this Output can create activities.",
+         "Only an Admin or a Lead assigned to this Project can create activities."
       },
       { status: 403 },
     );
@@ -345,35 +306,35 @@ export async function POST(request: NextRequest) {
     );
   }
 
+ 
   if (data.assignedToId) {
-    const now = new Date();
+ 
+const projectMember = await prisma.projectMember.findFirst({
+  where: {
+    projectId: project.id, // In PATCH, use activity.projectId
+    userId: data.assignedToId,
+    leftAt: null,
+    user: {
+      accountStatus: "ACTIVE",
+    },
+  },
+  select: {
+    id: true,
+  },
+});
 
-    const assignment = await prisma.outputAssignment.findFirst({
-      where: {
-        organizationId: access.organizationId,
-        outputId: project.outputId,
-        userId: data.assignedToId,
-        role: "EMPLOYEE",
-        revokedAt: null,
-        startAt: { lte: now },
-        OR: [{ endAt: null }, { endAt: { gt: now } }],
-        user: {
-          accountStatus: "ACTIVE",
-        },
-      },
-      select: { id: true },
-    });
+if (!projectMember) {
+  return NextResponse.json(
+    {
+      error:
+        "The selected person must be an active member of this Project.",
+    },
+    { status: 400 },
+  );
+}
 
-    if (!assignment) {
-      return NextResponse.json(
-        {
-          error:
-            "The selected employee must have an active Employee assignment on this project's Output.",
-        },
-        { status: 400 },
-      );
-    }
   }
+
 
   try {
     const activity = await prisma.$transaction(async (tx) => {
@@ -390,22 +351,40 @@ export async function POST(request: NextRequest) {
         },
       });
 
-      await tx.auditLog.create({
-        data: {
-          actorId: access.userId,
-          action: "ACTIVITY_CREATED",
-          entityType: "ACTIVITY",
-          entityId: created.id,
-          afterData: {
-            title: created.title,
-            projectId: project.id,
-            projectName: project.name,
-            outputId: project.outputId,
-            assignedToId: created.assignedToId,
-            status: created.status,
-          },
-        },
-      });
+      if (created.assignedToId) {
+  await tx.activityAssignment.create({
+    data: {
+      activityId: created.id,
+      userId: created.assignedToId,
+      isPrimary: true,
+      assignedById: access.userId,
+    },
+  });
+}
+
+     await writeAuditLog(tx, {
+  actorId: access.userId,
+  actorRole: projectAccess.isAdmin
+    ? "ADMIN"
+    : projectAccess.membershipRole ?? "MEMBER",
+  action: "ACTIVITY_CREATED",
+  entityType: "ACTIVITY",
+  entityId: created.id,
+  scopeType: "PROJECT",
+  scopeId: project.id,
+  afterData: {
+    title: created.title,
+    description: created.description,
+    projectId: project.id,
+    projectName: project.name,
+    outputId: project.outputId,
+    assignedToId: created.assignedToId,
+    status: created.status,
+    startDate: created.startDate?.toISOString() ?? null,
+    dueDate: created.dueDate?.toISOString() ?? null,
+    estimatedMinutes: created.estimatedMinutes,
+  },
+});
 
       return created;
     });
