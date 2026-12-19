@@ -39,10 +39,16 @@ export type TimeEntryMinAggregateOutputType = {
   userId: string | null
   projectId: string | null
   activityId: string | null
+  dailyWorkLogId: string | null
+  editedById: string | null
+  reviewedById: string | null
   date: Date | null
   minutes: number | null
   description: string | null
   status: $Enums.RecordStatus | null
+  reviewedAt: Date | null
+  reviewNote: string | null
+  archivedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,10 +58,16 @@ export type TimeEntryMaxAggregateOutputType = {
   userId: string | null
   projectId: string | null
   activityId: string | null
+  dailyWorkLogId: string | null
+  editedById: string | null
+  reviewedById: string | null
   date: Date | null
   minutes: number | null
   description: string | null
   status: $Enums.RecordStatus | null
+  reviewedAt: Date | null
+  reviewNote: string | null
+  archivedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -65,10 +77,16 @@ export type TimeEntryCountAggregateOutputType = {
   userId: number
   projectId: number
   activityId: number
+  dailyWorkLogId: number
+  editedById: number
+  reviewedById: number
   date: number
   minutes: number
   description: number
   status: number
+  reviewedAt: number
+  reviewNote: number
+  archivedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -88,10 +106,16 @@ export type TimeEntryMinAggregateInputType = {
   userId?: true
   projectId?: true
   activityId?: true
+  dailyWorkLogId?: true
+  editedById?: true
+  reviewedById?: true
   date?: true
   minutes?: true
   description?: true
   status?: true
+  reviewedAt?: true
+  reviewNote?: true
+  archivedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -101,10 +125,16 @@ export type TimeEntryMaxAggregateInputType = {
   userId?: true
   projectId?: true
   activityId?: true
+  dailyWorkLogId?: true
+  editedById?: true
+  reviewedById?: true
   date?: true
   minutes?: true
   description?: true
   status?: true
+  reviewedAt?: true
+  reviewNote?: true
+  archivedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -114,10 +144,16 @@ export type TimeEntryCountAggregateInputType = {
   userId?: true
   projectId?: true
   activityId?: true
+  dailyWorkLogId?: true
+  editedById?: true
+  reviewedById?: true
   date?: true
   minutes?: true
   description?: true
   status?: true
+  reviewedAt?: true
+  reviewNote?: true
+  archivedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -214,10 +250,16 @@ export type TimeEntryGroupByOutputType = {
   userId: string
   projectId: string
   activityId: string | null
+  dailyWorkLogId: string | null
+  editedById: string | null
+  reviewedById: string | null
   date: Date
   minutes: number
   description: string | null
   status: $Enums.RecordStatus
+  reviewedAt: Date | null
+  reviewNote: string | null
+  archivedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: TimeEntryCountAggregateOutputType | null
@@ -250,15 +292,24 @@ export type TimeEntryWhereInput = {
   userId?: Prisma.StringFilter<"TimeEntry"> | string
   projectId?: Prisma.StringFilter<"TimeEntry"> | string
   activityId?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  dailyWorkLogId?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  editedById?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  reviewedById?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
   date?: Prisma.DateTimeFilter<"TimeEntry"> | Date | string
   minutes?: Prisma.IntFilter<"TimeEntry"> | number
   description?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
   status?: Prisma.EnumRecordStatusFilter<"TimeEntry"> | $Enums.RecordStatus
+  reviewedAt?: Prisma.DateTimeNullableFilter<"TimeEntry"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"TimeEntry"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TimeEntry"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TimeEntry"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   activity?: Prisma.XOR<Prisma.ActivityNullableScalarRelationFilter, Prisma.ActivityWhereInput> | null
+  dailyWorkLog?: Prisma.XOR<Prisma.DailyWorkLogNullableScalarRelationFilter, Prisma.DailyWorkLogWhereInput> | null
+  editor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  reviewer?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type TimeEntryOrderByWithRelationInput = {
@@ -266,15 +317,24 @@ export type TimeEntryOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   activityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  dailyWorkLogId?: Prisma.SortOrderInput | Prisma.SortOrder
+  editedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
   date?: Prisma.SortOrder
   minutes?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   project?: Prisma.ProjectOrderByWithRelationInput
   activity?: Prisma.ActivityOrderByWithRelationInput
+  dailyWorkLog?: Prisma.DailyWorkLogOrderByWithRelationInput
+  editor?: Prisma.UserOrderByWithRelationInput
+  reviewer?: Prisma.UserOrderByWithRelationInput
 }
 
 export type TimeEntryWhereUniqueInput = Prisma.AtLeast<{
@@ -285,15 +345,24 @@ export type TimeEntryWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.StringFilter<"TimeEntry"> | string
   projectId?: Prisma.StringFilter<"TimeEntry"> | string
   activityId?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  dailyWorkLogId?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  editedById?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  reviewedById?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
   date?: Prisma.DateTimeFilter<"TimeEntry"> | Date | string
   minutes?: Prisma.IntFilter<"TimeEntry"> | number
   description?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
   status?: Prisma.EnumRecordStatusFilter<"TimeEntry"> | $Enums.RecordStatus
+  reviewedAt?: Prisma.DateTimeNullableFilter<"TimeEntry"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"TimeEntry"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TimeEntry"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TimeEntry"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   activity?: Prisma.XOR<Prisma.ActivityNullableScalarRelationFilter, Prisma.ActivityWhereInput> | null
+  dailyWorkLog?: Prisma.XOR<Prisma.DailyWorkLogNullableScalarRelationFilter, Prisma.DailyWorkLogWhereInput> | null
+  editor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  reviewer?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
 export type TimeEntryOrderByWithAggregationInput = {
@@ -301,10 +370,16 @@ export type TimeEntryOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   activityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  dailyWorkLogId?: Prisma.SortOrderInput | Prisma.SortOrder
+  editedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
   date?: Prisma.SortOrder
   minutes?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.TimeEntryCountOrderByAggregateInput
@@ -322,10 +397,16 @@ export type TimeEntryScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"TimeEntry"> | string
   projectId?: Prisma.StringWithAggregatesFilter<"TimeEntry"> | string
   activityId?: Prisma.StringNullableWithAggregatesFilter<"TimeEntry"> | string | null
+  dailyWorkLogId?: Prisma.StringNullableWithAggregatesFilter<"TimeEntry"> | string | null
+  editedById?: Prisma.StringNullableWithAggregatesFilter<"TimeEntry"> | string | null
+  reviewedById?: Prisma.StringNullableWithAggregatesFilter<"TimeEntry"> | string | null
   date?: Prisma.DateTimeWithAggregatesFilter<"TimeEntry"> | Date | string
   minutes?: Prisma.IntWithAggregatesFilter<"TimeEntry"> | number
   description?: Prisma.StringNullableWithAggregatesFilter<"TimeEntry"> | string | null
   status?: Prisma.EnumRecordStatusWithAggregatesFilter<"TimeEntry"> | $Enums.RecordStatus
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TimeEntry"> | Date | string | null
+  reviewNote?: Prisma.StringNullableWithAggregatesFilter<"TimeEntry"> | string | null
+  archivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TimeEntry"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TimeEntry"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TimeEntry"> | Date | string
 }
@@ -336,11 +417,17 @@ export type TimeEntryCreateInput = {
   minutes: number
   description?: string | null
   status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutTimeEntriesInput
   project: Prisma.ProjectCreateNestedOneWithoutTimeEntriesInput
   activity?: Prisma.ActivityCreateNestedOneWithoutTimeEntriesInput
+  dailyWorkLog?: Prisma.DailyWorkLogCreateNestedOneWithoutEntriesInput
+  editor?: Prisma.UserCreateNestedOneWithoutEditedTimeEntriesInput
+  reviewer?: Prisma.UserCreateNestedOneWithoutReviewedTimeEntriesInput
 }
 
 export type TimeEntryUncheckedCreateInput = {
@@ -348,10 +435,16 @@ export type TimeEntryUncheckedCreateInput = {
   userId: string
   projectId: string
   activityId?: string | null
+  dailyWorkLogId?: string | null
+  editedById?: string | null
+  reviewedById?: string | null
   date: Date | string
   minutes: number
   description?: string | null
   status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -362,11 +455,17 @@ export type TimeEntryUpdateInput = {
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutTimeEntriesNestedInput
   project?: Prisma.ProjectUpdateOneRequiredWithoutTimeEntriesNestedInput
   activity?: Prisma.ActivityUpdateOneWithoutTimeEntriesNestedInput
+  dailyWorkLog?: Prisma.DailyWorkLogUpdateOneWithoutEntriesNestedInput
+  editor?: Prisma.UserUpdateOneWithoutEditedTimeEntriesNestedInput
+  reviewer?: Prisma.UserUpdateOneWithoutReviewedTimeEntriesNestedInput
 }
 
 export type TimeEntryUncheckedUpdateInput = {
@@ -374,10 +473,16 @@ export type TimeEntryUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyWorkLogId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -387,10 +492,16 @@ export type TimeEntryCreateManyInput = {
   userId: string
   projectId: string
   activityId?: string | null
+  dailyWorkLogId?: string | null
+  editedById?: string | null
+  reviewedById?: string | null
   date: Date | string
   minutes: number
   description?: string | null
   status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -401,6 +512,9 @@ export type TimeEntryUpdateManyMutationInput = {
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -410,10 +524,16 @@ export type TimeEntryUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyWorkLogId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -433,10 +553,16 @@ export type TimeEntryCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   activityId?: Prisma.SortOrder
+  dailyWorkLogId?: Prisma.SortOrder
+  editedById?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
   date?: Prisma.SortOrder
   minutes?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -450,10 +576,16 @@ export type TimeEntryMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   activityId?: Prisma.SortOrder
+  dailyWorkLogId?: Prisma.SortOrder
+  editedById?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
   date?: Prisma.SortOrder
   minutes?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -463,16 +595,36 @@ export type TimeEntryMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   activityId?: Prisma.SortOrder
+  dailyWorkLogId?: Prisma.SortOrder
+  editedById?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
   date?: Prisma.SortOrder
   minutes?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type TimeEntrySumOrderByAggregateInput = {
   minutes?: Prisma.SortOrder
+}
+
+export type TimeEntryCreateNestedManyWithoutEditorInput = {
+  create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutEditorInput, Prisma.TimeEntryUncheckedCreateWithoutEditorInput> | Prisma.TimeEntryCreateWithoutEditorInput[] | Prisma.TimeEntryUncheckedCreateWithoutEditorInput[]
+  connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutEditorInput | Prisma.TimeEntryCreateOrConnectWithoutEditorInput[]
+  createMany?: Prisma.TimeEntryCreateManyEditorInputEnvelope
+  connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+}
+
+export type TimeEntryCreateNestedManyWithoutReviewerInput = {
+  create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutReviewerInput, Prisma.TimeEntryUncheckedCreateWithoutReviewerInput> | Prisma.TimeEntryCreateWithoutReviewerInput[] | Prisma.TimeEntryUncheckedCreateWithoutReviewerInput[]
+  connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutReviewerInput | Prisma.TimeEntryCreateOrConnectWithoutReviewerInput[]
+  createMany?: Prisma.TimeEntryCreateManyReviewerInputEnvelope
+  connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
 }
 
 export type TimeEntryCreateNestedManyWithoutUserInput = {
@@ -482,11 +634,53 @@ export type TimeEntryCreateNestedManyWithoutUserInput = {
   connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
 }
 
+export type TimeEntryUncheckedCreateNestedManyWithoutEditorInput = {
+  create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutEditorInput, Prisma.TimeEntryUncheckedCreateWithoutEditorInput> | Prisma.TimeEntryCreateWithoutEditorInput[] | Prisma.TimeEntryUncheckedCreateWithoutEditorInput[]
+  connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutEditorInput | Prisma.TimeEntryCreateOrConnectWithoutEditorInput[]
+  createMany?: Prisma.TimeEntryCreateManyEditorInputEnvelope
+  connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+}
+
+export type TimeEntryUncheckedCreateNestedManyWithoutReviewerInput = {
+  create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutReviewerInput, Prisma.TimeEntryUncheckedCreateWithoutReviewerInput> | Prisma.TimeEntryCreateWithoutReviewerInput[] | Prisma.TimeEntryUncheckedCreateWithoutReviewerInput[]
+  connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutReviewerInput | Prisma.TimeEntryCreateOrConnectWithoutReviewerInput[]
+  createMany?: Prisma.TimeEntryCreateManyReviewerInputEnvelope
+  connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+}
+
 export type TimeEntryUncheckedCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutUserInput, Prisma.TimeEntryUncheckedCreateWithoutUserInput> | Prisma.TimeEntryCreateWithoutUserInput[] | Prisma.TimeEntryUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutUserInput | Prisma.TimeEntryCreateOrConnectWithoutUserInput[]
   createMany?: Prisma.TimeEntryCreateManyUserInputEnvelope
   connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+}
+
+export type TimeEntryUpdateManyWithoutEditorNestedInput = {
+  create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutEditorInput, Prisma.TimeEntryUncheckedCreateWithoutEditorInput> | Prisma.TimeEntryCreateWithoutEditorInput[] | Prisma.TimeEntryUncheckedCreateWithoutEditorInput[]
+  connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutEditorInput | Prisma.TimeEntryCreateOrConnectWithoutEditorInput[]
+  upsert?: Prisma.TimeEntryUpsertWithWhereUniqueWithoutEditorInput | Prisma.TimeEntryUpsertWithWhereUniqueWithoutEditorInput[]
+  createMany?: Prisma.TimeEntryCreateManyEditorInputEnvelope
+  set?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  disconnect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  delete?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  update?: Prisma.TimeEntryUpdateWithWhereUniqueWithoutEditorInput | Prisma.TimeEntryUpdateWithWhereUniqueWithoutEditorInput[]
+  updateMany?: Prisma.TimeEntryUpdateManyWithWhereWithoutEditorInput | Prisma.TimeEntryUpdateManyWithWhereWithoutEditorInput[]
+  deleteMany?: Prisma.TimeEntryScalarWhereInput | Prisma.TimeEntryScalarWhereInput[]
+}
+
+export type TimeEntryUpdateManyWithoutReviewerNestedInput = {
+  create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutReviewerInput, Prisma.TimeEntryUncheckedCreateWithoutReviewerInput> | Prisma.TimeEntryCreateWithoutReviewerInput[] | Prisma.TimeEntryUncheckedCreateWithoutReviewerInput[]
+  connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutReviewerInput | Prisma.TimeEntryCreateOrConnectWithoutReviewerInput[]
+  upsert?: Prisma.TimeEntryUpsertWithWhereUniqueWithoutReviewerInput | Prisma.TimeEntryUpsertWithWhereUniqueWithoutReviewerInput[]
+  createMany?: Prisma.TimeEntryCreateManyReviewerInputEnvelope
+  set?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  disconnect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  delete?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  update?: Prisma.TimeEntryUpdateWithWhereUniqueWithoutReviewerInput | Prisma.TimeEntryUpdateWithWhereUniqueWithoutReviewerInput[]
+  updateMany?: Prisma.TimeEntryUpdateManyWithWhereWithoutReviewerInput | Prisma.TimeEntryUpdateManyWithWhereWithoutReviewerInput[]
+  deleteMany?: Prisma.TimeEntryScalarWhereInput | Prisma.TimeEntryScalarWhereInput[]
 }
 
 export type TimeEntryUpdateManyWithoutUserNestedInput = {
@@ -500,6 +694,34 @@ export type TimeEntryUpdateManyWithoutUserNestedInput = {
   connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
   update?: Prisma.TimeEntryUpdateWithWhereUniqueWithoutUserInput | Prisma.TimeEntryUpdateWithWhereUniqueWithoutUserInput[]
   updateMany?: Prisma.TimeEntryUpdateManyWithWhereWithoutUserInput | Prisma.TimeEntryUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.TimeEntryScalarWhereInput | Prisma.TimeEntryScalarWhereInput[]
+}
+
+export type TimeEntryUncheckedUpdateManyWithoutEditorNestedInput = {
+  create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutEditorInput, Prisma.TimeEntryUncheckedCreateWithoutEditorInput> | Prisma.TimeEntryCreateWithoutEditorInput[] | Prisma.TimeEntryUncheckedCreateWithoutEditorInput[]
+  connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutEditorInput | Prisma.TimeEntryCreateOrConnectWithoutEditorInput[]
+  upsert?: Prisma.TimeEntryUpsertWithWhereUniqueWithoutEditorInput | Prisma.TimeEntryUpsertWithWhereUniqueWithoutEditorInput[]
+  createMany?: Prisma.TimeEntryCreateManyEditorInputEnvelope
+  set?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  disconnect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  delete?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  update?: Prisma.TimeEntryUpdateWithWhereUniqueWithoutEditorInput | Prisma.TimeEntryUpdateWithWhereUniqueWithoutEditorInput[]
+  updateMany?: Prisma.TimeEntryUpdateManyWithWhereWithoutEditorInput | Prisma.TimeEntryUpdateManyWithWhereWithoutEditorInput[]
+  deleteMany?: Prisma.TimeEntryScalarWhereInput | Prisma.TimeEntryScalarWhereInput[]
+}
+
+export type TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput = {
+  create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutReviewerInput, Prisma.TimeEntryUncheckedCreateWithoutReviewerInput> | Prisma.TimeEntryCreateWithoutReviewerInput[] | Prisma.TimeEntryUncheckedCreateWithoutReviewerInput[]
+  connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutReviewerInput | Prisma.TimeEntryCreateOrConnectWithoutReviewerInput[]
+  upsert?: Prisma.TimeEntryUpsertWithWhereUniqueWithoutReviewerInput | Prisma.TimeEntryUpsertWithWhereUniqueWithoutReviewerInput[]
+  createMany?: Prisma.TimeEntryCreateManyReviewerInputEnvelope
+  set?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  disconnect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  delete?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  update?: Prisma.TimeEntryUpdateWithWhereUniqueWithoutReviewerInput | Prisma.TimeEntryUpdateWithWhereUniqueWithoutReviewerInput[]
+  updateMany?: Prisma.TimeEntryUpdateManyWithWhereWithoutReviewerInput | Prisma.TimeEntryUpdateManyWithWhereWithoutReviewerInput[]
   deleteMany?: Prisma.TimeEntryScalarWhereInput | Prisma.TimeEntryScalarWhereInput[]
 }
 
@@ -601,8 +823,138 @@ export type TimeEntryUncheckedUpdateManyWithoutActivityNestedInput = {
   deleteMany?: Prisma.TimeEntryScalarWhereInput | Prisma.TimeEntryScalarWhereInput[]
 }
 
-export type EnumRecordStatusFieldUpdateOperationsInput = {
-  set?: $Enums.RecordStatus
+export type TimeEntryCreateNestedManyWithoutDailyWorkLogInput = {
+  create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutDailyWorkLogInput, Prisma.TimeEntryUncheckedCreateWithoutDailyWorkLogInput> | Prisma.TimeEntryCreateWithoutDailyWorkLogInput[] | Prisma.TimeEntryUncheckedCreateWithoutDailyWorkLogInput[]
+  connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutDailyWorkLogInput | Prisma.TimeEntryCreateOrConnectWithoutDailyWorkLogInput[]
+  createMany?: Prisma.TimeEntryCreateManyDailyWorkLogInputEnvelope
+  connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+}
+
+export type TimeEntryUncheckedCreateNestedManyWithoutDailyWorkLogInput = {
+  create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutDailyWorkLogInput, Prisma.TimeEntryUncheckedCreateWithoutDailyWorkLogInput> | Prisma.TimeEntryCreateWithoutDailyWorkLogInput[] | Prisma.TimeEntryUncheckedCreateWithoutDailyWorkLogInput[]
+  connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutDailyWorkLogInput | Prisma.TimeEntryCreateOrConnectWithoutDailyWorkLogInput[]
+  createMany?: Prisma.TimeEntryCreateManyDailyWorkLogInputEnvelope
+  connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+}
+
+export type TimeEntryUpdateManyWithoutDailyWorkLogNestedInput = {
+  create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutDailyWorkLogInput, Prisma.TimeEntryUncheckedCreateWithoutDailyWorkLogInput> | Prisma.TimeEntryCreateWithoutDailyWorkLogInput[] | Prisma.TimeEntryUncheckedCreateWithoutDailyWorkLogInput[]
+  connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutDailyWorkLogInput | Prisma.TimeEntryCreateOrConnectWithoutDailyWorkLogInput[]
+  upsert?: Prisma.TimeEntryUpsertWithWhereUniqueWithoutDailyWorkLogInput | Prisma.TimeEntryUpsertWithWhereUniqueWithoutDailyWorkLogInput[]
+  createMany?: Prisma.TimeEntryCreateManyDailyWorkLogInputEnvelope
+  set?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  disconnect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  delete?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  update?: Prisma.TimeEntryUpdateWithWhereUniqueWithoutDailyWorkLogInput | Prisma.TimeEntryUpdateWithWhereUniqueWithoutDailyWorkLogInput[]
+  updateMany?: Prisma.TimeEntryUpdateManyWithWhereWithoutDailyWorkLogInput | Prisma.TimeEntryUpdateManyWithWhereWithoutDailyWorkLogInput[]
+  deleteMany?: Prisma.TimeEntryScalarWhereInput | Prisma.TimeEntryScalarWhereInput[]
+}
+
+export type TimeEntryUncheckedUpdateManyWithoutDailyWorkLogNestedInput = {
+  create?: Prisma.XOR<Prisma.TimeEntryCreateWithoutDailyWorkLogInput, Prisma.TimeEntryUncheckedCreateWithoutDailyWorkLogInput> | Prisma.TimeEntryCreateWithoutDailyWorkLogInput[] | Prisma.TimeEntryUncheckedCreateWithoutDailyWorkLogInput[]
+  connectOrCreate?: Prisma.TimeEntryCreateOrConnectWithoutDailyWorkLogInput | Prisma.TimeEntryCreateOrConnectWithoutDailyWorkLogInput[]
+  upsert?: Prisma.TimeEntryUpsertWithWhereUniqueWithoutDailyWorkLogInput | Prisma.TimeEntryUpsertWithWhereUniqueWithoutDailyWorkLogInput[]
+  createMany?: Prisma.TimeEntryCreateManyDailyWorkLogInputEnvelope
+  set?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  disconnect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  delete?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  connect?: Prisma.TimeEntryWhereUniqueInput | Prisma.TimeEntryWhereUniqueInput[]
+  update?: Prisma.TimeEntryUpdateWithWhereUniqueWithoutDailyWorkLogInput | Prisma.TimeEntryUpdateWithWhereUniqueWithoutDailyWorkLogInput[]
+  updateMany?: Prisma.TimeEntryUpdateManyWithWhereWithoutDailyWorkLogInput | Prisma.TimeEntryUpdateManyWithWhereWithoutDailyWorkLogInput[]
+  deleteMany?: Prisma.TimeEntryScalarWhereInput | Prisma.TimeEntryScalarWhereInput[]
+}
+
+export type TimeEntryCreateWithoutEditorInput = {
+  id?: string
+  date: Date | string
+  minutes: number
+  description?: string | null
+  status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutTimeEntriesInput
+  project: Prisma.ProjectCreateNestedOneWithoutTimeEntriesInput
+  activity?: Prisma.ActivityCreateNestedOneWithoutTimeEntriesInput
+  dailyWorkLog?: Prisma.DailyWorkLogCreateNestedOneWithoutEntriesInput
+  reviewer?: Prisma.UserCreateNestedOneWithoutReviewedTimeEntriesInput
+}
+
+export type TimeEntryUncheckedCreateWithoutEditorInput = {
+  id?: string
+  userId: string
+  projectId: string
+  activityId?: string | null
+  dailyWorkLogId?: string | null
+  reviewedById?: string | null
+  date: Date | string
+  minutes: number
+  description?: string | null
+  status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TimeEntryCreateOrConnectWithoutEditorInput = {
+  where: Prisma.TimeEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.TimeEntryCreateWithoutEditorInput, Prisma.TimeEntryUncheckedCreateWithoutEditorInput>
+}
+
+export type TimeEntryCreateManyEditorInputEnvelope = {
+  data: Prisma.TimeEntryCreateManyEditorInput | Prisma.TimeEntryCreateManyEditorInput[]
+  skipDuplicates?: boolean
+}
+
+export type TimeEntryCreateWithoutReviewerInput = {
+  id?: string
+  date: Date | string
+  minutes: number
+  description?: string | null
+  status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutTimeEntriesInput
+  project: Prisma.ProjectCreateNestedOneWithoutTimeEntriesInput
+  activity?: Prisma.ActivityCreateNestedOneWithoutTimeEntriesInput
+  dailyWorkLog?: Prisma.DailyWorkLogCreateNestedOneWithoutEntriesInput
+  editor?: Prisma.UserCreateNestedOneWithoutEditedTimeEntriesInput
+}
+
+export type TimeEntryUncheckedCreateWithoutReviewerInput = {
+  id?: string
+  userId: string
+  projectId: string
+  activityId?: string | null
+  dailyWorkLogId?: string | null
+  editedById?: string | null
+  date: Date | string
+  minutes: number
+  description?: string | null
+  status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TimeEntryCreateOrConnectWithoutReviewerInput = {
+  where: Prisma.TimeEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.TimeEntryCreateWithoutReviewerInput, Prisma.TimeEntryUncheckedCreateWithoutReviewerInput>
+}
+
+export type TimeEntryCreateManyReviewerInputEnvelope = {
+  data: Prisma.TimeEntryCreateManyReviewerInput | Prisma.TimeEntryCreateManyReviewerInput[]
+  skipDuplicates?: boolean
 }
 
 export type TimeEntryCreateWithoutUserInput = {
@@ -611,20 +963,32 @@ export type TimeEntryCreateWithoutUserInput = {
   minutes: number
   description?: string | null
   status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutTimeEntriesInput
   activity?: Prisma.ActivityCreateNestedOneWithoutTimeEntriesInput
+  dailyWorkLog?: Prisma.DailyWorkLogCreateNestedOneWithoutEntriesInput
+  editor?: Prisma.UserCreateNestedOneWithoutEditedTimeEntriesInput
+  reviewer?: Prisma.UserCreateNestedOneWithoutReviewedTimeEntriesInput
 }
 
 export type TimeEntryUncheckedCreateWithoutUserInput = {
   id?: string
   projectId: string
   activityId?: string | null
+  dailyWorkLogId?: string | null
+  editedById?: string | null
+  reviewedById?: string | null
   date: Date | string
   minutes: number
   description?: string | null
   status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -637,6 +1001,60 @@ export type TimeEntryCreateOrConnectWithoutUserInput = {
 export type TimeEntryCreateManyUserInputEnvelope = {
   data: Prisma.TimeEntryCreateManyUserInput | Prisma.TimeEntryCreateManyUserInput[]
   skipDuplicates?: boolean
+}
+
+export type TimeEntryUpsertWithWhereUniqueWithoutEditorInput = {
+  where: Prisma.TimeEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.TimeEntryUpdateWithoutEditorInput, Prisma.TimeEntryUncheckedUpdateWithoutEditorInput>
+  create: Prisma.XOR<Prisma.TimeEntryCreateWithoutEditorInput, Prisma.TimeEntryUncheckedCreateWithoutEditorInput>
+}
+
+export type TimeEntryUpdateWithWhereUniqueWithoutEditorInput = {
+  where: Prisma.TimeEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.TimeEntryUpdateWithoutEditorInput, Prisma.TimeEntryUncheckedUpdateWithoutEditorInput>
+}
+
+export type TimeEntryUpdateManyWithWhereWithoutEditorInput = {
+  where: Prisma.TimeEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.TimeEntryUpdateManyMutationInput, Prisma.TimeEntryUncheckedUpdateManyWithoutEditorInput>
+}
+
+export type TimeEntryScalarWhereInput = {
+  AND?: Prisma.TimeEntryScalarWhereInput | Prisma.TimeEntryScalarWhereInput[]
+  OR?: Prisma.TimeEntryScalarWhereInput[]
+  NOT?: Prisma.TimeEntryScalarWhereInput | Prisma.TimeEntryScalarWhereInput[]
+  id?: Prisma.StringFilter<"TimeEntry"> | string
+  userId?: Prisma.StringFilter<"TimeEntry"> | string
+  projectId?: Prisma.StringFilter<"TimeEntry"> | string
+  activityId?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  dailyWorkLogId?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  editedById?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  reviewedById?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  date?: Prisma.DateTimeFilter<"TimeEntry"> | Date | string
+  minutes?: Prisma.IntFilter<"TimeEntry"> | number
+  description?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  status?: Prisma.EnumRecordStatusFilter<"TimeEntry"> | $Enums.RecordStatus
+  reviewedAt?: Prisma.DateTimeNullableFilter<"TimeEntry"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"TimeEntry"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"TimeEntry"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"TimeEntry"> | Date | string
+}
+
+export type TimeEntryUpsertWithWhereUniqueWithoutReviewerInput = {
+  where: Prisma.TimeEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.TimeEntryUpdateWithoutReviewerInput, Prisma.TimeEntryUncheckedUpdateWithoutReviewerInput>
+  create: Prisma.XOR<Prisma.TimeEntryCreateWithoutReviewerInput, Prisma.TimeEntryUncheckedCreateWithoutReviewerInput>
+}
+
+export type TimeEntryUpdateWithWhereUniqueWithoutReviewerInput = {
+  where: Prisma.TimeEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.TimeEntryUpdateWithoutReviewerInput, Prisma.TimeEntryUncheckedUpdateWithoutReviewerInput>
+}
+
+export type TimeEntryUpdateManyWithWhereWithoutReviewerInput = {
+  where: Prisma.TimeEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.TimeEntryUpdateManyMutationInput, Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerInput>
 }
 
 export type TimeEntryUpsertWithWhereUniqueWithoutUserInput = {
@@ -655,42 +1073,38 @@ export type TimeEntryUpdateManyWithWhereWithoutUserInput = {
   data: Prisma.XOR<Prisma.TimeEntryUpdateManyMutationInput, Prisma.TimeEntryUncheckedUpdateManyWithoutUserInput>
 }
 
-export type TimeEntryScalarWhereInput = {
-  AND?: Prisma.TimeEntryScalarWhereInput | Prisma.TimeEntryScalarWhereInput[]
-  OR?: Prisma.TimeEntryScalarWhereInput[]
-  NOT?: Prisma.TimeEntryScalarWhereInput | Prisma.TimeEntryScalarWhereInput[]
-  id?: Prisma.StringFilter<"TimeEntry"> | string
-  userId?: Prisma.StringFilter<"TimeEntry"> | string
-  projectId?: Prisma.StringFilter<"TimeEntry"> | string
-  activityId?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
-  date?: Prisma.DateTimeFilter<"TimeEntry"> | Date | string
-  minutes?: Prisma.IntFilter<"TimeEntry"> | number
-  description?: Prisma.StringNullableFilter<"TimeEntry"> | string | null
-  status?: Prisma.EnumRecordStatusFilter<"TimeEntry"> | $Enums.RecordStatus
-  createdAt?: Prisma.DateTimeFilter<"TimeEntry"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"TimeEntry"> | Date | string
-}
-
 export type TimeEntryCreateWithoutProjectInput = {
   id?: string
   date: Date | string
   minutes: number
   description?: string | null
   status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutTimeEntriesInput
   activity?: Prisma.ActivityCreateNestedOneWithoutTimeEntriesInput
+  dailyWorkLog?: Prisma.DailyWorkLogCreateNestedOneWithoutEntriesInput
+  editor?: Prisma.UserCreateNestedOneWithoutEditedTimeEntriesInput
+  reviewer?: Prisma.UserCreateNestedOneWithoutReviewedTimeEntriesInput
 }
 
 export type TimeEntryUncheckedCreateWithoutProjectInput = {
   id?: string
   userId: string
   activityId?: string | null
+  dailyWorkLogId?: string | null
+  editedById?: string | null
+  reviewedById?: string | null
   date: Date | string
   minutes: number
   description?: string | null
   status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -727,20 +1141,32 @@ export type TimeEntryCreateWithoutActivityInput = {
   minutes: number
   description?: string | null
   status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutTimeEntriesInput
   project: Prisma.ProjectCreateNestedOneWithoutTimeEntriesInput
+  dailyWorkLog?: Prisma.DailyWorkLogCreateNestedOneWithoutEntriesInput
+  editor?: Prisma.UserCreateNestedOneWithoutEditedTimeEntriesInput
+  reviewer?: Prisma.UserCreateNestedOneWithoutReviewedTimeEntriesInput
 }
 
 export type TimeEntryUncheckedCreateWithoutActivityInput = {
   id?: string
   userId: string
   projectId: string
+  dailyWorkLogId?: string | null
+  editedById?: string | null
+  reviewedById?: string | null
   date: Date | string
   minutes: number
   description?: string | null
   status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -771,16 +1197,228 @@ export type TimeEntryUpdateManyWithWhereWithoutActivityInput = {
   data: Prisma.XOR<Prisma.TimeEntryUpdateManyMutationInput, Prisma.TimeEntryUncheckedUpdateManyWithoutActivityInput>
 }
 
-export type TimeEntryCreateManyUserInput = {
+export type TimeEntryCreateWithoutDailyWorkLogInput = {
   id?: string
-  projectId: string
-  activityId?: string | null
   date: Date | string
   minutes: number
   description?: string | null
   status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutTimeEntriesInput
+  project: Prisma.ProjectCreateNestedOneWithoutTimeEntriesInput
+  activity?: Prisma.ActivityCreateNestedOneWithoutTimeEntriesInput
+  editor?: Prisma.UserCreateNestedOneWithoutEditedTimeEntriesInput
+  reviewer?: Prisma.UserCreateNestedOneWithoutReviewedTimeEntriesInput
+}
+
+export type TimeEntryUncheckedCreateWithoutDailyWorkLogInput = {
+  id?: string
+  userId: string
+  projectId: string
+  activityId?: string | null
+  editedById?: string | null
+  reviewedById?: string | null
+  date: Date | string
+  minutes: number
+  description?: string | null
+  status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TimeEntryCreateOrConnectWithoutDailyWorkLogInput = {
+  where: Prisma.TimeEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.TimeEntryCreateWithoutDailyWorkLogInput, Prisma.TimeEntryUncheckedCreateWithoutDailyWorkLogInput>
+}
+
+export type TimeEntryCreateManyDailyWorkLogInputEnvelope = {
+  data: Prisma.TimeEntryCreateManyDailyWorkLogInput | Prisma.TimeEntryCreateManyDailyWorkLogInput[]
+  skipDuplicates?: boolean
+}
+
+export type TimeEntryUpsertWithWhereUniqueWithoutDailyWorkLogInput = {
+  where: Prisma.TimeEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.TimeEntryUpdateWithoutDailyWorkLogInput, Prisma.TimeEntryUncheckedUpdateWithoutDailyWorkLogInput>
+  create: Prisma.XOR<Prisma.TimeEntryCreateWithoutDailyWorkLogInput, Prisma.TimeEntryUncheckedCreateWithoutDailyWorkLogInput>
+}
+
+export type TimeEntryUpdateWithWhereUniqueWithoutDailyWorkLogInput = {
+  where: Prisma.TimeEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.TimeEntryUpdateWithoutDailyWorkLogInput, Prisma.TimeEntryUncheckedUpdateWithoutDailyWorkLogInput>
+}
+
+export type TimeEntryUpdateManyWithWhereWithoutDailyWorkLogInput = {
+  where: Prisma.TimeEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.TimeEntryUpdateManyMutationInput, Prisma.TimeEntryUncheckedUpdateManyWithoutDailyWorkLogInput>
+}
+
+export type TimeEntryCreateManyEditorInput = {
+  id?: string
+  userId: string
+  projectId: string
+  activityId?: string | null
+  dailyWorkLogId?: string | null
+  reviewedById?: string | null
+  date: Date | string
+  minutes: number
+  description?: string | null
+  status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TimeEntryCreateManyReviewerInput = {
+  id?: string
+  userId: string
+  projectId: string
+  activityId?: string | null
+  dailyWorkLogId?: string | null
+  editedById?: string | null
+  date: Date | string
+  minutes: number
+  description?: string | null
+  status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TimeEntryCreateManyUserInput = {
+  id?: string
+  projectId: string
+  activityId?: string | null
+  dailyWorkLogId?: string | null
+  editedById?: string | null
+  reviewedById?: string | null
+  date: Date | string
+  minutes: number
+  description?: string | null
+  status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TimeEntryUpdateWithoutEditorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutTimeEntriesNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutTimeEntriesNestedInput
+  activity?: Prisma.ActivityUpdateOneWithoutTimeEntriesNestedInput
+  dailyWorkLog?: Prisma.DailyWorkLogUpdateOneWithoutEntriesNestedInput
+  reviewer?: Prisma.UserUpdateOneWithoutReviewedTimeEntriesNestedInput
+}
+
+export type TimeEntryUncheckedUpdateWithoutEditorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyWorkLogId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TimeEntryUncheckedUpdateManyWithoutEditorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyWorkLogId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TimeEntryUpdateWithoutReviewerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutTimeEntriesNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutTimeEntriesNestedInput
+  activity?: Prisma.ActivityUpdateOneWithoutTimeEntriesNestedInput
+  dailyWorkLog?: Prisma.DailyWorkLogUpdateOneWithoutEntriesNestedInput
+  editor?: Prisma.UserUpdateOneWithoutEditedTimeEntriesNestedInput
+}
+
+export type TimeEntryUncheckedUpdateWithoutReviewerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyWorkLogId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TimeEntryUncheckedUpdateManyWithoutReviewerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyWorkLogId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type TimeEntryUpdateWithoutUserInput = {
@@ -789,20 +1427,32 @@ export type TimeEntryUpdateWithoutUserInput = {
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutTimeEntriesNestedInput
   activity?: Prisma.ActivityUpdateOneWithoutTimeEntriesNestedInput
+  dailyWorkLog?: Prisma.DailyWorkLogUpdateOneWithoutEntriesNestedInput
+  editor?: Prisma.UserUpdateOneWithoutEditedTimeEntriesNestedInput
+  reviewer?: Prisma.UserUpdateOneWithoutReviewedTimeEntriesNestedInput
 }
 
 export type TimeEntryUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyWorkLogId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -811,10 +1461,16 @@ export type TimeEntryUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyWorkLogId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -823,10 +1479,16 @@ export type TimeEntryCreateManyProjectInput = {
   id?: string
   userId: string
   activityId?: string | null
+  dailyWorkLogId?: string | null
+  editedById?: string | null
+  reviewedById?: string | null
   date: Date | string
   minutes: number
   description?: string | null
   status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -837,20 +1499,32 @@ export type TimeEntryUpdateWithoutProjectInput = {
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutTimeEntriesNestedInput
   activity?: Prisma.ActivityUpdateOneWithoutTimeEntriesNestedInput
+  dailyWorkLog?: Prisma.DailyWorkLogUpdateOneWithoutEntriesNestedInput
+  editor?: Prisma.UserUpdateOneWithoutEditedTimeEntriesNestedInput
+  reviewer?: Prisma.UserUpdateOneWithoutReviewedTimeEntriesNestedInput
 }
 
 export type TimeEntryUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyWorkLogId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -859,10 +1533,16 @@ export type TimeEntryUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyWorkLogId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -871,10 +1551,16 @@ export type TimeEntryCreateManyActivityInput = {
   id?: string
   userId: string
   projectId: string
+  dailyWorkLogId?: string | null
+  editedById?: string | null
+  reviewedById?: string | null
   date: Date | string
   minutes: number
   description?: string | null
   status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -885,20 +1571,32 @@ export type TimeEntryUpdateWithoutActivityInput = {
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutTimeEntriesNestedInput
   project?: Prisma.ProjectUpdateOneRequiredWithoutTimeEntriesNestedInput
+  dailyWorkLog?: Prisma.DailyWorkLogUpdateOneWithoutEntriesNestedInput
+  editor?: Prisma.UserUpdateOneWithoutEditedTimeEntriesNestedInput
+  reviewer?: Prisma.UserUpdateOneWithoutReviewedTimeEntriesNestedInput
 }
 
 export type TimeEntryUncheckedUpdateWithoutActivityInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  dailyWorkLogId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -907,10 +1605,88 @@ export type TimeEntryUncheckedUpdateManyWithoutActivityInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  dailyWorkLogId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   minutes?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TimeEntryCreateManyDailyWorkLogInput = {
+  id?: string
+  userId: string
+  projectId: string
+  activityId?: string | null
+  editedById?: string | null
+  reviewedById?: string | null
+  date: Date | string
+  minutes: number
+  description?: string | null
+  status?: $Enums.RecordStatus
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TimeEntryUpdateWithoutDailyWorkLogInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutTimeEntriesNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutTimeEntriesNestedInput
+  activity?: Prisma.ActivityUpdateOneWithoutTimeEntriesNestedInput
+  editor?: Prisma.UserUpdateOneWithoutEditedTimeEntriesNestedInput
+  reviewer?: Prisma.UserUpdateOneWithoutReviewedTimeEntriesNestedInput
+}
+
+export type TimeEntryUncheckedUpdateWithoutDailyWorkLogInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TimeEntryUncheckedUpdateManyWithoutDailyWorkLogInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  minutes?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -922,15 +1698,24 @@ export type TimeEntrySelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   userId?: boolean
   projectId?: boolean
   activityId?: boolean
+  dailyWorkLogId?: boolean
+  editedById?: boolean
+  reviewedById?: boolean
   date?: boolean
   minutes?: boolean
   description?: boolean
   status?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
+  archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.TimeEntry$activityArgs<ExtArgs>
+  dailyWorkLog?: boolean | Prisma.TimeEntry$dailyWorkLogArgs<ExtArgs>
+  editor?: boolean | Prisma.TimeEntry$editorArgs<ExtArgs>
+  reviewer?: boolean | Prisma.TimeEntry$reviewerArgs<ExtArgs>
 }, ExtArgs["result"]["timeEntry"]>
 
 export type TimeEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -938,15 +1723,24 @@ export type TimeEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   userId?: boolean
   projectId?: boolean
   activityId?: boolean
+  dailyWorkLogId?: boolean
+  editedById?: boolean
+  reviewedById?: boolean
   date?: boolean
   minutes?: boolean
   description?: boolean
   status?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
+  archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.TimeEntry$activityArgs<ExtArgs>
+  dailyWorkLog?: boolean | Prisma.TimeEntry$dailyWorkLogArgs<ExtArgs>
+  editor?: boolean | Prisma.TimeEntry$editorArgs<ExtArgs>
+  reviewer?: boolean | Prisma.TimeEntry$reviewerArgs<ExtArgs>
 }, ExtArgs["result"]["timeEntry"]>
 
 export type TimeEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -954,15 +1748,24 @@ export type TimeEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   userId?: boolean
   projectId?: boolean
   activityId?: boolean
+  dailyWorkLogId?: boolean
+  editedById?: boolean
+  reviewedById?: boolean
   date?: boolean
   minutes?: boolean
   description?: boolean
   status?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
+  archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.TimeEntry$activityArgs<ExtArgs>
+  dailyWorkLog?: boolean | Prisma.TimeEntry$dailyWorkLogArgs<ExtArgs>
+  editor?: boolean | Prisma.TimeEntry$editorArgs<ExtArgs>
+  reviewer?: boolean | Prisma.TimeEntry$reviewerArgs<ExtArgs>
 }, ExtArgs["result"]["timeEntry"]>
 
 export type TimeEntrySelectScalar = {
@@ -970,29 +1773,44 @@ export type TimeEntrySelectScalar = {
   userId?: boolean
   projectId?: boolean
   activityId?: boolean
+  dailyWorkLogId?: boolean
+  editedById?: boolean
+  reviewedById?: boolean
   date?: boolean
   minutes?: boolean
   description?: boolean
   status?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
+  archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TimeEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "projectId" | "activityId" | "date" | "minutes" | "description" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["timeEntry"]>
+export type TimeEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "projectId" | "activityId" | "dailyWorkLogId" | "editedById" | "reviewedById" | "date" | "minutes" | "description" | "status" | "reviewedAt" | "reviewNote" | "archivedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["timeEntry"]>
 export type TimeEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.TimeEntry$activityArgs<ExtArgs>
+  dailyWorkLog?: boolean | Prisma.TimeEntry$dailyWorkLogArgs<ExtArgs>
+  editor?: boolean | Prisma.TimeEntry$editorArgs<ExtArgs>
+  reviewer?: boolean | Prisma.TimeEntry$reviewerArgs<ExtArgs>
 }
 export type TimeEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.TimeEntry$activityArgs<ExtArgs>
+  dailyWorkLog?: boolean | Prisma.TimeEntry$dailyWorkLogArgs<ExtArgs>
+  editor?: boolean | Prisma.TimeEntry$editorArgs<ExtArgs>
+  reviewer?: boolean | Prisma.TimeEntry$reviewerArgs<ExtArgs>
 }
 export type TimeEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.TimeEntry$activityArgs<ExtArgs>
+  dailyWorkLog?: boolean | Prisma.TimeEntry$dailyWorkLogArgs<ExtArgs>
+  editor?: boolean | Prisma.TimeEntry$editorArgs<ExtArgs>
+  reviewer?: boolean | Prisma.TimeEntry$reviewerArgs<ExtArgs>
 }
 
 export type $TimeEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1001,16 +1819,25 @@ export type $TimeEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     user: Prisma.$UserPayload<ExtArgs>
     project: Prisma.$ProjectPayload<ExtArgs>
     activity: Prisma.$ActivityPayload<ExtArgs> | null
+    dailyWorkLog: Prisma.$DailyWorkLogPayload<ExtArgs> | null
+    editor: Prisma.$UserPayload<ExtArgs> | null
+    reviewer: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
     projectId: string
     activityId: string | null
+    dailyWorkLogId: string | null
+    editedById: string | null
+    reviewedById: string | null
     date: Date
     minutes: number
     description: string | null
     status: $Enums.RecordStatus
+    reviewedAt: Date | null
+    reviewNote: string | null
+    archivedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["timeEntry"]>
@@ -1410,6 +2237,9 @@ export interface Prisma__TimeEntryClient<T, Null = never, ExtArgs extends runtim
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   project<T extends Prisma.ProjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   activity<T extends Prisma.TimeEntry$activityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TimeEntry$activityArgs<ExtArgs>>): Prisma.Prisma__ActivityClient<runtime.Types.Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  dailyWorkLog<T extends Prisma.TimeEntry$dailyWorkLogArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TimeEntry$dailyWorkLogArgs<ExtArgs>>): Prisma.Prisma__DailyWorkLogClient<runtime.Types.Result.GetResult<Prisma.$DailyWorkLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  editor<T extends Prisma.TimeEntry$editorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TimeEntry$editorArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  reviewer<T extends Prisma.TimeEntry$reviewerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TimeEntry$reviewerArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1443,10 +2273,16 @@ export interface TimeEntryFieldRefs {
   readonly userId: Prisma.FieldRef<"TimeEntry", 'String'>
   readonly projectId: Prisma.FieldRef<"TimeEntry", 'String'>
   readonly activityId: Prisma.FieldRef<"TimeEntry", 'String'>
+  readonly dailyWorkLogId: Prisma.FieldRef<"TimeEntry", 'String'>
+  readonly editedById: Prisma.FieldRef<"TimeEntry", 'String'>
+  readonly reviewedById: Prisma.FieldRef<"TimeEntry", 'String'>
   readonly date: Prisma.FieldRef<"TimeEntry", 'DateTime'>
   readonly minutes: Prisma.FieldRef<"TimeEntry", 'Int'>
   readonly description: Prisma.FieldRef<"TimeEntry", 'String'>
   readonly status: Prisma.FieldRef<"TimeEntry", 'RecordStatus'>
+  readonly reviewedAt: Prisma.FieldRef<"TimeEntry", 'DateTime'>
+  readonly reviewNote: Prisma.FieldRef<"TimeEntry", 'String'>
+  readonly archivedAt: Prisma.FieldRef<"TimeEntry", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"TimeEntry", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TimeEntry", 'DateTime'>
 }
@@ -1866,6 +2702,63 @@ export type TimeEntry$activityArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.ActivityInclude<ExtArgs> | null
   where?: Prisma.ActivityWhereInput
+}
+
+/**
+ * TimeEntry.dailyWorkLog
+ */
+export type TimeEntry$dailyWorkLogArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyWorkLog
+   */
+  select?: Prisma.DailyWorkLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyWorkLog
+   */
+  omit?: Prisma.DailyWorkLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyWorkLogInclude<ExtArgs> | null
+  where?: Prisma.DailyWorkLogWhereInput
+}
+
+/**
+ * TimeEntry.editor
+ */
+export type TimeEntry$editorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * TimeEntry.reviewer
+ */
+export type TimeEntry$reviewerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

@@ -67,11 +67,15 @@ export const ModelName = {
   ProjectDistrict: 'ProjectDistrict',
   Project: 'Project',
   Activity: 'Activity',
+  ActivitySession: 'ActivitySession',
+  Participant: 'Participant',
+  SessionAttendance: 'SessionAttendance',
   OutputAssignment: 'OutputAssignment',
   ProjectMember: 'ProjectMember',
   Team: 'Team',
   TeamMember: 'TeamMember',
   Attendance: 'Attendance',
+  DailyWorkLog: 'DailyWorkLog',
   TimeEntry: 'TimeEntry',
   ProjectReport: 'ProjectReport',
   ApprovalRequest: 'ApprovalRequest',
@@ -364,6 +368,63 @@ export const ActivityScalarFieldEnum = {
 export type ActivityScalarFieldEnum = (typeof ActivityScalarFieldEnum)[keyof typeof ActivityScalarFieldEnum]
 
 
+export const ActivitySessionScalarFieldEnum = {
+  id: 'id',
+  activityId: 'activityId',
+  title: 'title',
+  sessionDate: 'sessionDate',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  venue: 'venue',
+  facilitator: 'facilitator',
+  notes: 'notes',
+  status: 'status',
+  version: 'version',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ActivitySessionScalarFieldEnum = (typeof ActivitySessionScalarFieldEnum)[keyof typeof ActivitySessionScalarFieldEnum]
+
+
+export const ParticipantScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  fullName: 'fullName',
+  category: 'category',
+  affiliation: 'affiliation',
+  originLocality: 'originLocality',
+  originMunicipality: 'originMunicipality',
+  originDistrict: 'originDistrict',
+  originProvince: 'originProvince',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ParticipantScalarFieldEnum = (typeof ParticipantScalarFieldEnum)[keyof typeof ParticipantScalarFieldEnum]
+
+
+export const SessionAttendanceScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  participantId: 'participantId',
+  category: 'category',
+  affiliation: 'affiliation',
+  originLocality: 'originLocality',
+  status: 'status',
+  quantity: 'quantity',
+  recordedById: 'recordedById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SessionAttendanceScalarFieldEnum = (typeof SessionAttendanceScalarFieldEnum)[keyof typeof SessionAttendanceScalarFieldEnum]
+
+
 export const OutputAssignmentScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
@@ -438,15 +499,40 @@ export const AttendanceScalarFieldEnum = {
 export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
 
 
+export const DailyWorkLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  organizationId: 'organizationId',
+  date: 'date',
+  status: 'status',
+  version: 'version',
+  submittedAt: 'submittedAt',
+  updatedById: 'updatedById',
+  reviewedAt: 'reviewedAt',
+  reviewedById: 'reviewedById',
+  reviewNote: 'reviewNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyWorkLogScalarFieldEnum = (typeof DailyWorkLogScalarFieldEnum)[keyof typeof DailyWorkLogScalarFieldEnum]
+
+
 export const TimeEntryScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   projectId: 'projectId',
   activityId: 'activityId',
+  dailyWorkLogId: 'dailyWorkLogId',
+  editedById: 'editedById',
+  reviewedById: 'reviewedById',
   date: 'date',
   minutes: 'minutes',
   description: 'description',
   status: 'status',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  archivedAt: 'archivedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

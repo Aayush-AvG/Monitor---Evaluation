@@ -50,7 +50,9 @@ async function getAccessibleActivity(
         archivedAt: null,
         output: {
           archivedAt: null,
-          priority: { archivedAt: null },
+          priority: {
+            archivedAt: null,
+          },
         },
       },
     },
@@ -61,26 +63,40 @@ async function getAccessibleActivity(
           name: true,
           code: true,
           outputId: true,
-          assignments: {
-  where: { removedAt: null },
-  select: { userId: true },
-},
-         output: {
-  select: {
-    id: true,
-    title: true,
-    priority: {
-      select: { id: true, title: true },
-    },
-  },
-},
+          output: {
+            select: {
+              id: true,
+              title: true,
+              priority: {
+                select: {
+                  id: true,
+                  title: true,
+                },
+              },
+            },
+          },
+        },
+      },
+      assignments: {
+        where: {
+          removedAt: null,
+        },
+        select: {
+          userId: true,
         },
       },
       assignedTo: {
-        select: { id: true, fullName: true, email: true },
+        select: {
+          id: true,
+          fullName: true,
+          email: true,
+        },
       },
       creator: {
-        select: { id: true, fullName: true },
+        select: {
+          id: true,
+          fullName: true,
+        },
       },
     },
   });
@@ -100,14 +116,14 @@ async function getAccessibleActivity(
     return { error: access.response };
   }
 
- const isAssignedEmployee =
-  access.canWork &&
-  (
-    activity.assignedToId === access.userId ||
-    activity.assignments.some(
-      (assignment) => assignment.userId === access.userId,
-    )
-  );
+  const isAssignedEmployee =
+    access.canWork &&
+    (
+      activity.assignedToId === access.userId ||
+      activity.assignments.some(
+        (assignment) => assignment.userId === access.userId,
+      )
+    );
 
   if (!access.isAdmin && !access.canLead && !isAssignedEmployee) {
     return {
@@ -128,7 +144,9 @@ export async function GET(
   const { activityId } = await context.params;
   const result = await getAccessibleActivity(request, activityId);
 
-  if ("error" in result) return result.error;
+  if ("error" in result) {
+    return result.error;
+  }
 
   const history = await prisma.auditLog.findMany({
     where: {
@@ -137,10 +155,15 @@ export async function GET(
     },
     include: {
       actor: {
-        select: { id: true, fullName: true },
+        select: {
+          id: true,
+          fullName: true,
+        },
       },
     },
-    orderBy: { createdAt: "desc" },
+    orderBy: {
+      createdAt: "desc",
+    },
     take: 30,
   });
 
@@ -163,13 +186,20 @@ export async function PATCH(
   const { activityId } = await context.params;
   const result = await getAccessibleActivity(request, activityId);
 
-  if ("error" in result) return result.error;
+  if ("error" in result) {
+    return result.error;
+  }
 
-  const parsed = updateSchema.safeParse(await request.json().catch(() => null));
+  const parsed = updateSchema.safeParse(
+    await request.json().catch(() => null),
+  );
 
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Invalid activity update.", details: parsed.error.flatten() },
+      {
+        error: "Invalid activity update.",
+        details: parsed.error.flatten(),
+      },
       { status: 400 },
     );
   }
@@ -192,7 +222,8 @@ export async function PATCH(
   if (activity.version !== data.expectedVersion) {
     return NextResponse.json(
       {
-        error: "This Activity has changed since you loaded it. Reload and try again.",
+        error:
+          "This Activity has changed since you loaded it. Reload and try again.",
         code: "VERSION_CONFLICT",
         currentVersion: activity.version,
       },
@@ -202,16 +233,16 @@ export async function PATCH(
 
   if (!canManage) {
     const allowedKeys = ["status", "progressNote"];
-    const submittedKeys = Object.keys(data).filter(
-      (key) => key !== "expectedVersion",
-    );
 
     if (
       !isAssignedEmployee ||
-      submittedKeys.some((key) => !allowedKeys.includes(key))
+      submittedChanges.some((key) => !allowedKeys.includes(key))
     ) {
       return NextResponse.json(
-        { error: "You can only update progress on activities assigned to you." },
+        {
+          error:
+            "You can only update progress on activities assigned to you.",
+        },
         { status: 403 },
       );
     }
@@ -261,28 +292,31 @@ export async function PATCH(
     );
   }
 
-
-if (canManage && data.assignedToId !== undefined && data.assignedToId) {
-  const projectMember = await prisma.projectMember.findFirst({
-    where: {
-      projectId: activity.projectId,
-      leftAt: null,
-      userId: data.assignedToId,
-      user: { accountStatus: "ACTIVE" },
-    },
-    select: { id: true },
-  });
-
-  if (!projectMember) {
-    return NextResponse.json(
-      {
-        error: "The selected person is not an active member of this Project.",
+  if (canManage && data.assignedToId !== undefined && data.assignedToId) {
+    const projectMember = await prisma.projectMember.findFirst({
+      where: {
+        projectId: activity.projectId,
+        leftAt: null,
+        userId: data.assignedToId,
+        user: {
+          accountStatus: "ACTIVE",
+        },
       },
-      { status: 400 },
-    );
-  }
-}
+      select: {
+        id: true,
+      },
+    });
 
+    if (!projectMember) {
+      return NextResponse.json(
+        {
+          error:
+            "The selected person is not an active member of this Project.",
+        },
+        { status: 400 },
+      );
+    }
+  }
 
   const updateData: {
     title?: string;
@@ -296,23 +330,30 @@ if (canManage && data.assignedToId !== undefined && data.assignedToId) {
   } = {};
 
   if (canManage) {
-    if (data.title !== undefined) updateData.title = data.title;
+    if (data.title !== undefined) {
+      updateData.title = data.title;
+    }
+
     if (data.description !== undefined) {
       updateData.description = data.description || null;
     }
+
     if (data.assignedToId !== undefined) {
       updateData.assignedToId = data.assignedToId || null;
     }
+
     if (data.startDate !== undefined) {
       updateData.startDate = data.startDate
         ? new Date(`${data.startDate}T00:00:00.000Z`)
         : null;
     }
+
     if (data.dueDate !== undefined) {
       updateData.dueDate = data.dueDate
         ? new Date(`${data.dueDate}T00:00:00.000Z`)
         : null;
     }
+
     if (data.estimatedMinutes !== undefined) {
       updateData.estimatedMinutes = data.estimatedMinutes;
     }
@@ -339,27 +380,40 @@ if (canManage && data.assignedToId !== undefined && data.assignedToId) {
   };
 
   const updated = await prisma.$transaction(async (tx) => {
-    const result = await tx.activity.updateMany({
+    const updateResult = await tx.activity.updateMany({
       where: {
         id: activityId,
         version: data.expectedVersion,
       },
       data: {
         ...updateData,
-        version: { increment: 1 },
+        version: {
+          increment: 1,
+        },
       },
     });
 
-    if (result.count === 0) return null;
+    if (updateResult.count === 0) {
+      return null;
+    }
 
     const updatedActivity = await tx.activity.findUniqueOrThrow({
-      where: { id: activityId },
+      where: {
+        id: activityId,
+      },
       include: {
         assignedTo: {
-          select: { id: true, fullName: true, email: true },
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+          },
         },
         creator: {
-          select: { id: true, fullName: true },
+          select: {
+            id: true,
+            fullName: true,
+          },
         },
       },
     });
@@ -373,30 +427,29 @@ if (canManage && data.assignedToId !== undefined && data.assignedToId) {
       dueDate: updatedActivity.dueDate?.toISOString() ?? null,
       estimatedMinutes: updatedActivity.estimatedMinutes,
       version: updatedActivity.version,
-      ...(data.progressNote ? { progressNote: data.progressNote } : {}),
+      ...(data.progressNote
+        ? { progressNote: data.progressNote }
+        : {}),
     };
 
- await writeAuditLog(tx, {
-  actorId: access.userId,
-  actorRole: access.isAdmin
-    ? "ADMIN"
-    : access.membershipRole ?? "MEMBER",
-  action: data.progressNote
-    ? "ACTIVITY_PROGRESS_UPDATED"
-    : "ACTIVITY_UPDATED",
-  entityType: "ACTIVITY",
-  entityId: activityId,
-  scopeType: "PROJECT",
-  scopeId: activity.projectId,
-  beforeData: {
-    ...beforeData,
-    version: activity.version,
-  },
-  afterData: {
-    ...afterData,
-    version: updatedActivity.version,
-  },
-});
+    await writeAuditLog(tx, {
+      actorId: access.userId,
+      actorRole: access.isAdmin
+        ? "ADMIN"
+        : access.membershipRole ?? "MEMBER",
+      action: data.progressNote
+        ? "ACTIVITY_PROGRESS_UPDATED"
+        : "ACTIVITY_UPDATED",
+      entityType: "ACTIVITY",
+      entityId: activityId,
+      scopeType: "PROJECT",
+      scopeId: activity.projectId,
+      beforeData: {
+        ...beforeData,
+        version: activity.version,
+      },
+      afterData,
+    });
 
     return updatedActivity;
   });
@@ -404,12 +457,15 @@ if (canManage && data.assignedToId !== undefined && data.assignedToId) {
   if (!updated) {
     return NextResponse.json(
       {
-        error: "This Activity was updated by someone else. Reload and try again.",
+        error:
+          "This Activity was updated by someone else. Reload and try again.",
         code: "VERSION_CONFLICT",
       },
       { status: 409 },
     );
   }
 
-  return NextResponse.json({ activity: updated });
+  return NextResponse.json({
+    activity: updated,
+  });
 }

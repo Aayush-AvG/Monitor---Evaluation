@@ -90,6 +90,32 @@ enum AttendanceMethod {
   MANUAL
 }
 
+enum ActivitySessionStatus {
+  PLANNED
+  COMPLETED
+  CANCELLED
+}
+
+enum SessionAttendanceStatus {
+  PRESENT
+  PARTIALLY_ATTENDED
+  ABSENT
+  EXCUSED
+}
+
+enum ParticipantCategory {
+  COMMUNITY_MEMBER
+  GOVERNMENT_REPRESENTATIVE
+  ELECTED_REPRESENTATIVE
+  NGO_CSO_REPRESENTATIVE
+  STUDENT
+  PROJECT_STAFF
+  VOLUNTEER
+  COMMUNITY_LEADER
+  SERVICE_PROVIDER
+  OTHER
+}
+
 enum AttendanceStatus {
   PRESENT
   LATE
@@ -185,6 +211,8 @@ model Organization {
 
   indicators Indicator[]
 
+  dailyWorkLogs DailyWorkLog[]
+
   members                OrganizationMember[]
   priorities             Priority[]
   outputs                Output[]
@@ -193,6 +221,7 @@ model Organization {
   permissionPolicies     PermissionPolicy[]
   settings               OrganizationSettings?
   onboardingApplications OnboardingApplication[]
+  participants           Participant[]
 
   @@map("organizations")
 }
@@ -206,6 +235,12 @@ model User {
   email    String  @unique
   username String? @unique
 
+  dailyWorkLogs         DailyWorkLog[] @relation("DailyWorkLogOwner")
+  updatedDailyWorkLogs  DailyWorkLog[] @relation("DailyWorkLogEditor")
+  reviewedDailyWorkLogs DailyWorkLog[] @relation("DailyWorkLogReviewer")
+
+  editedTimeEntries   TimeEntry[] @relation("TimeEntryEditor")
+  reviewedTimeEntries TimeEntry[] @relation("TimeEntryReviewer")
 
   fullName  String
   avatarUrl String?
@@ -244,6 +279,12 @@ model User {
   attendanceRecords  Attendance[] @relation("AttendanceUser")
   recordedAttendance Attendance[] @relation("AttendanceRecorder")
   timeEntries        TimeEntry[]
+
+  createdParticipants       Participant[]       @relation("ParticipantCreator")
+  createdActivitySessions   ActivitySession[]   @relation("ActivitySessionCreator")
+  updatedActivitySessions   ActivitySession[]   @relation("ActivitySessionUpdater")
+  recordedSessionAttendance SessionAttendance[] @relation("SessionAttendanceRecorder")
+  updatedSessionAttendance  SessionAttendance[] @relation("SessionAttendanceUpdater")
 
   //Assignments
   outputAssignments        OutputAssignment[] @relation("OutputAssignmentUser")
@@ -288,8 +329,8 @@ model User {
   employmentActions employmentRecord[] @relation("employmentActionUser")
 
   activityAssignmentsReceived ActivityAssignment[] @relation("ActivityAssignmentUser")
-activityAssignmentsCreated  ActivityAssignment[] @relation("ActivityAssignmentCreator")
-activityAssignmentsRemoved  ActivityAssignment[] @relation("ActivityAssignmentRemover")
+  activityAssignmentsCreated  ActivityAssignment[] @relation("ActivityAssignmentCreator")
+  activityAssignmentsRemoved  ActivityAssignment[] @relation("ActivityAssignmentRemover")
 
   @@index([accountStatus])
   @@index([emailVerified])
@@ -300,29 +341,27 @@ activityAssignmentsRemoved  ActivityAssignment[] @relation("ActivityAssignmentRe
 // BETTER AUTH — SESSION
 // ─────────────────────────────────────────────
 
-
 model ActivityAssignment {
-  id         String    @id @default(cuid())
+  id         String  @id @default(cuid())
   activityId String
   userId     String
-  isPrimary  Boolean   @default(false)
+  isPrimary  Boolean @default(false)
 
   assignedAt   DateTime  @default(now())
   assignedById String?
   removedAt    DateTime?
   removedById  String?
 
-  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
-  user     User     @relation("ActivityAssignmentUser", fields: [userId], references: [id], onDelete: Cascade)
-  assignedBy User?  @relation("ActivityAssignmentCreator", fields: [assignedById], references: [id], onDelete: SetNull)
-  removedBy  User?  @relation("ActivityAssignmentRemover", fields: [removedById], references: [id], onDelete: SetNull)
+  activity   Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  user       User     @relation("ActivityAssignmentUser", fields: [userId], references: [id], onDelete: Cascade)
+  assignedBy User?    @relation("ActivityAssignmentCreator", fields: [assignedById], references: [id], onDelete: SetNull)
+  removedBy  User?    @relation("ActivityAssignmentRemover", fields: [removedById], references: [id], onDelete: SetNull)
 
   @@unique([activityId, userId])
   @@index([userId, removedAt])
   @@index([activityId, removedAt, isPrimary])
   @@map("activity_assignments")
 }
-
 
 model Session {
   id        String   @id @default(cuid())
@@ -605,12 +644,14 @@ model Project {
   organizationId String
   outputId       String
 
-  name        String
-  code        String?
-  description String?
-    budgetAmount   Decimal? @db.Decimal(14, 2)
-  budgetCurrency String   @default("NPR") @db.VarChar(3)
-  status      ProjectStatus @default(PLANNING)
+  timeEntries TimeEntry[]
+
+  name           String
+  code           String?
+  description    String?
+  budgetAmount   Decimal?      @db.Decimal(14, 2)
+  budgetCurrency String        @default("NPR") @db.VarChar(3)
+  status         ProjectStatus @default(PLANNING)
 
   startDate  DateTime?
   endDate    DateTime?
@@ -622,8 +663,7 @@ model Project {
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
-version Int @default(1)
-  @@unique([organizationId, code])
+  version Int    @default(1)
   output  Output @relation(fields: [outputId, organizationId], references: [id, organizationId], onDelete: Restrict)
   creator User?  @relation("ProjectCreator", fields: [createdById], references: [id], onDelete: SetNull)
 
@@ -631,9 +671,9 @@ version Int @default(1)
   memberships ProjectMember[]
   teams       Team[]
   activities  Activity[]
-  timeEntries TimeEntry[]
   reports     ProjectReport[]
 
+  @@unique([organizationId, code])
   @@unique([id, organizationId])
   @@index([organizationId, status])
   @@index([outputId])
@@ -646,6 +686,8 @@ model Activity {
   title       String
   description String?
   status      ActivityStatus @default(NOT_STARTED)
+
+  timeEntries TimeEntry[]
 
   assignedToId String?
   createdById  String?
@@ -666,16 +708,113 @@ model Activity {
   assignedTo User? @relation("ActivityAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
   creator    User? @relation("ActivityCreator", fields: [createdById], references: [id], onDelete: SetNull)
 
-  timeEntries TimeEntry[]
+  sessions ActivitySession[]
 
-version Int @default(1)
+  version Int @default(1)
+
   @@index([projectId, status])
   @@index([assignedToId])
   @@index([createdById])
   @@map("activities")
 }
 
+model ActivitySession {
+  id         String @id @default(cuid())
+  activityId String
 
+  title       String
+  sessionDate DateTime @db.Date
+
+  startsAt DateTime?
+  endsAt   DateTime?
+
+  venue       String?
+  facilitator String?
+  notes       String?
+
+  status  ActivitySessionStatus @default(PLANNED)
+  version Int                   @default(1)
+
+  createdById String?
+  updatedById String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  creator User? @relation("ActivitySessionCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  updater User? @relation("ActivitySessionUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  attendanceRecords SessionAttendance[]
+
+  @@index([activityId, sessionDate])
+  @@index([activityId, status])
+  @@map("activity_sessions")
+}
+
+model Participant {
+  id             String @id @default(cuid())
+  organizationId String
+
+  fullName           String
+  category           ParticipantCategory?
+  affiliation        String?
+  originLocality     String?
+  originMunicipality String?
+  originDistrict     String?
+  originProvince     String?
+
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  creator User? @relation("ParticipantCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  attendanceRecords SessionAttendance[]
+
+  @@index([organizationId, fullName])
+  @@index([organizationId, category])
+  @@map("participants")
+}
+
+model SessionAttendance {
+  id        String @id @default(cuid())
+  sessionId String
+
+  // Null participantId represents an anonymous/aggregate count.
+  participantId String?
+
+  // Snapshot fields preserve what was recorded for this session.
+  category       ParticipantCategory?
+  affiliation    String?
+  originLocality String?
+
+  status   SessionAttendanceStatus
+  quantity Int                     @default(1)
+
+  recordedById String?
+  updatedById  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  session ActivitySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  participant Participant? @relation(fields: [participantId], references: [id], onDelete: SetNull)
+
+  recordedBy User? @relation("SessionAttendanceRecorder", fields: [recordedById], references: [id], onDelete: SetNull)
+
+  updatedBy User? @relation("SessionAttendanceUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@unique([sessionId, participantId])
+  @@index([sessionId, status])
+  @@index([participantId])
+  @@map("session_attendance")
+}
 
 // ─────────────────────────────────────────────
 // Assignments
@@ -728,12 +867,11 @@ model ProjectMember {
   project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  leftAt      DateTime?
+  removedById String?
 
-leftAt      DateTime?
-removedById String?
-
-@@index([projectId, leftAt, role])
   @@unique([projectId, userId])
+  @@index([projectId, leftAt, role])
   @@index([userId, role])
   @@map("project_members")
 }
@@ -810,17 +948,54 @@ model Attendance {
 // TIME ALLOCATION
 // ─────────────────────────────────────────────
 
+model DailyWorkLog {
+  id             String   @id @default(cuid())
+  userId         String
+  organizationId String
+  date           DateTime @db.Date
+
+  status       RecordStatus @default(DRAFT)
+  version      Int          @default(1)
+  submittedAt  DateTime?
+  updatedById  String?
+  reviewedAt   DateTime?
+  reviewedById String?
+  reviewNote   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user         User         @relation("DailyWorkLogOwner", fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  updatedBy    User?        @relation("DailyWorkLogEditor", fields: [updatedById], references: [id], onDelete: SetNull)
+  reviewedBy   User?        @relation("DailyWorkLogReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  entries TimeEntry[]
+
+  @@unique([userId, date])
+  @@index([organizationId, date, status])
+  @@index([userId, date])
+  @@map("daily_work_logs")
+}
+
 model TimeEntry {
   id         String  @id @default(cuid())
   userId     String
   projectId  String
   activityId String?
 
+  dailyWorkLogId String?
+  editedById     String?
+  reviewedById   String?
+
   date        DateTime
   minutes     Int
   description String?
 
-  status RecordStatus @default(DRAFT)
+  status     RecordStatus @default(DRAFT)
+  reviewedAt DateTime?
+  reviewNote String?
+  archivedAt DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -829,10 +1004,15 @@ model TimeEntry {
   project  Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
   activity Activity? @relation(fields: [activityId], references: [id], onDelete: SetNull)
 
+  dailyWorkLog DailyWorkLog? @relation(fields: [dailyWorkLogId], references: [id], onDelete: SetNull)
+  editor       User?         @relation("TimeEntryEditor", fields: [editedById], references: [id], onDelete: SetNull)
+  reviewer     User?         @relation("TimeEntryReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
   @@index([userId, date])
   @@index([projectId, date])
   @@index([activityId])
   @@index([status])
+  @@index([dailyWorkLogId, archivedAt])
   @@map("time_entries")
 }
 
@@ -984,9 +1164,9 @@ model AuditLog {
   metadata   Json?
 
   actorRole String?
-scopeType String?
-scopeId   String?
-reason    String?
+  scopeType String?
+  scopeId   String?
+  reason    String?
 
   ipAddress String?
   userAgent String?
@@ -1015,10 +1195,10 @@ model SyncMutation {
   payload    Json
 
   expectedVersion Int?
-attempts        Int       @default(0)
-lastAttemptAt   DateTime?
-conflictData    Json?
-resultData      Json?
+  attempts        Int       @default(0)
+  lastAttemptAt   DateTime?
+  conflictData    Json?
+  resultData      Json?
 
   status SyncStatus @default(PENDING)
 
@@ -1030,8 +1210,8 @@ resultData      Json?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-@@index([status, updatedAt])
   @@unique([userId, clientMutationId])
+  @@index([status, updatedAt])
   @@index([userId, status, createdAt])
   @@map("sync_mutations")
 }

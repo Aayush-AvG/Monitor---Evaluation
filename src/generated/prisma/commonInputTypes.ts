@@ -382,6 +382,57 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
+export type EnumActivitySessionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ActivitySessionStatus | Prisma.EnumActivitySessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ActivitySessionStatus[] | Prisma.ListEnumActivitySessionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ActivitySessionStatus[] | Prisma.ListEnumActivitySessionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumActivitySessionStatusFilter<$PrismaModel> | $Enums.ActivitySessionStatus
+}
+
+export type EnumActivitySessionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ActivitySessionStatus | Prisma.EnumActivitySessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ActivitySessionStatus[] | Prisma.ListEnumActivitySessionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ActivitySessionStatus[] | Prisma.ListEnumActivitySessionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumActivitySessionStatusWithAggregatesFilter<$PrismaModel> | $Enums.ActivitySessionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumActivitySessionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumActivitySessionStatusFilter<$PrismaModel>
+}
+
+export type EnumParticipantCategoryNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ParticipantCategory | Prisma.EnumParticipantCategoryFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ParticipantCategory[] | Prisma.ListEnumParticipantCategoryFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ParticipantCategory[] | Prisma.ListEnumParticipantCategoryFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumParticipantCategoryNullableFilter<$PrismaModel> | $Enums.ParticipantCategory | null
+}
+
+export type EnumParticipantCategoryNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ParticipantCategory | Prisma.EnumParticipantCategoryFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ParticipantCategory[] | Prisma.ListEnumParticipantCategoryFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ParticipantCategory[] | Prisma.ListEnumParticipantCategoryFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumParticipantCategoryNullableWithAggregatesFilter<$PrismaModel> | $Enums.ParticipantCategory | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumParticipantCategoryNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumParticipantCategoryNullableFilter<$PrismaModel>
+}
+
+export type EnumSessionAttendanceStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.SessionAttendanceStatus | Prisma.EnumSessionAttendanceStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SessionAttendanceStatus[] | Prisma.ListEnumSessionAttendanceStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SessionAttendanceStatus[] | Prisma.ListEnumSessionAttendanceStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSessionAttendanceStatusFilter<$PrismaModel> | $Enums.SessionAttendanceStatus
+}
+
+export type EnumSessionAttendanceStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SessionAttendanceStatus | Prisma.EnumSessionAttendanceStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SessionAttendanceStatus[] | Prisma.ListEnumSessionAttendanceStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SessionAttendanceStatus[] | Prisma.ListEnumSessionAttendanceStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSessionAttendanceStatusWithAggregatesFilter<$PrismaModel> | $Enums.SessionAttendanceStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSessionAttendanceStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSessionAttendanceStatusFilter<$PrismaModel>
+}
+
 export type EnumOutputAssignmentRoleFilter<$PrismaModel = never> = {
   equals?: $Enums.OutputAssignmentRole | Prisma.EnumOutputAssignmentRoleFieldRefInput<$PrismaModel>
   in?: $Enums.OutputAssignmentRole[] | Prisma.ListEnumOutputAssignmentRoleFieldRefInput<$PrismaModel>
@@ -1101,6 +1152,57 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+}
+
+export type NestedEnumActivitySessionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ActivitySessionStatus | Prisma.EnumActivitySessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ActivitySessionStatus[] | Prisma.ListEnumActivitySessionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ActivitySessionStatus[] | Prisma.ListEnumActivitySessionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumActivitySessionStatusFilter<$PrismaModel> | $Enums.ActivitySessionStatus
+}
+
+export type NestedEnumActivitySessionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ActivitySessionStatus | Prisma.EnumActivitySessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ActivitySessionStatus[] | Prisma.ListEnumActivitySessionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ActivitySessionStatus[] | Prisma.ListEnumActivitySessionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumActivitySessionStatusWithAggregatesFilter<$PrismaModel> | $Enums.ActivitySessionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumActivitySessionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumActivitySessionStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumParticipantCategoryNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ParticipantCategory | Prisma.EnumParticipantCategoryFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ParticipantCategory[] | Prisma.ListEnumParticipantCategoryFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ParticipantCategory[] | Prisma.ListEnumParticipantCategoryFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumParticipantCategoryNullableFilter<$PrismaModel> | $Enums.ParticipantCategory | null
+}
+
+export type NestedEnumParticipantCategoryNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ParticipantCategory | Prisma.EnumParticipantCategoryFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ParticipantCategory[] | Prisma.ListEnumParticipantCategoryFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ParticipantCategory[] | Prisma.ListEnumParticipantCategoryFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumParticipantCategoryNullableWithAggregatesFilter<$PrismaModel> | $Enums.ParticipantCategory | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumParticipantCategoryNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumParticipantCategoryNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumSessionAttendanceStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.SessionAttendanceStatus | Prisma.EnumSessionAttendanceStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SessionAttendanceStatus[] | Prisma.ListEnumSessionAttendanceStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SessionAttendanceStatus[] | Prisma.ListEnumSessionAttendanceStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSessionAttendanceStatusFilter<$PrismaModel> | $Enums.SessionAttendanceStatus
+}
+
+export type NestedEnumSessionAttendanceStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SessionAttendanceStatus | Prisma.EnumSessionAttendanceStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SessionAttendanceStatus[] | Prisma.ListEnumSessionAttendanceStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SessionAttendanceStatus[] | Prisma.ListEnumSessionAttendanceStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSessionAttendanceStatusWithAggregatesFilter<$PrismaModel> | $Enums.SessionAttendanceStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSessionAttendanceStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSessionAttendanceStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumOutputAssignmentRoleFilter<$PrismaModel = never> = {

@@ -124,6 +124,41 @@ export const AttendanceMethod = {
 export type AttendanceMethod = (typeof AttendanceMethod)[keyof typeof AttendanceMethod]
 
 
+export const ActivitySessionStatus = {
+  PLANNED: 'PLANNED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ActivitySessionStatus = (typeof ActivitySessionStatus)[keyof typeof ActivitySessionStatus]
+
+
+export const SessionAttendanceStatus = {
+  PRESENT: 'PRESENT',
+  PARTIALLY_ATTENDED: 'PARTIALLY_ATTENDED',
+  ABSENT: 'ABSENT',
+  EXCUSED: 'EXCUSED'
+} as const
+
+export type SessionAttendanceStatus = (typeof SessionAttendanceStatus)[keyof typeof SessionAttendanceStatus]
+
+
+export const ParticipantCategory = {
+  COMMUNITY_MEMBER: 'COMMUNITY_MEMBER',
+  GOVERNMENT_REPRESENTATIVE: 'GOVERNMENT_REPRESENTATIVE',
+  ELECTED_REPRESENTATIVE: 'ELECTED_REPRESENTATIVE',
+  NGO_CSO_REPRESENTATIVE: 'NGO_CSO_REPRESENTATIVE',
+  STUDENT: 'STUDENT',
+  PROJECT_STAFF: 'PROJECT_STAFF',
+  VOLUNTEER: 'VOLUNTEER',
+  COMMUNITY_LEADER: 'COMMUNITY_LEADER',
+  SERVICE_PROVIDER: 'SERVICE_PROVIDER',
+  OTHER: 'OTHER'
+} as const
+
+export type ParticipantCategory = (typeof ParticipantCategory)[keyof typeof ParticipantCategory]
+
+
 export const AttendanceStatus = {
   PRESENT: 'PRESENT',
   LATE: 'LATE',

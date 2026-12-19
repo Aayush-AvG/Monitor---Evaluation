@@ -35,6 +35,15 @@ CREATE TYPE "ActivityStatus" AS ENUM ('NOT_STARTED', 'IN_PROGRESS', 'COMPLETED',
 CREATE TYPE "AttendanceMethod" AS ENUM ('CLOCK', 'MANUAL');
 
 -- CreateEnum
+CREATE TYPE "ActivitySessionStatus" AS ENUM ('PLANNED', 'COMPLETED', 'CANCELLED');
+
+-- CreateEnum
+CREATE TYPE "SessionAttendanceStatus" AS ENUM ('PRESENT', 'PARTIALLY_ATTENDED', 'ABSENT', 'EXCUSED');
+
+-- CreateEnum
+CREATE TYPE "ParticipantCategory" AS ENUM ('COMMUNITY_MEMBER', 'GOVERNMENT_REPRESENTATIVE', 'ELECTED_REPRESENTATIVE', 'NGO_CSO_REPRESENTATIVE', 'STUDENT', 'PROJECT_STAFF', 'VOLUNTEER', 'COMMUNITY_LEADER', 'SERVICE_PROVIDER', 'OTHER');
+
+-- CreateEnum
 CREATE TYPE "AttendanceStatus" AS ENUM ('PRESENT', 'LATE', 'HALF_DAY', 'ABSENT', 'ON_LEAVE', 'PENDING');
 
 -- CreateEnum
@@ -50,7 +59,7 @@ CREATE TYPE "EvidenceTarget" AS ENUM ('PRIORITY', 'OUTPUT', 'PROJECT', 'ACTIVITY
 CREATE TYPE "commentTarget" AS ENUM ('PRIORITY', 'OUTPUT', 'PROJECT', 'ACTIVITY', 'REPORT');
 
 -- CreateEnum
-CREATE TYPE "SyncStatus" AS ENUM ('PENDING', 'PROCESSING', 'COMPLETED', 'FAILED');
+CREATE TYPE "SyncStatus" AS ENUM ('PENDING', 'PROCESSING', 'RETRYABLE', 'COMPLETED', 'CONFLICT', 'FAILED');
 
 -- CreateEnum
 CREATE TYPE "OnboardingStatus" AS ENUM ('PENDING', 'ON_HOLD', 'ACCEPTED', 'DECLINED', 'APPEALED', 'CLOSED');
@@ -95,6 +104,20 @@ CREATE TABLE "users" (
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "users_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "activity_assignments" (
+    "id" TEXT NOT NULL,
+    "activityId" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "isPrimary" BOOLEAN NOT NULL DEFAULT false,
+    "assignedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "assignedById" TEXT,
+    "removedAt" TIMESTAMP(3),
+    "removedById" TEXT,
+
+    CONSTRAINT "activity_assignments_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -234,6 +257,42 @@ CREATE TABLE "indicators" (
 );
 
 -- CreateTable
+CREATE TABLE "provinces" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "source" TEXT NOT NULL DEFAULT 'Survey Department of Nepal',
+    "sourceVersion" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "provinces_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "districts" (
+    "id" TEXT NOT NULL,
+    "provinceId" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "source" TEXT NOT NULL DEFAULT 'Survey Department of Nepal',
+    "sourceCode" TEXT,
+    "sourceVersion" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "districts_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "project_districts" (
+    "id" TEXT NOT NULL,
+    "projectId" TEXT NOT NULL,
+    "districtId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "project_districts_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "projects" (
     "id" TEXT NOT NULL,
     "organizationId" TEXT NOT NULL,
@@ -241,6 +300,8 @@ CREATE TABLE "projects" (
     "name" TEXT NOT NULL,
     "code" TEXT,
     "description" TEXT,
+    "budgetAmount" DECIMAL(14,2),
+    "budgetCurrency" VARCHAR(3) NOT NULL DEFAULT 'NPR',
     "status" "ProjectStatus" NOT NULL DEFAULT 'PLANNING',
     "startDate" TIMESTAMP(3),
     "endDate" TIMESTAMP(3),
@@ -248,6 +309,7 @@ CREATE TABLE "projects" (
     "createdById" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
+    "version" INTEGER NOT NULL DEFAULT 1,
 
     CONSTRAINT "projects_pkey" PRIMARY KEY ("id")
 );
@@ -267,8 +329,66 @@ CREATE TABLE "activities" (
     "estimatedMinutes" INTEGER,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
+    "version" INTEGER NOT NULL DEFAULT 1,
 
     CONSTRAINT "activities_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "activity_sessions" (
+    "id" TEXT NOT NULL,
+    "activityId" TEXT NOT NULL,
+    "title" TEXT NOT NULL,
+    "sessionDate" DATE NOT NULL,
+    "startsAt" TIMESTAMP(3),
+    "endsAt" TIMESTAMP(3),
+    "venue" TEXT,
+    "facilitator" TEXT,
+    "notes" TEXT,
+    "status" "ActivitySessionStatus" NOT NULL DEFAULT 'PLANNED',
+    "version" INTEGER NOT NULL DEFAULT 1,
+    "createdById" TEXT,
+    "updatedById" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "activity_sessions_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "participants" (
+    "id" TEXT NOT NULL,
+    "organizationId" TEXT NOT NULL,
+    "fullName" TEXT NOT NULL,
+    "category" "ParticipantCategory",
+    "affiliation" TEXT,
+    "originLocality" TEXT,
+    "originMunicipality" TEXT,
+    "originDistrict" TEXT,
+    "originProvince" TEXT,
+    "createdById" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "participants_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "session_attendance" (
+    "id" TEXT NOT NULL,
+    "sessionId" TEXT NOT NULL,
+    "participantId" TEXT,
+    "category" "ParticipantCategory",
+    "affiliation" TEXT,
+    "originLocality" TEXT,
+    "status" "SessionAttendanceStatus" NOT NULL,
+    "quantity" INTEGER NOT NULL DEFAULT 1,
+    "recordedById" TEXT,
+    "updatedById" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "session_attendance_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -298,6 +418,8 @@ CREATE TABLE "project_members" (
     "userId" TEXT NOT NULL,
     "role" "ProjectRole" NOT NULL,
     "joinedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "leftAt" TIMESTAMP(3),
+    "removedById" TEXT,
 
     CONSTRAINT "project_members_pkey" PRIMARY KEY ("id")
 );
@@ -344,15 +466,40 @@ CREATE TABLE "attendance" (
 );
 
 -- CreateTable
+CREATE TABLE "daily_work_logs" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "organizationId" TEXT NOT NULL,
+    "date" DATE NOT NULL,
+    "status" "RecordStatus" NOT NULL DEFAULT 'DRAFT',
+    "version" INTEGER NOT NULL DEFAULT 1,
+    "submittedAt" TIMESTAMP(3),
+    "updatedById" TEXT,
+    "reviewedAt" TIMESTAMP(3),
+    "reviewedById" TEXT,
+    "reviewNote" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "daily_work_logs_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "time_entries" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "projectId" TEXT NOT NULL,
     "activityId" TEXT,
+    "dailyWorkLogId" TEXT,
+    "editedById" TEXT,
+    "reviewedById" TEXT,
     "date" TIMESTAMP(3) NOT NULL,
     "minutes" INTEGER NOT NULL,
     "description" TEXT,
     "status" "RecordStatus" NOT NULL DEFAULT 'DRAFT',
+    "reviewedAt" TIMESTAMP(3),
+    "reviewNote" TEXT,
+    "archivedAt" TIMESTAMP(3),
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -449,6 +596,10 @@ CREATE TABLE "audit_logs" (
     "beforeData" JSONB,
     "afterData" JSONB,
     "metadata" JSONB,
+    "actorRole" TEXT,
+    "scopeType" TEXT,
+    "scopeId" TEXT,
+    "reason" TEXT,
     "ipAddress" TEXT,
     "userAgent" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -465,6 +616,11 @@ CREATE TABLE "sync_mutations" (
     "entityId" TEXT,
     "operation" TEXT NOT NULL,
     "payload" JSONB NOT NULL,
+    "expectedVersion" INTEGER,
+    "attempts" INTEGER NOT NULL DEFAULT 0,
+    "lastAttemptAt" TIMESTAMP(3),
+    "conflictData" JSONB,
+    "resultData" JSONB,
     "status" "SyncStatus" NOT NULL DEFAULT 'PENDING',
     "processedAt" TIMESTAMP(3),
     "errorMessage" TEXT,
@@ -616,6 +772,15 @@ CREATE INDEX "users_accountStatus_idx" ON "users"("accountStatus");
 CREATE INDEX "users_emailVerified_idx" ON "users"("emailVerified");
 
 -- CreateIndex
+CREATE INDEX "activity_assignments_userId_removedAt_idx" ON "activity_assignments"("userId", "removedAt");
+
+-- CreateIndex
+CREATE INDEX "activity_assignments_activityId_removedAt_isPrimary_idx" ON "activity_assignments"("activityId", "removedAt", "isPrimary");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "activity_assignments_activityId_userId_key" ON "activity_assignments"("activityId", "userId");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "sessions_token_key" ON "sessions"("token");
 
 -- CreateIndex
@@ -673,10 +838,28 @@ CREATE INDEX "indicators_verifierUserId_idx" ON "indicators"("verifierUserId");
 CREATE UNIQUE INDEX "indicators_id_organizationId_key" ON "indicators"("id", "organizationId");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "provinces_name_key" ON "provinces"("name");
+
+-- CreateIndex
+CREATE INDEX "districts_provinceId_idx" ON "districts"("provinceId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "districts_provinceId_name_key" ON "districts"("provinceId", "name");
+
+-- CreateIndex
+CREATE INDEX "project_districts_districtId_idx" ON "project_districts"("districtId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "project_districts_projectId_districtId_key" ON "project_districts"("projectId", "districtId");
+
+-- CreateIndex
 CREATE INDEX "projects_organizationId_status_idx" ON "projects"("organizationId", "status");
 
 -- CreateIndex
 CREATE INDEX "projects_outputId_idx" ON "projects"("outputId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "projects_organizationId_code_key" ON "projects"("organizationId", "code");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "projects_id_organizationId_key" ON "projects"("id", "organizationId");
@@ -691,6 +874,27 @@ CREATE INDEX "activities_assignedToId_idx" ON "activities"("assignedToId");
 CREATE INDEX "activities_createdById_idx" ON "activities"("createdById");
 
 -- CreateIndex
+CREATE INDEX "activity_sessions_activityId_sessionDate_idx" ON "activity_sessions"("activityId", "sessionDate");
+
+-- CreateIndex
+CREATE INDEX "activity_sessions_activityId_status_idx" ON "activity_sessions"("activityId", "status");
+
+-- CreateIndex
+CREATE INDEX "participants_organizationId_fullName_idx" ON "participants"("organizationId", "fullName");
+
+-- CreateIndex
+CREATE INDEX "participants_organizationId_category_idx" ON "participants"("organizationId", "category");
+
+-- CreateIndex
+CREATE INDEX "session_attendance_sessionId_status_idx" ON "session_attendance"("sessionId", "status");
+
+-- CreateIndex
+CREATE INDEX "session_attendance_participantId_idx" ON "session_attendance"("participantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "session_attendance_sessionId_participantId_key" ON "session_attendance"("sessionId", "participantId");
+
+-- CreateIndex
 CREATE INDEX "output_assignments_organizationId_outputId_role_idx" ON "output_assignments"("organizationId", "outputId", "role");
 
 -- CreateIndex
@@ -698,6 +902,9 @@ CREATE INDEX "output_assignments_userId_role_startAt_endAt_idx" ON "output_assig
 
 -- CreateIndex
 CREATE INDEX "output_assignments_revokedAt_idx" ON "output_assignments"("revokedAt");
+
+-- CreateIndex
+CREATE INDEX "project_members_projectId_leftAt_role_idx" ON "project_members"("projectId", "leftAt", "role");
 
 -- CreateIndex
 CREATE INDEX "project_members_userId_role_idx" ON "project_members"("userId", "role");
@@ -727,6 +934,15 @@ CREATE INDEX "attendance_date_status_idx" ON "attendance"("date", "status");
 CREATE INDEX "attendance_recordedById_idx" ON "attendance"("recordedById");
 
 -- CreateIndex
+CREATE INDEX "daily_work_logs_organizationId_date_status_idx" ON "daily_work_logs"("organizationId", "date", "status");
+
+-- CreateIndex
+CREATE INDEX "daily_work_logs_userId_date_idx" ON "daily_work_logs"("userId", "date");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "daily_work_logs_userId_date_key" ON "daily_work_logs"("userId", "date");
+
+-- CreateIndex
 CREATE INDEX "time_entries_userId_date_idx" ON "time_entries"("userId", "date");
 
 -- CreateIndex
@@ -737,6 +953,9 @@ CREATE INDEX "time_entries_activityId_idx" ON "time_entries"("activityId");
 
 -- CreateIndex
 CREATE INDEX "time_entries_status_idx" ON "time_entries"("status");
+
+-- CreateIndex
+CREATE INDEX "time_entries_dailyWorkLogId_archivedAt_idx" ON "time_entries"("dailyWorkLogId", "archivedAt");
 
 -- CreateIndex
 CREATE INDEX "project_reports_projectId_periodStart_periodEnd_idx" ON "project_reports"("projectId", "periodStart", "periodEnd");
@@ -770,6 +989,9 @@ CREATE INDEX "audit_logs_entityType_entityId_createdAt_idx" ON "audit_logs"("ent
 
 -- CreateIndex
 CREATE INDEX "audit_logs_actorId_createdAt_idx" ON "audit_logs"("actorId", "createdAt");
+
+-- CreateIndex
+CREATE INDEX "sync_mutations_status_updatedAt_idx" ON "sync_mutations"("status", "updatedAt");
 
 -- CreateIndex
 CREATE INDEX "sync_mutations_userId_status_createdAt_idx" ON "sync_mutations"("userId", "status", "createdAt");
@@ -835,6 +1057,18 @@ CREATE INDEX "blocked_registration_emails_blockedAt_idx" ON "blocked_registratio
 ALTER TABLE "users" ADD CONSTRAINT "users_approvedById_fkey" FOREIGN KEY ("approvedById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "activity_assignments" ADD CONSTRAINT "activity_assignments_activityId_fkey" FOREIGN KEY ("activityId") REFERENCES "activities"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "activity_assignments" ADD CONSTRAINT "activity_assignments_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "activity_assignments" ADD CONSTRAINT "activity_assignments_assignedById_fkey" FOREIGN KEY ("assignedById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "activity_assignments" ADD CONSTRAINT "activity_assignments_removedById_fkey" FOREIGN KEY ("removedById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "sessions" ADD CONSTRAINT "sessions_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -883,6 +1117,15 @@ ALTER TABLE "indicators" ADD CONSTRAINT "indicators_dataEntryUserId_fkey" FOREIG
 ALTER TABLE "indicators" ADD CONSTRAINT "indicators_verifierUserId_fkey" FOREIGN KEY ("verifierUserId") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "districts" ADD CONSTRAINT "districts_provinceId_fkey" FOREIGN KEY ("provinceId") REFERENCES "provinces"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "project_districts" ADD CONSTRAINT "project_districts_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "projects"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "project_districts" ADD CONSTRAINT "project_districts_districtId_fkey" FOREIGN KEY ("districtId") REFERENCES "districts"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "projects" ADD CONSTRAINT "projects_organizationId_fkey" FOREIGN KEY ("organizationId") REFERENCES "organizations"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -899,6 +1142,33 @@ ALTER TABLE "activities" ADD CONSTRAINT "activities_assignedToId_fkey" FOREIGN K
 
 -- AddForeignKey
 ALTER TABLE "activities" ADD CONSTRAINT "activities_createdById_fkey" FOREIGN KEY ("createdById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "activity_sessions" ADD CONSTRAINT "activity_sessions_activityId_fkey" FOREIGN KEY ("activityId") REFERENCES "activities"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "activity_sessions" ADD CONSTRAINT "activity_sessions_createdById_fkey" FOREIGN KEY ("createdById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "activity_sessions" ADD CONSTRAINT "activity_sessions_updatedById_fkey" FOREIGN KEY ("updatedById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "participants" ADD CONSTRAINT "participants_organizationId_fkey" FOREIGN KEY ("organizationId") REFERENCES "organizations"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "participants" ADD CONSTRAINT "participants_createdById_fkey" FOREIGN KEY ("createdById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "session_attendance" ADD CONSTRAINT "session_attendance_sessionId_fkey" FOREIGN KEY ("sessionId") REFERENCES "activity_sessions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "session_attendance" ADD CONSTRAINT "session_attendance_participantId_fkey" FOREIGN KEY ("participantId") REFERENCES "participants"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "session_attendance" ADD CONSTRAINT "session_attendance_recordedById_fkey" FOREIGN KEY ("recordedById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "session_attendance" ADD CONSTRAINT "session_attendance_updatedById_fkey" FOREIGN KEY ("updatedById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "output_assignments" ADD CONSTRAINT "output_assignments_outputId_organizationId_fkey" FOREIGN KEY ("outputId", "organizationId") REFERENCES "outputs"("id", "organizationId") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -937,6 +1207,18 @@ ALTER TABLE "attendance" ADD CONSTRAINT "attendance_userId_fkey" FOREIGN KEY ("u
 ALTER TABLE "attendance" ADD CONSTRAINT "attendance_recordedById_fkey" FOREIGN KEY ("recordedById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "daily_work_logs" ADD CONSTRAINT "daily_work_logs_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "daily_work_logs" ADD CONSTRAINT "daily_work_logs_organizationId_fkey" FOREIGN KEY ("organizationId") REFERENCES "organizations"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "daily_work_logs" ADD CONSTRAINT "daily_work_logs_updatedById_fkey" FOREIGN KEY ("updatedById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "daily_work_logs" ADD CONSTRAINT "daily_work_logs_reviewedById_fkey" FOREIGN KEY ("reviewedById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "time_entries" ADD CONSTRAINT "time_entries_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -944,6 +1226,15 @@ ALTER TABLE "time_entries" ADD CONSTRAINT "time_entries_projectId_fkey" FOREIGN 
 
 -- AddForeignKey
 ALTER TABLE "time_entries" ADD CONSTRAINT "time_entries_activityId_fkey" FOREIGN KEY ("activityId") REFERENCES "activities"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "time_entries" ADD CONSTRAINT "time_entries_dailyWorkLogId_fkey" FOREIGN KEY ("dailyWorkLogId") REFERENCES "daily_work_logs"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "time_entries" ADD CONSTRAINT "time_entries_editedById_fkey" FOREIGN KEY ("editedById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "time_entries" ADD CONSTRAINT "time_entries_reviewedById_fkey" FOREIGN KEY ("reviewedById") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "project_reports" ADD CONSTRAINT "project_reports_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "projects"("id") ON DELETE CASCADE ON UPDATE CASCADE;

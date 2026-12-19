@@ -238,6 +238,11 @@ export type UserWhereInput = {
   approvedById?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogListRelationFilter
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogListRelationFilter
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogListRelationFilter
+  editedTimeEntries?: Prisma.TimeEntryListRelationFilter
+  reviewedTimeEntries?: Prisma.TimeEntryListRelationFilter
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   approvedUsers?: Prisma.UserListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
@@ -253,6 +258,11 @@ export type UserWhereInput = {
   attendanceRecords?: Prisma.AttendanceListRelationFilter
   recordedAttendance?: Prisma.AttendanceListRelationFilter
   timeEntries?: Prisma.TimeEntryListRelationFilter
+  createdParticipants?: Prisma.ParticipantListRelationFilter
+  createdActivitySessions?: Prisma.ActivitySessionListRelationFilter
+  updatedActivitySessions?: Prisma.ActivitySessionListRelationFilter
+  recordedSessionAttendance?: Prisma.SessionAttendanceListRelationFilter
+  updatedSessionAttendance?: Prisma.SessionAttendanceListRelationFilter
   outputAssignments?: Prisma.OutputAssignmentListRelationFilter
   outputAssignmentsCreated?: Prisma.OutputAssignmentListRelationFilter
   outputAssignmentsRevoked?: Prisma.OutputAssignmentListRelationFilter
@@ -294,6 +304,11 @@ export type UserOrderByWithRelationInput = {
   approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  dailyWorkLogs?: Prisma.DailyWorkLogOrderByRelationAggregateInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogOrderByRelationAggregateInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogOrderByRelationAggregateInput
+  editedTimeEntries?: Prisma.TimeEntryOrderByRelationAggregateInput
+  reviewedTimeEntries?: Prisma.TimeEntryOrderByRelationAggregateInput
   approvedBy?: Prisma.UserOrderByWithRelationInput
   approvedUsers?: Prisma.UserOrderByRelationAggregateInput
   sessions?: Prisma.SessionOrderByRelationAggregateInput
@@ -309,6 +324,11 @@ export type UserOrderByWithRelationInput = {
   attendanceRecords?: Prisma.AttendanceOrderByRelationAggregateInput
   recordedAttendance?: Prisma.AttendanceOrderByRelationAggregateInput
   timeEntries?: Prisma.TimeEntryOrderByRelationAggregateInput
+  createdParticipants?: Prisma.ParticipantOrderByRelationAggregateInput
+  createdActivitySessions?: Prisma.ActivitySessionOrderByRelationAggregateInput
+  updatedActivitySessions?: Prisma.ActivitySessionOrderByRelationAggregateInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceOrderByRelationAggregateInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceOrderByRelationAggregateInput
   outputAssignments?: Prisma.OutputAssignmentOrderByRelationAggregateInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentOrderByRelationAggregateInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentOrderByRelationAggregateInput
@@ -353,6 +373,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   approvedById?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogListRelationFilter
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogListRelationFilter
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogListRelationFilter
+  editedTimeEntries?: Prisma.TimeEntryListRelationFilter
+  reviewedTimeEntries?: Prisma.TimeEntryListRelationFilter
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   approvedUsers?: Prisma.UserListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
@@ -368,6 +393,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   attendanceRecords?: Prisma.AttendanceListRelationFilter
   recordedAttendance?: Prisma.AttendanceListRelationFilter
   timeEntries?: Prisma.TimeEntryListRelationFilter
+  createdParticipants?: Prisma.ParticipantListRelationFilter
+  createdActivitySessions?: Prisma.ActivitySessionListRelationFilter
+  updatedActivitySessions?: Prisma.ActivitySessionListRelationFilter
+  recordedSessionAttendance?: Prisma.SessionAttendanceListRelationFilter
+  updatedSessionAttendance?: Prisma.SessionAttendanceListRelationFilter
   outputAssignments?: Prisma.OutputAssignmentListRelationFilter
   outputAssignmentsCreated?: Prisma.OutputAssignmentListRelationFilter
   outputAssignmentsRevoked?: Prisma.OutputAssignmentListRelationFilter
@@ -444,6 +474,11 @@ export type UserCreateInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -459,6 +494,11 @@ export type UserCreateInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -500,6 +540,11 @@ export type UserUncheckedCreateInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -514,6 +559,11 @@ export type UserUncheckedCreateInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -554,6 +604,11 @@ export type UserUpdateInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -569,6 +624,11 @@ export type UserUpdateInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -610,6 +670,11 @@ export type UserUncheckedUpdateInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -624,6 +689,11 @@ export type UserUncheckedUpdateInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -1063,6 +1133,86 @@ export type UserUpdateOneWithoutCreatedActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedActivitiesInput, Prisma.UserUpdateWithoutCreatedActivitiesInput>, Prisma.UserUncheckedUpdateWithoutCreatedActivitiesInput>
 }
 
+export type UserCreateNestedOneWithoutCreatedActivitySessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedActivitySessionsInput, Prisma.UserUncheckedCreateWithoutCreatedActivitySessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedActivitySessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutUpdatedActivitySessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedActivitySessionsInput, Prisma.UserUncheckedCreateWithoutUpdatedActivitySessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedActivitySessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCreatedActivitySessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedActivitySessionsInput, Prisma.UserUncheckedCreateWithoutCreatedActivitySessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedActivitySessionsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedActivitySessionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedActivitySessionsInput, Prisma.UserUpdateWithoutCreatedActivitySessionsInput>, Prisma.UserUncheckedUpdateWithoutCreatedActivitySessionsInput>
+}
+
+export type UserUpdateOneWithoutUpdatedActivitySessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedActivitySessionsInput, Prisma.UserUncheckedCreateWithoutUpdatedActivitySessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedActivitySessionsInput
+  upsert?: Prisma.UserUpsertWithoutUpdatedActivitySessionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUpdatedActivitySessionsInput, Prisma.UserUpdateWithoutUpdatedActivitySessionsInput>, Prisma.UserUncheckedUpdateWithoutUpdatedActivitySessionsInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedParticipantsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedParticipantsInput, Prisma.UserUncheckedCreateWithoutCreatedParticipantsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedParticipantsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCreatedParticipantsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedParticipantsInput, Prisma.UserUncheckedCreateWithoutCreatedParticipantsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedParticipantsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedParticipantsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedParticipantsInput, Prisma.UserUpdateWithoutCreatedParticipantsInput>, Prisma.UserUncheckedUpdateWithoutCreatedParticipantsInput>
+}
+
+export type UserCreateNestedOneWithoutRecordedSessionAttendanceInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedSessionAttendanceInput, Prisma.UserUncheckedCreateWithoutRecordedSessionAttendanceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedSessionAttendanceInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutUpdatedSessionAttendanceInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedSessionAttendanceInput, Prisma.UserUncheckedCreateWithoutUpdatedSessionAttendanceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedSessionAttendanceInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutRecordedSessionAttendanceNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedSessionAttendanceInput, Prisma.UserUncheckedCreateWithoutRecordedSessionAttendanceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedSessionAttendanceInput
+  upsert?: Prisma.UserUpsertWithoutRecordedSessionAttendanceInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecordedSessionAttendanceInput, Prisma.UserUpdateWithoutRecordedSessionAttendanceInput>, Prisma.UserUncheckedUpdateWithoutRecordedSessionAttendanceInput>
+}
+
+export type UserUpdateOneWithoutUpdatedSessionAttendanceNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedSessionAttendanceInput, Prisma.UserUncheckedCreateWithoutUpdatedSessionAttendanceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedSessionAttendanceInput
+  upsert?: Prisma.UserUpsertWithoutUpdatedSessionAttendanceInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUpdatedSessionAttendanceInput, Prisma.UserUpdateWithoutUpdatedSessionAttendanceInput>, Prisma.UserUncheckedUpdateWithoutUpdatedSessionAttendanceInput>
+}
+
 export type UserCreateNestedOneWithoutOutputAssignmentsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutOutputAssignmentsInput, Prisma.UserUncheckedCreateWithoutOutputAssignmentsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutOutputAssignmentsInput
@@ -1167,9 +1317,67 @@ export type UserUpdateOneWithoutRecordedAttendanceNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecordedAttendanceInput, Prisma.UserUpdateWithoutRecordedAttendanceInput>, Prisma.UserUncheckedUpdateWithoutRecordedAttendanceInput>
 }
 
+export type UserCreateNestedOneWithoutDailyWorkLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDailyWorkLogsInput, Prisma.UserUncheckedCreateWithoutDailyWorkLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDailyWorkLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutUpdatedDailyWorkLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedDailyWorkLogsInput, Prisma.UserUncheckedCreateWithoutUpdatedDailyWorkLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedDailyWorkLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReviewedDailyWorkLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedDailyWorkLogsInput, Prisma.UserUncheckedCreateWithoutReviewedDailyWorkLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedDailyWorkLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDailyWorkLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDailyWorkLogsInput, Prisma.UserUncheckedCreateWithoutDailyWorkLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDailyWorkLogsInput
+  upsert?: Prisma.UserUpsertWithoutDailyWorkLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDailyWorkLogsInput, Prisma.UserUpdateWithoutDailyWorkLogsInput>, Prisma.UserUncheckedUpdateWithoutDailyWorkLogsInput>
+}
+
+export type UserUpdateOneWithoutUpdatedDailyWorkLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedDailyWorkLogsInput, Prisma.UserUncheckedCreateWithoutUpdatedDailyWorkLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedDailyWorkLogsInput
+  upsert?: Prisma.UserUpsertWithoutUpdatedDailyWorkLogsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUpdatedDailyWorkLogsInput, Prisma.UserUpdateWithoutUpdatedDailyWorkLogsInput>, Prisma.UserUncheckedUpdateWithoutUpdatedDailyWorkLogsInput>
+}
+
+export type UserUpdateOneWithoutReviewedDailyWorkLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedDailyWorkLogsInput, Prisma.UserUncheckedCreateWithoutReviewedDailyWorkLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedDailyWorkLogsInput
+  upsert?: Prisma.UserUpsertWithoutReviewedDailyWorkLogsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedDailyWorkLogsInput, Prisma.UserUpdateWithoutReviewedDailyWorkLogsInput>, Prisma.UserUncheckedUpdateWithoutReviewedDailyWorkLogsInput>
+}
+
 export type UserCreateNestedOneWithoutTimeEntriesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutTimeEntriesInput, Prisma.UserUncheckedCreateWithoutTimeEntriesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutTimeEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutEditedTimeEntriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEditedTimeEntriesInput, Prisma.UserUncheckedCreateWithoutEditedTimeEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEditedTimeEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReviewedTimeEntriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedTimeEntriesInput, Prisma.UserUncheckedCreateWithoutReviewedTimeEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedTimeEntriesInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
@@ -1179,6 +1387,26 @@ export type UserUpdateOneRequiredWithoutTimeEntriesNestedInput = {
   upsert?: Prisma.UserUpsertWithoutTimeEntriesInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTimeEntriesInput, Prisma.UserUpdateWithoutTimeEntriesInput>, Prisma.UserUncheckedUpdateWithoutTimeEntriesInput>
+}
+
+export type UserUpdateOneWithoutEditedTimeEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEditedTimeEntriesInput, Prisma.UserUncheckedCreateWithoutEditedTimeEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEditedTimeEntriesInput
+  upsert?: Prisma.UserUpsertWithoutEditedTimeEntriesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEditedTimeEntriesInput, Prisma.UserUpdateWithoutEditedTimeEntriesInput>, Prisma.UserUncheckedUpdateWithoutEditedTimeEntriesInput>
+}
+
+export type UserUpdateOneWithoutReviewedTimeEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedTimeEntriesInput, Prisma.UserUncheckedCreateWithoutReviewedTimeEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedTimeEntriesInput
+  upsert?: Prisma.UserUpsertWithoutReviewedTimeEntriesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedTimeEntriesInput, Prisma.UserUpdateWithoutReviewedTimeEntriesInput>, Prisma.UserUncheckedUpdateWithoutReviewedTimeEntriesInput>
 }
 
 export type UserCreateNestedOneWithoutReportsInput = {
@@ -1429,6 +1657,11 @@ export type UserCreateWithoutApprovedUsersInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -1443,6 +1676,11 @@ export type UserCreateWithoutApprovedUsersInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -1484,6 +1722,11 @@ export type UserUncheckedCreateWithoutApprovedUsersInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
@@ -1497,6 +1740,11 @@ export type UserUncheckedCreateWithoutApprovedUsersInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -1542,6 +1790,11 @@ export type UserCreateWithoutApprovedByInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -1556,6 +1809,11 @@ export type UserCreateWithoutApprovedByInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -1596,6 +1854,11 @@ export type UserUncheckedCreateWithoutApprovedByInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -1610,6 +1873,11 @@ export type UserUncheckedCreateWithoutApprovedByInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -1671,6 +1939,11 @@ export type UserUpdateWithoutApprovedUsersInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -1685,6 +1958,11 @@ export type UserUpdateWithoutApprovedUsersInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -1726,6 +2004,11 @@ export type UserUncheckedUpdateWithoutApprovedUsersInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -1739,6 +2022,11 @@ export type UserUncheckedUpdateWithoutApprovedUsersInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -1813,6 +2101,11 @@ export type UserCreateWithoutActivityAssignmentsReceivedInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -1828,6 +2121,11 @@ export type UserCreateWithoutActivityAssignmentsReceivedInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -1868,6 +2166,11 @@ export type UserUncheckedCreateWithoutActivityAssignmentsReceivedInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -1882,6 +2185,11 @@ export type UserUncheckedCreateWithoutActivityAssignmentsReceivedInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -1926,6 +2234,11 @@ export type UserCreateWithoutActivityAssignmentsCreatedInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -1941,6 +2254,11 @@ export type UserCreateWithoutActivityAssignmentsCreatedInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -1981,6 +2299,11 @@ export type UserUncheckedCreateWithoutActivityAssignmentsCreatedInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -1995,6 +2318,11 @@ export type UserUncheckedCreateWithoutActivityAssignmentsCreatedInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -2039,6 +2367,11 @@ export type UserCreateWithoutActivityAssignmentsRemovedInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -2054,6 +2387,11 @@ export type UserCreateWithoutActivityAssignmentsRemovedInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -2094,6 +2432,11 @@ export type UserUncheckedCreateWithoutActivityAssignmentsRemovedInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -2108,6 +2451,11 @@ export type UserUncheckedCreateWithoutActivityAssignmentsRemovedInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -2163,6 +2511,11 @@ export type UserUpdateWithoutActivityAssignmentsReceivedInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -2178,6 +2531,11 @@ export type UserUpdateWithoutActivityAssignmentsReceivedInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -2218,6 +2576,11 @@ export type UserUncheckedUpdateWithoutActivityAssignmentsReceivedInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -2232,6 +2595,11 @@ export type UserUncheckedUpdateWithoutActivityAssignmentsReceivedInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -2282,6 +2650,11 @@ export type UserUpdateWithoutActivityAssignmentsCreatedInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -2297,6 +2670,11 @@ export type UserUpdateWithoutActivityAssignmentsCreatedInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -2337,6 +2715,11 @@ export type UserUncheckedUpdateWithoutActivityAssignmentsCreatedInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -2351,6 +2734,11 @@ export type UserUncheckedUpdateWithoutActivityAssignmentsCreatedInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -2401,6 +2789,11 @@ export type UserUpdateWithoutActivityAssignmentsRemovedInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -2416,6 +2809,11 @@ export type UserUpdateWithoutActivityAssignmentsRemovedInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -2456,6 +2854,11 @@ export type UserUncheckedUpdateWithoutActivityAssignmentsRemovedInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -2470,6 +2873,11 @@ export type UserUncheckedUpdateWithoutActivityAssignmentsRemovedInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -2509,6 +2917,11 @@ export type UserCreateWithoutSessionsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -2523,6 +2936,11 @@ export type UserCreateWithoutSessionsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -2564,6 +2982,11 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
@@ -2577,6 +3000,11 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -2633,6 +3061,11 @@ export type UserUpdateWithoutSessionsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -2647,6 +3080,11 @@ export type UserUpdateWithoutSessionsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -2688,6 +3126,11 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -2701,6 +3144,11 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -2741,6 +3189,11 @@ export type UserCreateWithoutAccountsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -2755,6 +3208,11 @@ export type UserCreateWithoutAccountsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -2796,6 +3254,11 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
@@ -2809,6 +3272,11 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -2865,6 +3333,11 @@ export type UserUpdateWithoutAccountsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -2879,6 +3352,11 @@ export type UserUpdateWithoutAccountsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -2920,6 +3398,11 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -2933,6 +3416,11 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -2973,6 +3461,11 @@ export type UserCreateWithoutOrganizationMembershipsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -2987,6 +3480,11 @@ export type UserCreateWithoutOrganizationMembershipsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -3028,6 +3526,11 @@ export type UserUncheckedCreateWithoutOrganizationMembershipsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -3041,6 +3544,11 @@ export type UserUncheckedCreateWithoutOrganizationMembershipsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -3097,6 +3605,11 @@ export type UserUpdateWithoutOrganizationMembershipsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -3111,6 +3624,11 @@ export type UserUpdateWithoutOrganizationMembershipsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -3152,6 +3670,11 @@ export type UserUncheckedUpdateWithoutOrganizationMembershipsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -3165,6 +3688,11 @@ export type UserUncheckedUpdateWithoutOrganizationMembershipsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -3205,6 +3733,11 @@ export type UserCreateWithoutCreatedPrioritiesInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -3219,6 +3752,11 @@ export type UserCreateWithoutCreatedPrioritiesInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -3260,6 +3798,11 @@ export type UserUncheckedCreateWithoutCreatedPrioritiesInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -3273,6 +3816,11 @@ export type UserUncheckedCreateWithoutCreatedPrioritiesInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -3329,6 +3877,11 @@ export type UserUpdateWithoutCreatedPrioritiesInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -3343,6 +3896,11 @@ export type UserUpdateWithoutCreatedPrioritiesInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -3384,6 +3942,11 @@ export type UserUncheckedUpdateWithoutCreatedPrioritiesInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -3397,6 +3960,11 @@ export type UserUncheckedUpdateWithoutCreatedPrioritiesInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -3437,6 +4005,11 @@ export type UserCreateWithoutCreatedOutputsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -3451,6 +4024,11 @@ export type UserCreateWithoutCreatedOutputsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -3492,6 +4070,11 @@ export type UserUncheckedCreateWithoutCreatedOutputsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -3505,6 +4088,11 @@ export type UserUncheckedCreateWithoutCreatedOutputsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -3561,6 +4149,11 @@ export type UserUpdateWithoutCreatedOutputsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -3575,6 +4168,11 @@ export type UserUpdateWithoutCreatedOutputsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -3616,6 +4214,11 @@ export type UserUncheckedUpdateWithoutCreatedOutputsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -3629,6 +4232,11 @@ export type UserUncheckedUpdateWithoutCreatedOutputsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -3669,6 +4277,11 @@ export type UserCreateWithoutCreatedIndicatorsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -3684,6 +4297,11 @@ export type UserCreateWithoutCreatedIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -3724,6 +4342,11 @@ export type UserUncheckedCreateWithoutCreatedIndicatorsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -3738,6 +4361,11 @@ export type UserUncheckedCreateWithoutCreatedIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -3782,6 +4410,11 @@ export type UserCreateWithoutResponsibleIndicatorsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -3797,6 +4430,11 @@ export type UserCreateWithoutResponsibleIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -3837,6 +4475,11 @@ export type UserUncheckedCreateWithoutResponsibleIndicatorsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -3851,6 +4494,11 @@ export type UserUncheckedCreateWithoutResponsibleIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -3895,6 +4543,11 @@ export type UserCreateWithoutRecordedIndicatorsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -3910,6 +4563,11 @@ export type UserCreateWithoutRecordedIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -3950,6 +4608,11 @@ export type UserUncheckedCreateWithoutRecordedIndicatorsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -3964,6 +4627,11 @@ export type UserUncheckedCreateWithoutRecordedIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -4008,6 +4676,11 @@ export type UserCreateWithoutVerifiedIndicatorsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -4023,6 +4696,11 @@ export type UserCreateWithoutVerifiedIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -4063,6 +4741,11 @@ export type UserUncheckedCreateWithoutVerifiedIndicatorsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -4077,6 +4760,11 @@ export type UserUncheckedCreateWithoutVerifiedIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -4132,6 +4820,11 @@ export type UserUpdateWithoutCreatedIndicatorsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -4147,6 +4840,11 @@ export type UserUpdateWithoutCreatedIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -4187,6 +4885,11 @@ export type UserUncheckedUpdateWithoutCreatedIndicatorsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -4201,6 +4904,11 @@ export type UserUncheckedUpdateWithoutCreatedIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -4251,6 +4959,11 @@ export type UserUpdateWithoutResponsibleIndicatorsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -4266,6 +4979,11 @@ export type UserUpdateWithoutResponsibleIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -4306,6 +5024,11 @@ export type UserUncheckedUpdateWithoutResponsibleIndicatorsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -4320,6 +5043,11 @@ export type UserUncheckedUpdateWithoutResponsibleIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -4370,6 +5098,11 @@ export type UserUpdateWithoutRecordedIndicatorsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -4385,6 +5118,11 @@ export type UserUpdateWithoutRecordedIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -4425,6 +5163,11 @@ export type UserUncheckedUpdateWithoutRecordedIndicatorsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -4439,6 +5182,11 @@ export type UserUncheckedUpdateWithoutRecordedIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -4489,6 +5237,11 @@ export type UserUpdateWithoutVerifiedIndicatorsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -4504,6 +5257,11 @@ export type UserUpdateWithoutVerifiedIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -4544,6 +5302,11 @@ export type UserUncheckedUpdateWithoutVerifiedIndicatorsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -4558,6 +5321,11 @@ export type UserUncheckedUpdateWithoutVerifiedIndicatorsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -4597,6 +5365,11 @@ export type UserCreateWithoutCreatedProjectsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -4611,6 +5384,11 @@ export type UserCreateWithoutCreatedProjectsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -4652,6 +5430,11 @@ export type UserUncheckedCreateWithoutCreatedProjectsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -4665,6 +5448,11 @@ export type UserUncheckedCreateWithoutCreatedProjectsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -4721,6 +5509,11 @@ export type UserUpdateWithoutCreatedProjectsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -4735,6 +5528,11 @@ export type UserUpdateWithoutCreatedProjectsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -4776,6 +5574,11 @@ export type UserUncheckedUpdateWithoutCreatedProjectsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -4789,6 +5592,11 @@ export type UserUncheckedUpdateWithoutCreatedProjectsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -4829,6 +5637,11 @@ export type UserCreateWithoutAssignedActivitiesInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -4843,6 +5656,11 @@ export type UserCreateWithoutAssignedActivitiesInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -4884,6 +5702,11 @@ export type UserUncheckedCreateWithoutAssignedActivitiesInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -4897,6 +5720,11 @@ export type UserUncheckedCreateWithoutAssignedActivitiesInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -4942,6 +5770,11 @@ export type UserCreateWithoutCreatedActivitiesInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -4956,6 +5789,11 @@ export type UserCreateWithoutCreatedActivitiesInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -4997,6 +5835,11 @@ export type UserUncheckedCreateWithoutCreatedActivitiesInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -5010,6 +5853,11 @@ export type UserUncheckedCreateWithoutCreatedActivitiesInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -5066,6 +5914,11 @@ export type UserUpdateWithoutAssignedActivitiesInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -5080,6 +5933,11 @@ export type UserUpdateWithoutAssignedActivitiesInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -5121,6 +5979,11 @@ export type UserUncheckedUpdateWithoutAssignedActivitiesInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -5134,6 +5997,11 @@ export type UserUncheckedUpdateWithoutAssignedActivitiesInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -5185,6 +6053,11 @@ export type UserUpdateWithoutCreatedActivitiesInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -5199,6 +6072,11 @@ export type UserUpdateWithoutCreatedActivitiesInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -5240,6 +6118,11 @@ export type UserUncheckedUpdateWithoutCreatedActivitiesInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -5253,6 +6136,1371 @@ export type UserUncheckedUpdateWithoutCreatedActivitiesInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserCreateWithoutCreatedActivitySessionsInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedActivitySessionsInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedActivitySessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedActivitySessionsInput, Prisma.UserUncheckedCreateWithoutCreatedActivitySessionsInput>
+}
+
+export type UserCreateWithoutUpdatedActivitySessionsInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutUpdatedActivitySessionsInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutUpdatedActivitySessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedActivitySessionsInput, Prisma.UserUncheckedCreateWithoutUpdatedActivitySessionsInput>
+}
+
+export type UserUpsertWithoutCreatedActivitySessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedActivitySessionsInput, Prisma.UserUncheckedUpdateWithoutCreatedActivitySessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedActivitySessionsInput, Prisma.UserUncheckedCreateWithoutCreatedActivitySessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedActivitySessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedActivitySessionsInput, Prisma.UserUncheckedUpdateWithoutCreatedActivitySessionsInput>
+}
+
+export type UserUpdateWithoutCreatedActivitySessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedActivitySessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUpsertWithoutUpdatedActivitySessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedActivitySessionsInput, Prisma.UserUncheckedUpdateWithoutUpdatedActivitySessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedActivitySessionsInput, Prisma.UserUncheckedCreateWithoutUpdatedActivitySessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUpdatedActivitySessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedActivitySessionsInput, Prisma.UserUncheckedUpdateWithoutUpdatedActivitySessionsInput>
+}
+
+export type UserUpdateWithoutUpdatedActivitySessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUpdatedActivitySessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserCreateWithoutCreatedParticipantsInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedParticipantsInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedParticipantsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedParticipantsInput, Prisma.UserUncheckedCreateWithoutCreatedParticipantsInput>
+}
+
+export type UserUpsertWithoutCreatedParticipantsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedParticipantsInput, Prisma.UserUncheckedUpdateWithoutCreatedParticipantsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedParticipantsInput, Prisma.UserUncheckedCreateWithoutCreatedParticipantsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedParticipantsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedParticipantsInput, Prisma.UserUncheckedUpdateWithoutCreatedParticipantsInput>
+}
+
+export type UserUpdateWithoutCreatedParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserCreateWithoutRecordedSessionAttendanceInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutRecordedSessionAttendanceInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutRecordedSessionAttendanceInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedSessionAttendanceInput, Prisma.UserUncheckedCreateWithoutRecordedSessionAttendanceInput>
+}
+
+export type UserCreateWithoutUpdatedSessionAttendanceInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutUpdatedSessionAttendanceInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutUpdatedSessionAttendanceInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedSessionAttendanceInput, Prisma.UserUncheckedCreateWithoutUpdatedSessionAttendanceInput>
+}
+
+export type UserUpsertWithoutRecordedSessionAttendanceInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRecordedSessionAttendanceInput, Prisma.UserUncheckedUpdateWithoutRecordedSessionAttendanceInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedSessionAttendanceInput, Prisma.UserUncheckedCreateWithoutRecordedSessionAttendanceInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRecordedSessionAttendanceInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRecordedSessionAttendanceInput, Prisma.UserUncheckedUpdateWithoutRecordedSessionAttendanceInput>
+}
+
+export type UserUpdateWithoutRecordedSessionAttendanceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRecordedSessionAttendanceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUpsertWithoutUpdatedSessionAttendanceInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedSessionAttendanceInput, Prisma.UserUncheckedUpdateWithoutUpdatedSessionAttendanceInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedSessionAttendanceInput, Prisma.UserUncheckedCreateWithoutUpdatedSessionAttendanceInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUpdatedSessionAttendanceInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedSessionAttendanceInput, Prisma.UserUncheckedUpdateWithoutUpdatedSessionAttendanceInput>
+}
+
+export type UserUpdateWithoutUpdatedSessionAttendanceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUpdatedSessionAttendanceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -5293,6 +7541,11 @@ export type UserCreateWithoutOutputAssignmentsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -5308,6 +7561,11 @@ export type UserCreateWithoutOutputAssignmentsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
   createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
@@ -5348,6 +7606,11 @@ export type UserUncheckedCreateWithoutOutputAssignmentsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -5362,6 +7625,11 @@ export type UserUncheckedCreateWithoutOutputAssignmentsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
   createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
@@ -5406,6 +7674,11 @@ export type UserCreateWithoutOutputAssignmentsCreatedInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -5421,6 +7694,11 @@ export type UserCreateWithoutOutputAssignmentsCreatedInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
   createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
@@ -5461,6 +7739,11 @@ export type UserUncheckedCreateWithoutOutputAssignmentsCreatedInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -5475,6 +7758,11 @@ export type UserUncheckedCreateWithoutOutputAssignmentsCreatedInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
   createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
@@ -5519,6 +7807,11 @@ export type UserCreateWithoutOutputAssignmentsRevokedInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -5534,6 +7827,11 @@ export type UserCreateWithoutOutputAssignmentsRevokedInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
@@ -5574,6 +7872,11 @@ export type UserUncheckedCreateWithoutOutputAssignmentsRevokedInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -5588,6 +7891,11 @@ export type UserUncheckedCreateWithoutOutputAssignmentsRevokedInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
@@ -5643,6 +7951,11 @@ export type UserUpdateWithoutOutputAssignmentsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -5658,6 +7971,11 @@ export type UserUpdateWithoutOutputAssignmentsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
   createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
@@ -5698,6 +8016,11 @@ export type UserUncheckedUpdateWithoutOutputAssignmentsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -5712,6 +8035,11 @@ export type UserUncheckedUpdateWithoutOutputAssignmentsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
   createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
@@ -5762,6 +8090,11 @@ export type UserUpdateWithoutOutputAssignmentsCreatedInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -5777,6 +8110,11 @@ export type UserUpdateWithoutOutputAssignmentsCreatedInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
   createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
@@ -5817,6 +8155,11 @@ export type UserUncheckedUpdateWithoutOutputAssignmentsCreatedInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -5831,6 +8174,11 @@ export type UserUncheckedUpdateWithoutOutputAssignmentsCreatedInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
   createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
@@ -5881,6 +8229,11 @@ export type UserUpdateWithoutOutputAssignmentsRevokedInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -5896,6 +8249,11 @@ export type UserUpdateWithoutOutputAssignmentsRevokedInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
@@ -5936,6 +8294,11 @@ export type UserUncheckedUpdateWithoutOutputAssignmentsRevokedInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -5950,6 +8313,11 @@ export type UserUncheckedUpdateWithoutOutputAssignmentsRevokedInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
@@ -5989,6 +8357,11 @@ export type UserCreateWithoutProjectMembershipsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -6003,6 +8376,11 @@ export type UserCreateWithoutProjectMembershipsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -6044,6 +8422,11 @@ export type UserUncheckedCreateWithoutProjectMembershipsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -6057,6 +8440,11 @@ export type UserUncheckedCreateWithoutProjectMembershipsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -6113,6 +8501,11 @@ export type UserUpdateWithoutProjectMembershipsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -6127,6 +8520,11 @@ export type UserUpdateWithoutProjectMembershipsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -6168,6 +8566,11 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -6181,6 +8584,11 @@ export type UserUncheckedUpdateWithoutProjectMembershipsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -6221,6 +8629,11 @@ export type UserCreateWithoutTeamMembershipsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -6235,6 +8648,11 @@ export type UserCreateWithoutTeamMembershipsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -6276,6 +8694,11 @@ export type UserUncheckedCreateWithoutTeamMembershipsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -6289,6 +8712,11 @@ export type UserUncheckedCreateWithoutTeamMembershipsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -6345,6 +8773,11 @@ export type UserUpdateWithoutTeamMembershipsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -6359,6 +8792,11 @@ export type UserUpdateWithoutTeamMembershipsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -6400,6 +8838,11 @@ export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -6413,6 +8856,11 @@ export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -6453,6 +8901,11 @@ export type UserCreateWithoutAttendanceRecordsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -6467,6 +8920,11 @@ export type UserCreateWithoutAttendanceRecordsInput = {
   createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -6508,6 +8966,11 @@ export type UserUncheckedCreateWithoutAttendanceRecordsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -6521,6 +8984,11 @@ export type UserUncheckedCreateWithoutAttendanceRecordsInput = {
   createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -6566,6 +9034,11 @@ export type UserCreateWithoutRecordedAttendanceInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -6580,6 +9053,11 @@ export type UserCreateWithoutRecordedAttendanceInput = {
   createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -6621,6 +9099,11 @@ export type UserUncheckedCreateWithoutRecordedAttendanceInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -6634,6 +9117,11 @@ export type UserUncheckedCreateWithoutRecordedAttendanceInput = {
   createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -6690,6 +9178,11 @@ export type UserUpdateWithoutAttendanceRecordsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -6704,6 +9197,11 @@ export type UserUpdateWithoutAttendanceRecordsInput = {
   createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -6745,6 +9243,11 @@ export type UserUncheckedUpdateWithoutAttendanceRecordsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -6758,6 +9261,11 @@ export type UserUncheckedUpdateWithoutAttendanceRecordsInput = {
   createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -6809,6 +9317,11 @@ export type UserUpdateWithoutRecordedAttendanceInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -6823,6 +9336,11 @@ export type UserUpdateWithoutRecordedAttendanceInput = {
   createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -6864,6 +9382,11 @@ export type UserUncheckedUpdateWithoutRecordedAttendanceInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -6877,6 +9400,827 @@ export type UserUncheckedUpdateWithoutRecordedAttendanceInput = {
   createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserCreateWithoutDailyWorkLogsInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutDailyWorkLogsInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutDailyWorkLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDailyWorkLogsInput, Prisma.UserUncheckedCreateWithoutDailyWorkLogsInput>
+}
+
+export type UserCreateWithoutUpdatedDailyWorkLogsInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutUpdatedDailyWorkLogsInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutUpdatedDailyWorkLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedDailyWorkLogsInput, Prisma.UserUncheckedCreateWithoutUpdatedDailyWorkLogsInput>
+}
+
+export type UserCreateWithoutReviewedDailyWorkLogsInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutReviewedDailyWorkLogsInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutReviewedDailyWorkLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedDailyWorkLogsInput, Prisma.UserUncheckedCreateWithoutReviewedDailyWorkLogsInput>
+}
+
+export type UserUpsertWithoutDailyWorkLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDailyWorkLogsInput, Prisma.UserUncheckedUpdateWithoutDailyWorkLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDailyWorkLogsInput, Prisma.UserUncheckedCreateWithoutDailyWorkLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDailyWorkLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDailyWorkLogsInput, Prisma.UserUncheckedUpdateWithoutDailyWorkLogsInput>
+}
+
+export type UserUpdateWithoutDailyWorkLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDailyWorkLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUpsertWithoutUpdatedDailyWorkLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedDailyWorkLogsInput, Prisma.UserUncheckedUpdateWithoutUpdatedDailyWorkLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedDailyWorkLogsInput, Prisma.UserUncheckedCreateWithoutUpdatedDailyWorkLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUpdatedDailyWorkLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedDailyWorkLogsInput, Prisma.UserUncheckedUpdateWithoutUpdatedDailyWorkLogsInput>
+}
+
+export type UserUpdateWithoutUpdatedDailyWorkLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUpdatedDailyWorkLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUpsertWithoutReviewedDailyWorkLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedDailyWorkLogsInput, Prisma.UserUncheckedUpdateWithoutReviewedDailyWorkLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedDailyWorkLogsInput, Prisma.UserUncheckedCreateWithoutReviewedDailyWorkLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedDailyWorkLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedDailyWorkLogsInput, Prisma.UserUncheckedUpdateWithoutReviewedDailyWorkLogsInput>
+}
+
+export type UserUpdateWithoutReviewedDailyWorkLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedDailyWorkLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -6917,6 +10261,11 @@ export type UserCreateWithoutTimeEntriesInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -6931,6 +10280,11 @@ export type UserCreateWithoutTimeEntriesInput = {
   createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -6972,6 +10326,11 @@ export type UserUncheckedCreateWithoutTimeEntriesInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -6985,6 +10344,11 @@ export type UserUncheckedCreateWithoutTimeEntriesInput = {
   createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -7018,6 +10382,272 @@ export type UserCreateOrConnectWithoutTimeEntriesInput = {
   create: Prisma.XOR<Prisma.UserCreateWithoutTimeEntriesInput, Prisma.UserUncheckedCreateWithoutTimeEntriesInput>
 }
 
+export type UserCreateWithoutEditedTimeEntriesInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutEditedTimeEntriesInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutEditedTimeEntriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutEditedTimeEntriesInput, Prisma.UserUncheckedCreateWithoutEditedTimeEntriesInput>
+}
+
+export type UserCreateWithoutReviewedTimeEntriesInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutReviewedTimeEntriesInput = {
+  id?: string
+  email: string
+  username?: string | null
+  fullName: string
+  avatarUrl?: string | null
+  phone?: string | null
+  emailVerified?: boolean
+  accountStatus?: $Enums.AccountStatus
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutAssignedToInput
+  createdPriorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutCreatorInput
+  createdOutputs?: Prisma.OutputUncheckedCreateNestedManyWithoutCreatorInput
+  createdProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCreatorInput
+  attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
+  createdIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutCreatorInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutResponsibleUserInput
+  recordedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutDataEntryUserInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutVerifierUserInput
+  reports?: Prisma.ProjectReportUncheckedCreateNestedManyWithoutCreatorInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequesterInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  comments?: Prisma.commentUncheckedCreateNestedManyWithoutAuthorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  syncMutations?: Prisma.SyncMutationUncheckedCreateNestedManyWithoutUserInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedCreateNestedOneWithoutApplicantInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedCreateNestedManyWithoutReviewedByInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutCreatedByInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutRestoredByInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedCreateNestedManyWithoutUserInput
+  employmentRecords?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutUserInput
+  employmentActions?: Prisma.employmentRecordUncheckedCreateNestedManyWithoutActionByInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutUserInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutReviewedTimeEntriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedTimeEntriesInput, Prisma.UserUncheckedCreateWithoutReviewedTimeEntriesInput>
+}
+
 export type UserUpsertWithoutTimeEntriesInput = {
   update: Prisma.XOR<Prisma.UserUpdateWithoutTimeEntriesInput, Prisma.UserUncheckedUpdateWithoutTimeEntriesInput>
   create: Prisma.XOR<Prisma.UserCreateWithoutTimeEntriesInput, Prisma.UserUncheckedCreateWithoutTimeEntriesInput>
@@ -7041,6 +10671,11 @@ export type UserUpdateWithoutTimeEntriesInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -7055,6 +10690,11 @@ export type UserUpdateWithoutTimeEntriesInput = {
   createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -7096,6 +10736,11 @@ export type UserUncheckedUpdateWithoutTimeEntriesInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -7109,6 +10754,289 @@ export type UserUncheckedUpdateWithoutTimeEntriesInput = {
   createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUpsertWithoutEditedTimeEntriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutEditedTimeEntriesInput, Prisma.UserUncheckedUpdateWithoutEditedTimeEntriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutEditedTimeEntriesInput, Prisma.UserUncheckedCreateWithoutEditedTimeEntriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEditedTimeEntriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutEditedTimeEntriesInput, Prisma.UserUncheckedUpdateWithoutEditedTimeEntriesInput>
+}
+
+export type UserUpdateWithoutEditedTimeEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEditedTimeEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUncheckedUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUncheckedUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUncheckedUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUncheckedUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUncheckedUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUncheckedUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUncheckedUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUpsertWithoutReviewedTimeEntriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedTimeEntriesInput, Prisma.UserUncheckedUpdateWithoutReviewedTimeEntriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedTimeEntriesInput, Prisma.UserUncheckedCreateWithoutReviewedTimeEntriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedTimeEntriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedTimeEntriesInput, Prisma.UserUncheckedUpdateWithoutReviewedTimeEntriesInput>
+}
+
+export type UserUpdateWithoutReviewedTimeEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
+  outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
+  outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
+  outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
+  createdIndicators?: Prisma.IndicatorUpdateManyWithoutCreatorNestedInput
+  responsibleIndicators?: Prisma.IndicatorUpdateManyWithoutResponsibleUserNestedInput
+  recordedIndicators?: Prisma.IndicatorUpdateManyWithoutDataEntryUserNestedInput
+  verifiedIndicators?: Prisma.IndicatorUpdateManyWithoutVerifierUserNestedInput
+  reports?: Prisma.ProjectReportUpdateManyWithoutCreatorNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequesterNestedInput
+  reviewedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutReviewerNestedInput
+  uploadedEvidence?: Prisma.EvidenceAssetUpdateManyWithoutUploadedByNestedInput
+  comments?: Prisma.commentUpdateManyWithoutAuthorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  syncMutations?: Prisma.SyncMutationUpdateManyWithoutUserNestedInput
+  onboardingApplication?: Prisma.OnboardingApplicationUpdateOneWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.OnboardingApplicationUpdateManyWithoutReviewedByNestedInput
+  reviewedAppeals?: Prisma.OnboardingAppealUpdateManyWithoutReviewedByNestedInput
+  restrictionsCreated?: Prisma.AccountRestrictionUpdateManyWithoutCreatedByNestedInput
+  restrictionsRestored?: Prisma.AccountRestrictionUpdateManyWithoutRestoredByNestedInput
+  accountRestrictions?: Prisma.AccountRestrictionUpdateManyWithoutUserNestedInput
+  employmentRecords?: Prisma.employmentRecordUpdateManyWithoutUserNestedInput
+  employmentActions?: Prisma.employmentRecordUpdateManyWithoutActionByNestedInput
+  activityAssignmentsReceived?: Prisma.ActivityAssignmentUpdateManyWithoutUserNestedInput
+  activityAssignmentsCreated?: Prisma.ActivityAssignmentUpdateManyWithoutAssignedByNestedInput
+  activityAssignmentsRemoved?: Prisma.ActivityAssignmentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedTimeEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMemberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMemberships?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedActivities?: Prisma.ActivityUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdPriorities?: Prisma.PriorityUncheckedUpdateManyWithoutCreatorNestedInput
+  createdOutputs?: Prisma.OutputUncheckedUpdateManyWithoutCreatorNestedInput
+  createdProjects?: Prisma.ProjectUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivities?: Prisma.ActivityUncheckedUpdateManyWithoutCreatorNestedInput
+  attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -7149,6 +11077,11 @@ export type UserCreateWithoutReportsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -7164,6 +11097,11 @@ export type UserCreateWithoutReportsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -7204,6 +11142,11 @@ export type UserUncheckedCreateWithoutReportsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -7218,6 +11161,11 @@ export type UserUncheckedCreateWithoutReportsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -7273,6 +11221,11 @@ export type UserUpdateWithoutReportsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -7288,6 +11241,11 @@ export type UserUpdateWithoutReportsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -7328,6 +11286,11 @@ export type UserUncheckedUpdateWithoutReportsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -7342,6 +11305,11 @@ export type UserUncheckedUpdateWithoutReportsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -7381,6 +11349,11 @@ export type UserCreateWithoutRequestedApprovalsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -7396,6 +11369,11 @@ export type UserCreateWithoutRequestedApprovalsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -7436,6 +11414,11 @@ export type UserUncheckedCreateWithoutRequestedApprovalsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -7450,6 +11433,11 @@ export type UserUncheckedCreateWithoutRequestedApprovalsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -7494,6 +11482,11 @@ export type UserCreateWithoutReviewedApprovalsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -7509,6 +11502,11 @@ export type UserCreateWithoutReviewedApprovalsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -7549,6 +11547,11 @@ export type UserUncheckedCreateWithoutReviewedApprovalsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -7563,6 +11566,11 @@ export type UserUncheckedCreateWithoutReviewedApprovalsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -7618,6 +11626,11 @@ export type UserUpdateWithoutRequestedApprovalsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -7633,6 +11646,11 @@ export type UserUpdateWithoutRequestedApprovalsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -7673,6 +11691,11 @@ export type UserUncheckedUpdateWithoutRequestedApprovalsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -7687,6 +11710,11 @@ export type UserUncheckedUpdateWithoutRequestedApprovalsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -7737,6 +11765,11 @@ export type UserUpdateWithoutReviewedApprovalsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -7752,6 +11785,11 @@ export type UserUpdateWithoutReviewedApprovalsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -7792,6 +11830,11 @@ export type UserUncheckedUpdateWithoutReviewedApprovalsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -7806,6 +11849,11 @@ export type UserUncheckedUpdateWithoutReviewedApprovalsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -7845,6 +11893,11 @@ export type UserCreateWithoutUploadedEvidenceInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -7860,6 +11913,11 @@ export type UserCreateWithoutUploadedEvidenceInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -7900,6 +11958,11 @@ export type UserUncheckedCreateWithoutUploadedEvidenceInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -7914,6 +11977,11 @@ export type UserUncheckedCreateWithoutUploadedEvidenceInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -7969,6 +12037,11 @@ export type UserUpdateWithoutUploadedEvidenceInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -7984,6 +12057,11 @@ export type UserUpdateWithoutUploadedEvidenceInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -8024,6 +12102,11 @@ export type UserUncheckedUpdateWithoutUploadedEvidenceInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -8038,6 +12121,11 @@ export type UserUncheckedUpdateWithoutUploadedEvidenceInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -8077,6 +12165,11 @@ export type UserCreateWithoutCommentsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -8092,6 +12185,11 @@ export type UserCreateWithoutCommentsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -8132,6 +12230,11 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -8146,6 +12249,11 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -8201,6 +12309,11 @@ export type UserUpdateWithoutCommentsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -8216,6 +12329,11 @@ export type UserUpdateWithoutCommentsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -8256,6 +12374,11 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -8270,6 +12393,11 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -8309,6 +12437,11 @@ export type UserCreateWithoutNotificationsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -8324,6 +12457,11 @@ export type UserCreateWithoutNotificationsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -8364,6 +12502,11 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -8378,6 +12521,11 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -8433,6 +12581,11 @@ export type UserUpdateWithoutNotificationsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -8448,6 +12601,11 @@ export type UserUpdateWithoutNotificationsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -8488,6 +12646,11 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -8502,6 +12665,11 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -8541,6 +12709,11 @@ export type UserCreateWithoutAuditLogsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -8556,6 +12729,11 @@ export type UserCreateWithoutAuditLogsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -8596,6 +12774,11 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -8610,6 +12793,11 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -8665,6 +12853,11 @@ export type UserUpdateWithoutAuditLogsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -8680,6 +12873,11 @@ export type UserUpdateWithoutAuditLogsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -8720,6 +12918,11 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -8734,6 +12937,11 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -8773,6 +12981,11 @@ export type UserCreateWithoutSyncMutationsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -8788,6 +13001,11 @@ export type UserCreateWithoutSyncMutationsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -8828,6 +13046,11 @@ export type UserUncheckedCreateWithoutSyncMutationsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -8842,6 +13065,11 @@ export type UserUncheckedCreateWithoutSyncMutationsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -8897,6 +13125,11 @@ export type UserUpdateWithoutSyncMutationsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -8912,6 +13145,11 @@ export type UserUpdateWithoutSyncMutationsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -8952,6 +13190,11 @@ export type UserUncheckedUpdateWithoutSyncMutationsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -8966,6 +13209,11 @@ export type UserUncheckedUpdateWithoutSyncMutationsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -9005,6 +13253,11 @@ export type UserCreateWithoutOnboardingApplicationInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -9020,6 +13273,11 @@ export type UserCreateWithoutOnboardingApplicationInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -9060,6 +13318,11 @@ export type UserUncheckedCreateWithoutOnboardingApplicationInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -9074,6 +13337,11 @@ export type UserUncheckedCreateWithoutOnboardingApplicationInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -9118,6 +13386,11 @@ export type UserCreateWithoutReviewedApplicationsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -9133,6 +13406,11 @@ export type UserCreateWithoutReviewedApplicationsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -9173,6 +13451,11 @@ export type UserUncheckedCreateWithoutReviewedApplicationsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -9187,6 +13470,11 @@ export type UserUncheckedCreateWithoutReviewedApplicationsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -9242,6 +13530,11 @@ export type UserUpdateWithoutOnboardingApplicationInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -9257,6 +13550,11 @@ export type UserUpdateWithoutOnboardingApplicationInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -9297,6 +13595,11 @@ export type UserUncheckedUpdateWithoutOnboardingApplicationInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -9311,6 +13614,11 @@ export type UserUncheckedUpdateWithoutOnboardingApplicationInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -9361,6 +13669,11 @@ export type UserUpdateWithoutReviewedApplicationsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -9376,6 +13689,11 @@ export type UserUpdateWithoutReviewedApplicationsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -9416,6 +13734,11 @@ export type UserUncheckedUpdateWithoutReviewedApplicationsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -9430,6 +13753,11 @@ export type UserUncheckedUpdateWithoutReviewedApplicationsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -9469,6 +13797,11 @@ export type UserCreateWithoutReviewedAppealsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -9484,6 +13817,11 @@ export type UserCreateWithoutReviewedAppealsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -9524,6 +13862,11 @@ export type UserUncheckedCreateWithoutReviewedAppealsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -9538,6 +13881,11 @@ export type UserUncheckedCreateWithoutReviewedAppealsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -9593,6 +13941,11 @@ export type UserUpdateWithoutReviewedAppealsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -9608,6 +13961,11 @@ export type UserUpdateWithoutReviewedAppealsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -9648,6 +14006,11 @@ export type UserUncheckedUpdateWithoutReviewedAppealsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -9662,6 +14025,11 @@ export type UserUncheckedUpdateWithoutReviewedAppealsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -9701,6 +14069,11 @@ export type UserCreateWithoutAccountRestrictionsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -9716,6 +14089,11 @@ export type UserCreateWithoutAccountRestrictionsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -9756,6 +14134,11 @@ export type UserUncheckedCreateWithoutAccountRestrictionsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -9770,6 +14153,11 @@ export type UserUncheckedCreateWithoutAccountRestrictionsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -9814,6 +14202,11 @@ export type UserCreateWithoutRestrictionsCreatedInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -9829,6 +14222,11 @@ export type UserCreateWithoutRestrictionsCreatedInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -9869,6 +14267,11 @@ export type UserUncheckedCreateWithoutRestrictionsCreatedInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -9883,6 +14286,11 @@ export type UserUncheckedCreateWithoutRestrictionsCreatedInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -9927,6 +14335,11 @@ export type UserCreateWithoutRestrictionsRestoredInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -9942,6 +14355,11 @@ export type UserCreateWithoutRestrictionsRestoredInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -9982,6 +14400,11 @@ export type UserUncheckedCreateWithoutRestrictionsRestoredInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -9996,6 +14419,11 @@ export type UserUncheckedCreateWithoutRestrictionsRestoredInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -10051,6 +14479,11 @@ export type UserUpdateWithoutAccountRestrictionsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -10066,6 +14499,11 @@ export type UserUpdateWithoutAccountRestrictionsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -10106,6 +14544,11 @@ export type UserUncheckedUpdateWithoutAccountRestrictionsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -10120,6 +14563,11 @@ export type UserUncheckedUpdateWithoutAccountRestrictionsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -10170,6 +14618,11 @@ export type UserUpdateWithoutRestrictionsCreatedInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -10185,6 +14638,11 @@ export type UserUpdateWithoutRestrictionsCreatedInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -10225,6 +14683,11 @@ export type UserUncheckedUpdateWithoutRestrictionsCreatedInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -10239,6 +14702,11 @@ export type UserUncheckedUpdateWithoutRestrictionsCreatedInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -10289,6 +14757,11 @@ export type UserUpdateWithoutRestrictionsRestoredInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -10304,6 +14777,11 @@ export type UserUpdateWithoutRestrictionsRestoredInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -10344,6 +14822,11 @@ export type UserUncheckedUpdateWithoutRestrictionsRestoredInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -10358,6 +14841,11 @@ export type UserUncheckedUpdateWithoutRestrictionsRestoredInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -10397,6 +14885,11 @@ export type UserCreateWithoutEmploymentRecordsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -10412,6 +14905,11 @@ export type UserCreateWithoutEmploymentRecordsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -10452,6 +14950,11 @@ export type UserUncheckedCreateWithoutEmploymentRecordsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -10466,6 +14969,11 @@ export type UserUncheckedCreateWithoutEmploymentRecordsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -10510,6 +15018,11 @@ export type UserCreateWithoutEmploymentActionsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryCreateNestedManyWithoutReviewerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
   approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -10525,6 +15038,11 @@ export type UserCreateWithoutEmploymentActionsInput = {
   attendanceRecords?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentCreateNestedManyWithoutRevokedByInput
@@ -10565,6 +15083,11 @@ export type UserUncheckedCreateWithoutEmploymentActionsInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUserInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutUpdatedByInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutReviewedByInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutEditorInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutReviewerInput
   approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -10579,6 +15102,11 @@ export type UserUncheckedCreateWithoutEmploymentActionsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   recordedAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutUserInput
+  createdParticipants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutCreatorInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutCreatorInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedCreateNestedManyWithoutUpdaterInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedCreateNestedManyWithoutUpdatedByInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutUserInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedCreateNestedManyWithoutRevokedByInput
@@ -10634,6 +15162,11 @@ export type UserUpdateWithoutEmploymentRecordsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -10649,6 +15182,11 @@ export type UserUpdateWithoutEmploymentRecordsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -10689,6 +15227,11 @@ export type UserUncheckedUpdateWithoutEmploymentRecordsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -10703,6 +15246,11 @@ export type UserUncheckedUpdateWithoutEmploymentRecordsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -10753,6 +15301,11 @@ export type UserUpdateWithoutEmploymentActionsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -10768,6 +15321,11 @@ export type UserUpdateWithoutEmploymentActionsInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -10808,6 +15366,11 @@ export type UserUncheckedUpdateWithoutEmploymentActionsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -10822,6 +15385,11 @@ export type UserUncheckedUpdateWithoutEmploymentActionsInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -10875,6 +15443,11 @@ export type UserUpdateWithoutApprovedByInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -10889,6 +15462,11 @@ export type UserUpdateWithoutApprovedByInput = {
   attendanceRecords?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUpdateManyWithoutRevokedByNestedInput
@@ -10929,6 +15507,11 @@ export type UserUncheckedUpdateWithoutApprovedByInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUserNestedInput
+  updatedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutUpdatedByNestedInput
+  reviewedDailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutReviewedByNestedInput
+  editedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutEditorNestedInput
+  reviewedTimeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutReviewerNestedInput
   approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -10943,6 +15526,11 @@ export type UserUncheckedUpdateWithoutApprovedByInput = {
   attendanceRecords?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   recordedAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+  createdParticipants?: Prisma.ParticipantUncheckedUpdateManyWithoutCreatorNestedInput
+  createdActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutCreatorNestedInput
+  updatedActivitySessions?: Prisma.ActivitySessionUncheckedUpdateManyWithoutUpdaterNestedInput
+  recordedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  updatedSessionAttendance?: Prisma.SessionAttendanceUncheckedUpdateManyWithoutUpdatedByNestedInput
   outputAssignments?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutUserNestedInput
   outputAssignmentsCreated?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   outputAssignmentsRevoked?: Prisma.OutputAssignmentUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -10991,6 +15579,11 @@ export type UserUncheckedUpdateManyWithoutApprovedByInput = {
  */
 
 export type UserCountOutputType = {
+  dailyWorkLogs: number
+  updatedDailyWorkLogs: number
+  reviewedDailyWorkLogs: number
+  editedTimeEntries: number
+  reviewedTimeEntries: number
   approvedUsers: number
   sessions: number
   accounts: number
@@ -11005,6 +15598,11 @@ export type UserCountOutputType = {
   attendanceRecords: number
   recordedAttendance: number
   timeEntries: number
+  createdParticipants: number
+  createdActivitySessions: number
+  updatedActivitySessions: number
+  recordedSessionAttendance: number
+  updatedSessionAttendance: number
   outputAssignments: number
   outputAssignmentsCreated: number
   outputAssignmentsRevoked: number
@@ -11033,6 +15631,11 @@ export type UserCountOutputType = {
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  dailyWorkLogs?: boolean | UserCountOutputTypeCountDailyWorkLogsArgs
+  updatedDailyWorkLogs?: boolean | UserCountOutputTypeCountUpdatedDailyWorkLogsArgs
+  reviewedDailyWorkLogs?: boolean | UserCountOutputTypeCountReviewedDailyWorkLogsArgs
+  editedTimeEntries?: boolean | UserCountOutputTypeCountEditedTimeEntriesArgs
+  reviewedTimeEntries?: boolean | UserCountOutputTypeCountReviewedTimeEntriesArgs
   approvedUsers?: boolean | UserCountOutputTypeCountApprovedUsersArgs
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
   accounts?: boolean | UserCountOutputTypeCountAccountsArgs
@@ -11047,6 +15650,11 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   attendanceRecords?: boolean | UserCountOutputTypeCountAttendanceRecordsArgs
   recordedAttendance?: boolean | UserCountOutputTypeCountRecordedAttendanceArgs
   timeEntries?: boolean | UserCountOutputTypeCountTimeEntriesArgs
+  createdParticipants?: boolean | UserCountOutputTypeCountCreatedParticipantsArgs
+  createdActivitySessions?: boolean | UserCountOutputTypeCountCreatedActivitySessionsArgs
+  updatedActivitySessions?: boolean | UserCountOutputTypeCountUpdatedActivitySessionsArgs
+  recordedSessionAttendance?: boolean | UserCountOutputTypeCountRecordedSessionAttendanceArgs
+  updatedSessionAttendance?: boolean | UserCountOutputTypeCountUpdatedSessionAttendanceArgs
   outputAssignments?: boolean | UserCountOutputTypeCountOutputAssignmentsArgs
   outputAssignmentsCreated?: boolean | UserCountOutputTypeCountOutputAssignmentsCreatedArgs
   outputAssignmentsRevoked?: boolean | UserCountOutputTypeCountOutputAssignmentsRevokedArgs
@@ -11082,6 +15690,41 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDailyWorkLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyWorkLogWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUpdatedDailyWorkLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyWorkLogWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedDailyWorkLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyWorkLogWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountEditedTimeEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimeEntryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedTimeEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimeEntryWhereInput
 }
 
 /**
@@ -11180,6 +15823,41 @@ export type UserCountOutputTypeCountRecordedAttendanceArgs<ExtArgs extends runti
  */
 export type UserCountOutputTypeCountTimeEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TimeEntryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedParticipantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ParticipantWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedActivitySessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ActivitySessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUpdatedActivitySessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ActivitySessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRecordedSessionAttendanceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SessionAttendanceWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUpdatedSessionAttendanceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SessionAttendanceWhereInput
 }
 
 /**
@@ -11371,6 +16049,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   approvedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  dailyWorkLogs?: boolean | Prisma.User$dailyWorkLogsArgs<ExtArgs>
+  updatedDailyWorkLogs?: boolean | Prisma.User$updatedDailyWorkLogsArgs<ExtArgs>
+  reviewedDailyWorkLogs?: boolean | Prisma.User$reviewedDailyWorkLogsArgs<ExtArgs>
+  editedTimeEntries?: boolean | Prisma.User$editedTimeEntriesArgs<ExtArgs>
+  reviewedTimeEntries?: boolean | Prisma.User$reviewedTimeEntriesArgs<ExtArgs>
   approvedBy?: boolean | Prisma.User$approvedByArgs<ExtArgs>
   approvedUsers?: boolean | Prisma.User$approvedUsersArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
@@ -11386,6 +16069,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   attendanceRecords?: boolean | Prisma.User$attendanceRecordsArgs<ExtArgs>
   recordedAttendance?: boolean | Prisma.User$recordedAttendanceArgs<ExtArgs>
   timeEntries?: boolean | Prisma.User$timeEntriesArgs<ExtArgs>
+  createdParticipants?: boolean | Prisma.User$createdParticipantsArgs<ExtArgs>
+  createdActivitySessions?: boolean | Prisma.User$createdActivitySessionsArgs<ExtArgs>
+  updatedActivitySessions?: boolean | Prisma.User$updatedActivitySessionsArgs<ExtArgs>
+  recordedSessionAttendance?: boolean | Prisma.User$recordedSessionAttendanceArgs<ExtArgs>
+  updatedSessionAttendance?: boolean | Prisma.User$updatedSessionAttendanceArgs<ExtArgs>
   outputAssignments?: boolean | Prisma.User$outputAssignmentsArgs<ExtArgs>
   outputAssignmentsCreated?: boolean | Prisma.User$outputAssignmentsCreatedArgs<ExtArgs>
   outputAssignmentsRevoked?: boolean | Prisma.User$outputAssignmentsRevokedArgs<ExtArgs>
@@ -11464,6 +16152,11 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "fullName" | "avatarUrl" | "phone" | "emailVerified" | "accountStatus" | "approvedAt" | "approvedById" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  dailyWorkLogs?: boolean | Prisma.User$dailyWorkLogsArgs<ExtArgs>
+  updatedDailyWorkLogs?: boolean | Prisma.User$updatedDailyWorkLogsArgs<ExtArgs>
+  reviewedDailyWorkLogs?: boolean | Prisma.User$reviewedDailyWorkLogsArgs<ExtArgs>
+  editedTimeEntries?: boolean | Prisma.User$editedTimeEntriesArgs<ExtArgs>
+  reviewedTimeEntries?: boolean | Prisma.User$reviewedTimeEntriesArgs<ExtArgs>
   approvedBy?: boolean | Prisma.User$approvedByArgs<ExtArgs>
   approvedUsers?: boolean | Prisma.User$approvedUsersArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
@@ -11479,6 +16172,11 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   attendanceRecords?: boolean | Prisma.User$attendanceRecordsArgs<ExtArgs>
   recordedAttendance?: boolean | Prisma.User$recordedAttendanceArgs<ExtArgs>
   timeEntries?: boolean | Prisma.User$timeEntriesArgs<ExtArgs>
+  createdParticipants?: boolean | Prisma.User$createdParticipantsArgs<ExtArgs>
+  createdActivitySessions?: boolean | Prisma.User$createdActivitySessionsArgs<ExtArgs>
+  updatedActivitySessions?: boolean | Prisma.User$updatedActivitySessionsArgs<ExtArgs>
+  recordedSessionAttendance?: boolean | Prisma.User$recordedSessionAttendanceArgs<ExtArgs>
+  updatedSessionAttendance?: boolean | Prisma.User$updatedSessionAttendanceArgs<ExtArgs>
   outputAssignments?: boolean | Prisma.User$outputAssignmentsArgs<ExtArgs>
   outputAssignmentsCreated?: boolean | Prisma.User$outputAssignmentsCreatedArgs<ExtArgs>
   outputAssignmentsRevoked?: boolean | Prisma.User$outputAssignmentsRevokedArgs<ExtArgs>
@@ -11517,6 +16215,11 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    dailyWorkLogs: Prisma.$DailyWorkLogPayload<ExtArgs>[]
+    updatedDailyWorkLogs: Prisma.$DailyWorkLogPayload<ExtArgs>[]
+    reviewedDailyWorkLogs: Prisma.$DailyWorkLogPayload<ExtArgs>[]
+    editedTimeEntries: Prisma.$TimeEntryPayload<ExtArgs>[]
+    reviewedTimeEntries: Prisma.$TimeEntryPayload<ExtArgs>[]
     approvedBy: Prisma.$UserPayload<ExtArgs> | null
     approvedUsers: Prisma.$UserPayload<ExtArgs>[]
     sessions: Prisma.$SessionPayload<ExtArgs>[]
@@ -11532,6 +16235,11 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     attendanceRecords: Prisma.$AttendancePayload<ExtArgs>[]
     recordedAttendance: Prisma.$AttendancePayload<ExtArgs>[]
     timeEntries: Prisma.$TimeEntryPayload<ExtArgs>[]
+    createdParticipants: Prisma.$ParticipantPayload<ExtArgs>[]
+    createdActivitySessions: Prisma.$ActivitySessionPayload<ExtArgs>[]
+    updatedActivitySessions: Prisma.$ActivitySessionPayload<ExtArgs>[]
+    recordedSessionAttendance: Prisma.$SessionAttendancePayload<ExtArgs>[]
+    updatedSessionAttendance: Prisma.$SessionAttendancePayload<ExtArgs>[]
     outputAssignments: Prisma.$OutputAssignmentPayload<ExtArgs>[]
     outputAssignmentsCreated: Prisma.$OutputAssignmentPayload<ExtArgs>[]
     outputAssignmentsRevoked: Prisma.$OutputAssignmentPayload<ExtArgs>[]
@@ -11966,6 +16674,11 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  dailyWorkLogs<T extends Prisma.User$dailyWorkLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dailyWorkLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyWorkLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  updatedDailyWorkLogs<T extends Prisma.User$updatedDailyWorkLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$updatedDailyWorkLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyWorkLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedDailyWorkLogs<T extends Prisma.User$reviewedDailyWorkLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedDailyWorkLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyWorkLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  editedTimeEntries<T extends Prisma.User$editedTimeEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$editedTimeEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimeEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedTimeEntries<T extends Prisma.User$reviewedTimeEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedTimeEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimeEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvedBy<T extends Prisma.User$approvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   approvedUsers<T extends Prisma.User$approvedUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -11981,6 +16694,11 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   attendanceRecords<T extends Prisma.User$attendanceRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendanceRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recordedAttendance<T extends Prisma.User$recordedAttendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedAttendanceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   timeEntries<T extends Prisma.User$timeEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$timeEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimeEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdParticipants<T extends Prisma.User$createdParticipantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdParticipantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdActivitySessions<T extends Prisma.User$createdActivitySessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdActivitySessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivitySessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  updatedActivitySessions<T extends Prisma.User$updatedActivitySessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$updatedActivitySessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivitySessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recordedSessionAttendance<T extends Prisma.User$recordedSessionAttendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedSessionAttendanceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  updatedSessionAttendance<T extends Prisma.User$updatedSessionAttendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$updatedSessionAttendanceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outputAssignments<T extends Prisma.User$outputAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$outputAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutputAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outputAssignmentsCreated<T extends Prisma.User$outputAssignmentsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$outputAssignmentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutputAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outputAssignmentsRevoked<T extends Prisma.User$outputAssignmentsRevokedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$outputAssignmentsRevokedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutputAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -12449,6 +17167,126 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * User.dailyWorkLogs
+ */
+export type User$dailyWorkLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyWorkLog
+   */
+  select?: Prisma.DailyWorkLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyWorkLog
+   */
+  omit?: Prisma.DailyWorkLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyWorkLogInclude<ExtArgs> | null
+  where?: Prisma.DailyWorkLogWhereInput
+  orderBy?: Prisma.DailyWorkLogOrderByWithRelationInput | Prisma.DailyWorkLogOrderByWithRelationInput[]
+  cursor?: Prisma.DailyWorkLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyWorkLogScalarFieldEnum | Prisma.DailyWorkLogScalarFieldEnum[]
+}
+
+/**
+ * User.updatedDailyWorkLogs
+ */
+export type User$updatedDailyWorkLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyWorkLog
+   */
+  select?: Prisma.DailyWorkLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyWorkLog
+   */
+  omit?: Prisma.DailyWorkLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyWorkLogInclude<ExtArgs> | null
+  where?: Prisma.DailyWorkLogWhereInput
+  orderBy?: Prisma.DailyWorkLogOrderByWithRelationInput | Prisma.DailyWorkLogOrderByWithRelationInput[]
+  cursor?: Prisma.DailyWorkLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyWorkLogScalarFieldEnum | Prisma.DailyWorkLogScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedDailyWorkLogs
+ */
+export type User$reviewedDailyWorkLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyWorkLog
+   */
+  select?: Prisma.DailyWorkLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyWorkLog
+   */
+  omit?: Prisma.DailyWorkLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyWorkLogInclude<ExtArgs> | null
+  where?: Prisma.DailyWorkLogWhereInput
+  orderBy?: Prisma.DailyWorkLogOrderByWithRelationInput | Prisma.DailyWorkLogOrderByWithRelationInput[]
+  cursor?: Prisma.DailyWorkLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyWorkLogScalarFieldEnum | Prisma.DailyWorkLogScalarFieldEnum[]
+}
+
+/**
+ * User.editedTimeEntries
+ */
+export type User$editedTimeEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimeEntry
+   */
+  select?: Prisma.TimeEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimeEntry
+   */
+  omit?: Prisma.TimeEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimeEntryInclude<ExtArgs> | null
+  where?: Prisma.TimeEntryWhereInput
+  orderBy?: Prisma.TimeEntryOrderByWithRelationInput | Prisma.TimeEntryOrderByWithRelationInput[]
+  cursor?: Prisma.TimeEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimeEntryScalarFieldEnum | Prisma.TimeEntryScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedTimeEntries
+ */
+export type User$reviewedTimeEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimeEntry
+   */
+  select?: Prisma.TimeEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimeEntry
+   */
+  omit?: Prisma.TimeEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimeEntryInclude<ExtArgs> | null
+  where?: Prisma.TimeEntryWhereInput
+  orderBy?: Prisma.TimeEntryOrderByWithRelationInput | Prisma.TimeEntryOrderByWithRelationInput[]
+  cursor?: Prisma.TimeEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimeEntryScalarFieldEnum | Prisma.TimeEntryScalarFieldEnum[]
+}
+
+/**
  * User.approvedBy
  */
 export type User$approvedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -12801,6 +17639,126 @@ export type User$timeEntriesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.TimeEntryScalarFieldEnum | Prisma.TimeEntryScalarFieldEnum[]
+}
+
+/**
+ * User.createdParticipants
+ */
+export type User$createdParticipantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Participant
+   */
+  select?: Prisma.ParticipantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Participant
+   */
+  omit?: Prisma.ParticipantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ParticipantInclude<ExtArgs> | null
+  where?: Prisma.ParticipantWhereInput
+  orderBy?: Prisma.ParticipantOrderByWithRelationInput | Prisma.ParticipantOrderByWithRelationInput[]
+  cursor?: Prisma.ParticipantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ParticipantScalarFieldEnum | Prisma.ParticipantScalarFieldEnum[]
+}
+
+/**
+ * User.createdActivitySessions
+ */
+export type User$createdActivitySessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ActivitySession
+   */
+  select?: Prisma.ActivitySessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ActivitySession
+   */
+  omit?: Prisma.ActivitySessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivitySessionInclude<ExtArgs> | null
+  where?: Prisma.ActivitySessionWhereInput
+  orderBy?: Prisma.ActivitySessionOrderByWithRelationInput | Prisma.ActivitySessionOrderByWithRelationInput[]
+  cursor?: Prisma.ActivitySessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ActivitySessionScalarFieldEnum | Prisma.ActivitySessionScalarFieldEnum[]
+}
+
+/**
+ * User.updatedActivitySessions
+ */
+export type User$updatedActivitySessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ActivitySession
+   */
+  select?: Prisma.ActivitySessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ActivitySession
+   */
+  omit?: Prisma.ActivitySessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivitySessionInclude<ExtArgs> | null
+  where?: Prisma.ActivitySessionWhereInput
+  orderBy?: Prisma.ActivitySessionOrderByWithRelationInput | Prisma.ActivitySessionOrderByWithRelationInput[]
+  cursor?: Prisma.ActivitySessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ActivitySessionScalarFieldEnum | Prisma.ActivitySessionScalarFieldEnum[]
+}
+
+/**
+ * User.recordedSessionAttendance
+ */
+export type User$recordedSessionAttendanceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SessionAttendance
+   */
+  select?: Prisma.SessionAttendanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SessionAttendance
+   */
+  omit?: Prisma.SessionAttendanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionAttendanceInclude<ExtArgs> | null
+  where?: Prisma.SessionAttendanceWhereInput
+  orderBy?: Prisma.SessionAttendanceOrderByWithRelationInput | Prisma.SessionAttendanceOrderByWithRelationInput[]
+  cursor?: Prisma.SessionAttendanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SessionAttendanceScalarFieldEnum | Prisma.SessionAttendanceScalarFieldEnum[]
+}
+
+/**
+ * User.updatedSessionAttendance
+ */
+export type User$updatedSessionAttendanceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SessionAttendance
+   */
+  select?: Prisma.SessionAttendanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SessionAttendance
+   */
+  omit?: Prisma.SessionAttendanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionAttendanceInclude<ExtArgs> | null
+  where?: Prisma.SessionAttendanceWhereInput
+  orderBy?: Prisma.SessionAttendanceOrderByWithRelationInput | Prisma.SessionAttendanceOrderByWithRelationInput[]
+  cursor?: Prisma.SessionAttendanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SessionAttendanceScalarFieldEnum | Prisma.SessionAttendanceScalarFieldEnum[]
 }
 
 /**

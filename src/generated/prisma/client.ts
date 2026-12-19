@@ -122,6 +122,21 @@ export type Project = Prisma.ProjectModel
  */
 export type Activity = Prisma.ActivityModel
 /**
+ * Model ActivitySession
+ * 
+ */
+export type ActivitySession = Prisma.ActivitySessionModel
+/**
+ * Model Participant
+ * 
+ */
+export type Participant = Prisma.ParticipantModel
+/**
+ * Model SessionAttendance
+ * 
+ */
+export type SessionAttendance = Prisma.SessionAttendanceModel
+/**
  * Model OutputAssignment
  * 
  */
@@ -146,6 +161,11 @@ export type TeamMember = Prisma.TeamMemberModel
  * 
  */
 export type Attendance = Prisma.AttendanceModel
+/**
+ * Model DailyWorkLog
+ * 
+ */
+export type DailyWorkLog = Prisma.DailyWorkLogModel
 /**
  * Model TimeEntry
  * 

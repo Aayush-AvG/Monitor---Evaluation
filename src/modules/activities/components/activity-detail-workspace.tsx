@@ -14,6 +14,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { ActivityAssignmentsPanel } from "@/modules/activities/components/activity-assignments-panel";
+import { ActivitySessionsPanel } from "@/modules/activities/components/activity-sessions-panel";
 import "@/modules/planning/components/planning-workspace.css";
 
 type ActivityStatus =
@@ -541,6 +542,11 @@ export function ActivityDetailWorkspace({
               )}
             </form>
           </section>
+
+<ActivitySessionsPanel
+  activityId={activity.id}
+  canManage={permissions.canEdit || permissions.canWork}
+/>
 
           <section className="content-card">
             <div className="planning-form-heading">

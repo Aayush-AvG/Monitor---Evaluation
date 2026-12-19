@@ -191,6 +191,7 @@ export type OrganizationWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   indicators?: Prisma.IndicatorListRelationFilter
+  dailyWorkLogs?: Prisma.DailyWorkLogListRelationFilter
   members?: Prisma.OrganizationMemberListRelationFilter
   priorities?: Prisma.PriorityListRelationFilter
   outputs?: Prisma.OutputListRelationFilter
@@ -199,6 +200,7 @@ export type OrganizationWhereInput = {
   permissionPolicies?: Prisma.PermissionPolicyListRelationFilter
   settings?: Prisma.XOR<Prisma.OrganizationSettingsNullableScalarRelationFilter, Prisma.OrganizationSettingsWhereInput> | null
   onboardingApplications?: Prisma.OnboardingApplicationListRelationFilter
+  participants?: Prisma.ParticipantListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -209,6 +211,7 @@ export type OrganizationOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   indicators?: Prisma.IndicatorOrderByRelationAggregateInput
+  dailyWorkLogs?: Prisma.DailyWorkLogOrderByRelationAggregateInput
   members?: Prisma.OrganizationMemberOrderByRelationAggregateInput
   priorities?: Prisma.PriorityOrderByRelationAggregateInput
   outputs?: Prisma.OutputOrderByRelationAggregateInput
@@ -217,6 +220,7 @@ export type OrganizationOrderByWithRelationInput = {
   permissionPolicies?: Prisma.PermissionPolicyOrderByRelationAggregateInput
   settings?: Prisma.OrganizationSettingsOrderByWithRelationInput
   onboardingApplications?: Prisma.OnboardingApplicationOrderByRelationAggregateInput
+  participants?: Prisma.ParticipantOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -230,6 +234,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   indicators?: Prisma.IndicatorListRelationFilter
+  dailyWorkLogs?: Prisma.DailyWorkLogListRelationFilter
   members?: Prisma.OrganizationMemberListRelationFilter
   priorities?: Prisma.PriorityListRelationFilter
   outputs?: Prisma.OutputListRelationFilter
@@ -238,6 +243,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   permissionPolicies?: Prisma.PermissionPolicyListRelationFilter
   settings?: Prisma.XOR<Prisma.OrganizationSettingsNullableScalarRelationFilter, Prisma.OrganizationSettingsWhereInput> | null
   onboardingApplications?: Prisma.OnboardingApplicationListRelationFilter
+  participants?: Prisma.ParticipantListRelationFilter
 }, "id" | "slug">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -272,6 +278,7 @@ export type OrganizationCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputCreateNestedManyWithoutOrganizationInput
@@ -280,6 +287,7 @@ export type OrganizationCreateInput = {
   permissionPolicies?: Prisma.PermissionPolicyCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -290,6 +298,7 @@ export type OrganizationUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputUncheckedCreateNestedManyWithoutOrganizationInput
@@ -298,6 +307,7 @@ export type OrganizationUncheckedCreateInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -308,6 +318,7 @@ export type OrganizationUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUpdateManyWithoutOrganizationNestedInput
@@ -316,6 +327,7 @@ export type OrganizationUpdateInput = {
   permissionPolicies?: Prisma.PermissionPolicyUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -326,6 +338,7 @@ export type OrganizationUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUncheckedUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUncheckedUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -334,6 +347,7 @@ export type OrganizationUncheckedUpdateInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -491,6 +505,20 @@ export type OrganizationUpdateOneRequiredWithoutProjectsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutProjectsInput, Prisma.OrganizationUpdateWithoutProjectsInput>, Prisma.OrganizationUncheckedUpdateWithoutProjectsInput>
 }
 
+export type OrganizationCreateNestedOneWithoutParticipantsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutParticipantsInput, Prisma.OrganizationUncheckedCreateWithoutParticipantsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutParticipantsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutParticipantsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutParticipantsInput, Prisma.OrganizationUncheckedCreateWithoutParticipantsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutParticipantsInput
+  upsert?: Prisma.OrganizationUpsertWithoutParticipantsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutParticipantsInput, Prisma.OrganizationUpdateWithoutParticipantsInput>, Prisma.OrganizationUncheckedUpdateWithoutParticipantsInput>
+}
+
 export type OrganizationCreateNestedOneWithoutTeamsInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutTeamsInput, Prisma.OrganizationUncheckedCreateWithoutTeamsInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutTeamsInput
@@ -503,6 +531,20 @@ export type OrganizationUpdateOneRequiredWithoutTeamsNestedInput = {
   upsert?: Prisma.OrganizationUpsertWithoutTeamsInput
   connect?: Prisma.OrganizationWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutTeamsInput, Prisma.OrganizationUpdateWithoutTeamsInput>, Prisma.OrganizationUncheckedUpdateWithoutTeamsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutDailyWorkLogsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutDailyWorkLogsInput, Prisma.OrganizationUncheckedCreateWithoutDailyWorkLogsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutDailyWorkLogsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutDailyWorkLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutDailyWorkLogsInput, Prisma.OrganizationUncheckedCreateWithoutDailyWorkLogsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutDailyWorkLogsInput
+  upsert?: Prisma.OrganizationUpsertWithoutDailyWorkLogsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutDailyWorkLogsInput, Prisma.OrganizationUpdateWithoutDailyWorkLogsInput>, Prisma.OrganizationUncheckedUpdateWithoutDailyWorkLogsInput>
 }
 
 export type OrganizationCreateNestedOneWithoutSettingsInput = {
@@ -541,6 +583,7 @@ export type OrganizationCreateWithoutMembersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputCreateNestedManyWithoutOrganizationInput
   projects?: Prisma.ProjectCreateNestedManyWithoutOrganizationInput
@@ -548,6 +591,7 @@ export type OrganizationCreateWithoutMembersInput = {
   permissionPolicies?: Prisma.PermissionPolicyCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMembersInput = {
@@ -558,6 +602,7 @@ export type OrganizationUncheckedCreateWithoutMembersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputUncheckedCreateNestedManyWithoutOrganizationInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOrganizationInput
@@ -565,6 +610,7 @@ export type OrganizationUncheckedCreateWithoutMembersInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMembersInput = {
@@ -591,6 +637,7 @@ export type OrganizationUpdateWithoutMembersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUpdateManyWithoutOrganizationNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutOrganizationNestedInput
@@ -598,6 +645,7 @@ export type OrganizationUpdateWithoutMembersInput = {
   permissionPolicies?: Prisma.PermissionPolicyUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMembersInput = {
@@ -608,6 +656,7 @@ export type OrganizationUncheckedUpdateWithoutMembersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUncheckedUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUncheckedUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUncheckedUpdateManyWithoutOrganizationNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -615,6 +664,7 @@ export type OrganizationUncheckedUpdateWithoutMembersInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPermissionPoliciesInput = {
@@ -625,6 +675,7 @@ export type OrganizationCreateWithoutPermissionPoliciesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputCreateNestedManyWithoutOrganizationInput
@@ -632,6 +683,7 @@ export type OrganizationCreateWithoutPermissionPoliciesInput = {
   teams?: Prisma.TeamCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPermissionPoliciesInput = {
@@ -642,6 +694,7 @@ export type OrganizationUncheckedCreateWithoutPermissionPoliciesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputUncheckedCreateNestedManyWithoutOrganizationInput
@@ -649,6 +702,7 @@ export type OrganizationUncheckedCreateWithoutPermissionPoliciesInput = {
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPermissionPoliciesInput = {
@@ -675,6 +729,7 @@ export type OrganizationUpdateWithoutPermissionPoliciesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUpdateManyWithoutOrganizationNestedInput
@@ -682,6 +737,7 @@ export type OrganizationUpdateWithoutPermissionPoliciesInput = {
   teams?: Prisma.TeamUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPermissionPoliciesInput = {
@@ -692,6 +748,7 @@ export type OrganizationUncheckedUpdateWithoutPermissionPoliciesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUncheckedUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUncheckedUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -699,6 +756,7 @@ export type OrganizationUncheckedUpdateWithoutPermissionPoliciesInput = {
   teams?: Prisma.TeamUncheckedUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPrioritiesInput = {
@@ -709,6 +767,7 @@ export type OrganizationCreateWithoutPrioritiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputCreateNestedManyWithoutOrganizationInput
   projects?: Prisma.ProjectCreateNestedManyWithoutOrganizationInput
@@ -716,6 +775,7 @@ export type OrganizationCreateWithoutPrioritiesInput = {
   permissionPolicies?: Prisma.PermissionPolicyCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPrioritiesInput = {
@@ -726,6 +786,7 @@ export type OrganizationUncheckedCreateWithoutPrioritiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputUncheckedCreateNestedManyWithoutOrganizationInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOrganizationInput
@@ -733,6 +794,7 @@ export type OrganizationUncheckedCreateWithoutPrioritiesInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPrioritiesInput = {
@@ -759,6 +821,7 @@ export type OrganizationUpdateWithoutPrioritiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUpdateManyWithoutOrganizationNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutOrganizationNestedInput
@@ -766,6 +829,7 @@ export type OrganizationUpdateWithoutPrioritiesInput = {
   permissionPolicies?: Prisma.PermissionPolicyUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPrioritiesInput = {
@@ -776,6 +840,7 @@ export type OrganizationUncheckedUpdateWithoutPrioritiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUncheckedUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUncheckedUpdateManyWithoutOrganizationNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -783,6 +848,7 @@ export type OrganizationUncheckedUpdateWithoutPrioritiesInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutOutputsInput = {
@@ -793,6 +859,7 @@ export type OrganizationCreateWithoutOutputsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityCreateNestedManyWithoutOrganizationInput
   projects?: Prisma.ProjectCreateNestedManyWithoutOrganizationInput
@@ -800,6 +867,7 @@ export type OrganizationCreateWithoutOutputsInput = {
   permissionPolicies?: Prisma.PermissionPolicyCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutOutputsInput = {
@@ -810,6 +878,7 @@ export type OrganizationUncheckedCreateWithoutOutputsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutOrganizationInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOrganizationInput
@@ -817,6 +886,7 @@ export type OrganizationUncheckedCreateWithoutOutputsInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutOutputsInput = {
@@ -843,6 +913,7 @@ export type OrganizationUpdateWithoutOutputsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUpdateManyWithoutOrganizationNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutOrganizationNestedInput
@@ -850,6 +921,7 @@ export type OrganizationUpdateWithoutOutputsInput = {
   permissionPolicies?: Prisma.PermissionPolicyUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutOutputsInput = {
@@ -860,6 +932,7 @@ export type OrganizationUncheckedUpdateWithoutOutputsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUncheckedUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUncheckedUpdateManyWithoutOrganizationNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -867,6 +940,7 @@ export type OrganizationUncheckedUpdateWithoutOutputsInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutIndicatorsInput = {
@@ -876,6 +950,7 @@ export type OrganizationCreateWithoutIndicatorsInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputCreateNestedManyWithoutOrganizationInput
@@ -884,6 +959,7 @@ export type OrganizationCreateWithoutIndicatorsInput = {
   permissionPolicies?: Prisma.PermissionPolicyCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutIndicatorsInput = {
@@ -893,6 +969,7 @@ export type OrganizationUncheckedCreateWithoutIndicatorsInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputUncheckedCreateNestedManyWithoutOrganizationInput
@@ -901,6 +978,7 @@ export type OrganizationUncheckedCreateWithoutIndicatorsInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutIndicatorsInput = {
@@ -926,6 +1004,7 @@ export type OrganizationUpdateWithoutIndicatorsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUpdateManyWithoutOrganizationNestedInput
@@ -934,6 +1013,7 @@ export type OrganizationUpdateWithoutIndicatorsInput = {
   permissionPolicies?: Prisma.PermissionPolicyUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutIndicatorsInput = {
@@ -943,6 +1023,7 @@ export type OrganizationUncheckedUpdateWithoutIndicatorsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUncheckedUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -951,6 +1032,7 @@ export type OrganizationUncheckedUpdateWithoutIndicatorsInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutProjectsInput = {
@@ -961,6 +1043,7 @@ export type OrganizationCreateWithoutProjectsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputCreateNestedManyWithoutOrganizationInput
@@ -968,6 +1051,7 @@ export type OrganizationCreateWithoutProjectsInput = {
   permissionPolicies?: Prisma.PermissionPolicyCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutProjectsInput = {
@@ -978,6 +1062,7 @@ export type OrganizationUncheckedCreateWithoutProjectsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputUncheckedCreateNestedManyWithoutOrganizationInput
@@ -985,6 +1070,7 @@ export type OrganizationUncheckedCreateWithoutProjectsInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutProjectsInput = {
@@ -1011,6 +1097,7 @@ export type OrganizationUpdateWithoutProjectsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUpdateManyWithoutOrganizationNestedInput
@@ -1018,6 +1105,7 @@ export type OrganizationUpdateWithoutProjectsInput = {
   permissionPolicies?: Prisma.PermissionPolicyUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutProjectsInput = {
@@ -1028,9 +1116,103 @@ export type OrganizationUncheckedUpdateWithoutProjectsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUncheckedUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUncheckedUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUncheckedUpdateManyWithoutOrganizationNestedInput
+  teams?: Prisma.TeamUncheckedUpdateManyWithoutOrganizationNestedInput
+  permissionPolicies?: Prisma.PermissionPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  settings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  onboardingApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutParticipantsInput = {
+  id?: string
+  name: string
+  slug: string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  indicators?: Prisma.IndicatorCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutOrganizationInput
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  priorities?: Prisma.PriorityCreateNestedManyWithoutOrganizationInput
+  outputs?: Prisma.OutputCreateNestedManyWithoutOrganizationInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutOrganizationInput
+  teams?: Prisma.TeamCreateNestedManyWithoutOrganizationInput
+  permissionPolicies?: Prisma.PermissionPolicyCreateNestedManyWithoutOrganizationInput
+  settings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
+  onboardingApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutParticipantsInput = {
+  id?: string
+  name: string
+  slug: string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  indicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutOrganizationInput
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  priorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutOrganizationInput
+  outputs?: Prisma.OutputUncheckedCreateNestedManyWithoutOrganizationInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  teams?: Prisma.TeamUncheckedCreateNestedManyWithoutOrganizationInput
+  permissionPolicies?: Prisma.PermissionPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  settings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  onboardingApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutParticipantsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutParticipantsInput, Prisma.OrganizationUncheckedCreateWithoutParticipantsInput>
+}
+
+export type OrganizationUpsertWithoutParticipantsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutParticipantsInput, Prisma.OrganizationUncheckedUpdateWithoutParticipantsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutParticipantsInput, Prisma.OrganizationUncheckedCreateWithoutParticipantsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutParticipantsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutParticipantsInput, Prisma.OrganizationUncheckedUpdateWithoutParticipantsInput>
+}
+
+export type OrganizationUpdateWithoutParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  indicators?: Prisma.IndicatorUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutOrganizationNestedInput
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  priorities?: Prisma.PriorityUpdateManyWithoutOrganizationNestedInput
+  outputs?: Prisma.OutputUpdateManyWithoutOrganizationNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutOrganizationNestedInput
+  teams?: Prisma.TeamUpdateManyWithoutOrganizationNestedInput
+  permissionPolicies?: Prisma.PermissionPolicyUpdateManyWithoutOrganizationNestedInput
+  settings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
+  onboardingApplications?: Prisma.OnboardingApplicationUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  indicators?: Prisma.IndicatorUncheckedUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  priorities?: Prisma.PriorityUncheckedUpdateManyWithoutOrganizationNestedInput
+  outputs?: Prisma.OutputUncheckedUpdateManyWithoutOrganizationNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutOrganizationNestedInput
   teams?: Prisma.TeamUncheckedUpdateManyWithoutOrganizationNestedInput
   permissionPolicies?: Prisma.PermissionPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -1045,6 +1227,7 @@ export type OrganizationCreateWithoutTeamsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputCreateNestedManyWithoutOrganizationInput
@@ -1052,6 +1235,7 @@ export type OrganizationCreateWithoutTeamsInput = {
   permissionPolicies?: Prisma.PermissionPolicyCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutTeamsInput = {
@@ -1062,6 +1246,7 @@ export type OrganizationUncheckedCreateWithoutTeamsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1069,6 +1254,7 @@ export type OrganizationUncheckedCreateWithoutTeamsInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutTeamsInput = {
@@ -1095,6 +1281,7 @@ export type OrganizationUpdateWithoutTeamsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUpdateManyWithoutOrganizationNestedInput
@@ -1102,6 +1289,7 @@ export type OrganizationUpdateWithoutTeamsInput = {
   permissionPolicies?: Prisma.PermissionPolicyUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutTeamsInput = {
@@ -1112,6 +1300,7 @@ export type OrganizationUncheckedUpdateWithoutTeamsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUncheckedUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUncheckedUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1119,9 +1308,10 @@ export type OrganizationUncheckedUpdateWithoutTeamsInput = {
   permissionPolicies?: Prisma.PermissionPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
-export type OrganizationCreateWithoutSettingsInput = {
+export type OrganizationCreateWithoutDailyWorkLogsInput = {
   id?: string
   name: string
   slug: string
@@ -1135,10 +1325,12 @@ export type OrganizationCreateWithoutSettingsInput = {
   projects?: Prisma.ProjectCreateNestedManyWithoutOrganizationInput
   teams?: Prisma.TeamCreateNestedManyWithoutOrganizationInput
   permissionPolicies?: Prisma.PermissionPolicyCreateNestedManyWithoutOrganizationInput
+  settings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantCreateNestedManyWithoutOrganizationInput
 }
 
-export type OrganizationUncheckedCreateWithoutSettingsInput = {
+export type OrganizationUncheckedCreateWithoutDailyWorkLogsInput = {
   id?: string
   name: string
   slug: string
@@ -1152,7 +1344,101 @@ export type OrganizationUncheckedCreateWithoutSettingsInput = {
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOrganizationInput
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutOrganizationInput
   permissionPolicies?: Prisma.PermissionPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  settings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutDailyWorkLogsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutDailyWorkLogsInput, Prisma.OrganizationUncheckedCreateWithoutDailyWorkLogsInput>
+}
+
+export type OrganizationUpsertWithoutDailyWorkLogsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutDailyWorkLogsInput, Prisma.OrganizationUncheckedUpdateWithoutDailyWorkLogsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutDailyWorkLogsInput, Prisma.OrganizationUncheckedCreateWithoutDailyWorkLogsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutDailyWorkLogsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutDailyWorkLogsInput, Prisma.OrganizationUncheckedUpdateWithoutDailyWorkLogsInput>
+}
+
+export type OrganizationUpdateWithoutDailyWorkLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  indicators?: Prisma.IndicatorUpdateManyWithoutOrganizationNestedInput
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  priorities?: Prisma.PriorityUpdateManyWithoutOrganizationNestedInput
+  outputs?: Prisma.OutputUpdateManyWithoutOrganizationNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutOrganizationNestedInput
+  teams?: Prisma.TeamUpdateManyWithoutOrganizationNestedInput
+  permissionPolicies?: Prisma.PermissionPolicyUpdateManyWithoutOrganizationNestedInput
+  settings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
+  onboardingApplications?: Prisma.OnboardingApplicationUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutDailyWorkLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  indicators?: Prisma.IndicatorUncheckedUpdateManyWithoutOrganizationNestedInput
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  priorities?: Prisma.PriorityUncheckedUpdateManyWithoutOrganizationNestedInput
+  outputs?: Prisma.OutputUncheckedUpdateManyWithoutOrganizationNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  teams?: Prisma.TeamUncheckedUpdateManyWithoutOrganizationNestedInput
+  permissionPolicies?: Prisma.PermissionPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  settings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  onboardingApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutSettingsInput = {
+  id?: string
+  name: string
+  slug: string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  indicators?: Prisma.IndicatorCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutOrganizationInput
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  priorities?: Prisma.PriorityCreateNestedManyWithoutOrganizationInput
+  outputs?: Prisma.OutputCreateNestedManyWithoutOrganizationInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutOrganizationInput
+  teams?: Prisma.TeamCreateNestedManyWithoutOrganizationInput
+  permissionPolicies?: Prisma.PermissionPolicyCreateNestedManyWithoutOrganizationInput
+  onboardingApplications?: Prisma.OnboardingApplicationCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutSettingsInput = {
+  id?: string
+  name: string
+  slug: string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  indicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutOrganizationInput
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  priorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutOrganizationInput
+  outputs?: Prisma.OutputUncheckedCreateNestedManyWithoutOrganizationInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  teams?: Prisma.TeamUncheckedCreateNestedManyWithoutOrganizationInput
+  permissionPolicies?: Prisma.PermissionPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  onboardingApplications?: Prisma.OnboardingApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+  participants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutSettingsInput = {
@@ -1179,6 +1465,7 @@ export type OrganizationUpdateWithoutSettingsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUpdateManyWithoutOrganizationNestedInput
@@ -1186,6 +1473,7 @@ export type OrganizationUpdateWithoutSettingsInput = {
   teams?: Prisma.TeamUpdateManyWithoutOrganizationNestedInput
   permissionPolicies?: Prisma.PermissionPolicyUpdateManyWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutSettingsInput = {
@@ -1196,6 +1484,7 @@ export type OrganizationUncheckedUpdateWithoutSettingsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUncheckedUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUncheckedUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1203,6 +1492,7 @@ export type OrganizationUncheckedUpdateWithoutSettingsInput = {
   teams?: Prisma.TeamUncheckedUpdateManyWithoutOrganizationNestedInput
   permissionPolicies?: Prisma.PermissionPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
   onboardingApplications?: Prisma.OnboardingApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutOnboardingApplicationsInput = {
@@ -1213,6 +1503,7 @@ export type OrganizationCreateWithoutOnboardingApplicationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputCreateNestedManyWithoutOrganizationInput
@@ -1220,6 +1511,7 @@ export type OrganizationCreateWithoutOnboardingApplicationsInput = {
   teams?: Prisma.TeamCreateNestedManyWithoutOrganizationInput
   permissionPolicies?: Prisma.PermissionPolicyCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
+  participants?: Prisma.ParticipantCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutOnboardingApplicationsInput = {
@@ -1230,6 +1522,7 @@ export type OrganizationUncheckedCreateWithoutOnboardingApplicationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   indicators?: Prisma.IndicatorUncheckedCreateNestedManyWithoutOrganizationInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedCreateNestedManyWithoutOrganizationInput
   members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   priorities?: Prisma.PriorityUncheckedCreateNestedManyWithoutOrganizationInput
   outputs?: Prisma.OutputUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1237,6 +1530,7 @@ export type OrganizationUncheckedCreateWithoutOnboardingApplicationsInput = {
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutOrganizationInput
   permissionPolicies?: Prisma.PermissionPolicyUncheckedCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  participants?: Prisma.ParticipantUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutOnboardingApplicationsInput = {
@@ -1263,6 +1557,7 @@ export type OrganizationUpdateWithoutOnboardingApplicationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUpdateManyWithoutOrganizationNestedInput
@@ -1270,6 +1565,7 @@ export type OrganizationUpdateWithoutOnboardingApplicationsInput = {
   teams?: Prisma.TeamUpdateManyWithoutOrganizationNestedInput
   permissionPolicies?: Prisma.PermissionPolicyUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutOnboardingApplicationsInput = {
@@ -1280,6 +1576,7 @@ export type OrganizationUncheckedUpdateWithoutOnboardingApplicationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   indicators?: Prisma.IndicatorUncheckedUpdateManyWithoutOrganizationNestedInput
+  dailyWorkLogs?: Prisma.DailyWorkLogUncheckedUpdateManyWithoutOrganizationNestedInput
   members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   priorities?: Prisma.PriorityUncheckedUpdateManyWithoutOrganizationNestedInput
   outputs?: Prisma.OutputUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1287,6 +1584,7 @@ export type OrganizationUncheckedUpdateWithoutOnboardingApplicationsInput = {
   teams?: Prisma.TeamUncheckedUpdateManyWithoutOrganizationNestedInput
   permissionPolicies?: Prisma.PermissionPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  participants?: Prisma.ParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -1296,6 +1594,7 @@ export type OrganizationUncheckedUpdateWithoutOnboardingApplicationsInput = {
 
 export type OrganizationCountOutputType = {
   indicators: number
+  dailyWorkLogs: number
   members: number
   priorities: number
   outputs: number
@@ -1303,10 +1602,12 @@ export type OrganizationCountOutputType = {
   teams: number
   permissionPolicies: number
   onboardingApplications: number
+  participants: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   indicators?: boolean | OrganizationCountOutputTypeCountIndicatorsArgs
+  dailyWorkLogs?: boolean | OrganizationCountOutputTypeCountDailyWorkLogsArgs
   members?: boolean | OrganizationCountOutputTypeCountMembersArgs
   priorities?: boolean | OrganizationCountOutputTypeCountPrioritiesArgs
   outputs?: boolean | OrganizationCountOutputTypeCountOutputsArgs
@@ -1314,6 +1615,7 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   teams?: boolean | OrganizationCountOutputTypeCountTeamsArgs
   permissionPolicies?: boolean | OrganizationCountOutputTypeCountPermissionPoliciesArgs
   onboardingApplications?: boolean | OrganizationCountOutputTypeCountOnboardingApplicationsArgs
+  participants?: boolean | OrganizationCountOutputTypeCountParticipantsArgs
 }
 
 /**
@@ -1331,6 +1633,13 @@ export type OrganizationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
  */
 export type OrganizationCountOutputTypeCountIndicatorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.IndicatorWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountDailyWorkLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyWorkLogWhereInput
 }
 
 /**
@@ -1382,6 +1691,13 @@ export type OrganizationCountOutputTypeCountOnboardingApplicationsArgs<ExtArgs e
   where?: Prisma.OnboardingApplicationWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountParticipantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ParticipantWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1391,6 +1707,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   createdAt?: boolean
   updatedAt?: boolean
   indicators?: boolean | Prisma.Organization$indicatorsArgs<ExtArgs>
+  dailyWorkLogs?: boolean | Prisma.Organization$dailyWorkLogsArgs<ExtArgs>
   members?: boolean | Prisma.Organization$membersArgs<ExtArgs>
   priorities?: boolean | Prisma.Organization$prioritiesArgs<ExtArgs>
   outputs?: boolean | Prisma.Organization$outputsArgs<ExtArgs>
@@ -1399,6 +1716,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   permissionPolicies?: boolean | Prisma.Organization$permissionPoliciesArgs<ExtArgs>
   settings?: boolean | Prisma.Organization$settingsArgs<ExtArgs>
   onboardingApplications?: boolean | Prisma.Organization$onboardingApplicationsArgs<ExtArgs>
+  participants?: boolean | Prisma.Organization$participantsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -1432,6 +1750,7 @@ export type OrganizationSelectScalar = {
 export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   indicators?: boolean | Prisma.Organization$indicatorsArgs<ExtArgs>
+  dailyWorkLogs?: boolean | Prisma.Organization$dailyWorkLogsArgs<ExtArgs>
   members?: boolean | Prisma.Organization$membersArgs<ExtArgs>
   priorities?: boolean | Prisma.Organization$prioritiesArgs<ExtArgs>
   outputs?: boolean | Prisma.Organization$outputsArgs<ExtArgs>
@@ -1440,6 +1759,7 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   permissionPolicies?: boolean | Prisma.Organization$permissionPoliciesArgs<ExtArgs>
   settings?: boolean | Prisma.Organization$settingsArgs<ExtArgs>
   onboardingApplications?: boolean | Prisma.Organization$onboardingApplicationsArgs<ExtArgs>
+  participants?: boolean | Prisma.Organization$participantsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1449,6 +1769,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
   name: "Organization"
   objects: {
     indicators: Prisma.$IndicatorPayload<ExtArgs>[]
+    dailyWorkLogs: Prisma.$DailyWorkLogPayload<ExtArgs>[]
     members: Prisma.$OrganizationMemberPayload<ExtArgs>[]
     priorities: Prisma.$PriorityPayload<ExtArgs>[]
     outputs: Prisma.$OutputPayload<ExtArgs>[]
@@ -1457,6 +1778,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     permissionPolicies: Prisma.$PermissionPolicyPayload<ExtArgs>[]
     settings: Prisma.$OrganizationSettingsPayload<ExtArgs> | null
     onboardingApplications: Prisma.$OnboardingApplicationPayload<ExtArgs>[]
+    participants: Prisma.$ParticipantPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1860,6 +2182,7 @@ readonly fields: OrganizationFieldRefs;
 export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   indicators<T extends Prisma.Organization$indicatorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$indicatorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IndicatorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dailyWorkLogs<T extends Prisma.Organization$dailyWorkLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$dailyWorkLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyWorkLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   members<T extends Prisma.Organization$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   priorities<T extends Prisma.Organization$prioritiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$prioritiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PriorityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outputs<T extends Prisma.Organization$outputsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$outputsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutputPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1868,6 +2191,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   permissionPolicies<T extends Prisma.Organization$permissionPoliciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$permissionPoliciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PermissionPolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   settings<T extends Prisma.Organization$settingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$settingsArgs<ExtArgs>>): Prisma.Prisma__OrganizationSettingsClient<runtime.Types.Result.GetResult<Prisma.$OrganizationSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   onboardingApplications<T extends Prisma.Organization$onboardingApplicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$onboardingApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnboardingApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  participants<T extends Prisma.Organization$participantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$participantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2320,6 +2644,30 @@ export type Organization$indicatorsArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+ * Organization.dailyWorkLogs
+ */
+export type Organization$dailyWorkLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyWorkLog
+   */
+  select?: Prisma.DailyWorkLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyWorkLog
+   */
+  omit?: Prisma.DailyWorkLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyWorkLogInclude<ExtArgs> | null
+  where?: Prisma.DailyWorkLogWhereInput
+  orderBy?: Prisma.DailyWorkLogOrderByWithRelationInput | Prisma.DailyWorkLogOrderByWithRelationInput[]
+  cursor?: Prisma.DailyWorkLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyWorkLogScalarFieldEnum | Prisma.DailyWorkLogScalarFieldEnum[]
+}
+
+/**
  * Organization.members
  */
 export type Organization$membersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2504,6 +2852,30 @@ export type Organization$onboardingApplicationsArgs<ExtArgs extends runtime.Type
   take?: number
   skip?: number
   distinct?: Prisma.OnboardingApplicationScalarFieldEnum | Prisma.OnboardingApplicationScalarFieldEnum[]
+}
+
+/**
+ * Organization.participants
+ */
+export type Organization$participantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Participant
+   */
+  select?: Prisma.ParticipantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Participant
+   */
+  omit?: Prisma.ParticipantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ParticipantInclude<ExtArgs> | null
+  where?: Prisma.ParticipantWhereInput
+  orderBy?: Prisma.ParticipantOrderByWithRelationInput | Prisma.ParticipantOrderByWithRelationInput[]
+  cursor?: Prisma.ParticipantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ParticipantScalarFieldEnum | Prisma.ParticipantScalarFieldEnum[]
 }
 
 /**

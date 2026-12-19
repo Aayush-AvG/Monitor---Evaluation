@@ -413,11 +413,15 @@ export const ModelName = {
   ProjectDistrict: 'ProjectDistrict',
   Project: 'Project',
   Activity: 'Activity',
+  ActivitySession: 'ActivitySession',
+  Participant: 'Participant',
+  SessionAttendance: 'SessionAttendance',
   OutputAssignment: 'OutputAssignment',
   ProjectMember: 'ProjectMember',
   Team: 'Team',
   TeamMember: 'TeamMember',
   Attendance: 'Attendance',
+  DailyWorkLog: 'DailyWorkLog',
   TimeEntry: 'TimeEntry',
   ProjectReport: 'ProjectReport',
   ApprovalRequest: 'ApprovalRequest',
@@ -449,7 +453,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "user" | "activityAssignment" | "session" | "account" | "verification" | "organizationMember" | "permissionPolicy" | "priority" | "output" | "indicator" | "province" | "district" | "projectDistrict" | "project" | "activity" | "outputAssignment" | "projectMember" | "team" | "teamMember" | "attendance" | "timeEntry" | "projectReport" | "approvalRequest" | "evidenceAsset" | "comment" | "notification" | "auditLog" | "syncMutation" | "organizationSettings" | "onboardingApplication" | "onboardingAppeal" | "accountRestriction" | "employmentRecord" | "registrationChallenge" | "registrationRateLimit" | "blockedRegistrationEmail"
+    modelProps: "organization" | "user" | "activityAssignment" | "session" | "account" | "verification" | "organizationMember" | "permissionPolicy" | "priority" | "output" | "indicator" | "province" | "district" | "projectDistrict" | "project" | "activity" | "activitySession" | "participant" | "sessionAttendance" | "outputAssignment" | "projectMember" | "team" | "teamMember" | "attendance" | "dailyWorkLog" | "timeEntry" | "projectReport" | "approvalRequest" | "evidenceAsset" | "comment" | "notification" | "auditLog" | "syncMutation" | "organizationSettings" | "onboardingApplication" | "onboardingAppeal" | "accountRestriction" | "employmentRecord" | "registrationChallenge" | "registrationRateLimit" | "blockedRegistrationEmail"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1637,6 +1641,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ActivitySession: {
+      payload: Prisma.$ActivitySessionPayload<ExtArgs>
+      fields: Prisma.ActivitySessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ActivitySessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivitySessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ActivitySessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivitySessionPayload>
+        }
+        findFirst: {
+          args: Prisma.ActivitySessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivitySessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ActivitySessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivitySessionPayload>
+        }
+        findMany: {
+          args: Prisma.ActivitySessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivitySessionPayload>[]
+        }
+        create: {
+          args: Prisma.ActivitySessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivitySessionPayload>
+        }
+        createMany: {
+          args: Prisma.ActivitySessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ActivitySessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivitySessionPayload>[]
+        }
+        delete: {
+          args: Prisma.ActivitySessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivitySessionPayload>
+        }
+        update: {
+          args: Prisma.ActivitySessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivitySessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ActivitySessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ActivitySessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ActivitySessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivitySessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ActivitySessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActivitySessionPayload>
+        }
+        aggregate: {
+          args: Prisma.ActivitySessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateActivitySession>
+        }
+        groupBy: {
+          args: Prisma.ActivitySessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ActivitySessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ActivitySessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ActivitySessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    Participant: {
+      payload: Prisma.$ParticipantPayload<ExtArgs>
+      fields: Prisma.ParticipantFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ParticipantFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParticipantPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ParticipantFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParticipantPayload>
+        }
+        findFirst: {
+          args: Prisma.ParticipantFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParticipantPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ParticipantFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParticipantPayload>
+        }
+        findMany: {
+          args: Prisma.ParticipantFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParticipantPayload>[]
+        }
+        create: {
+          args: Prisma.ParticipantCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParticipantPayload>
+        }
+        createMany: {
+          args: Prisma.ParticipantCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ParticipantCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParticipantPayload>[]
+        }
+        delete: {
+          args: Prisma.ParticipantDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParticipantPayload>
+        }
+        update: {
+          args: Prisma.ParticipantUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParticipantPayload>
+        }
+        deleteMany: {
+          args: Prisma.ParticipantDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ParticipantUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ParticipantUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParticipantPayload>[]
+        }
+        upsert: {
+          args: Prisma.ParticipantUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParticipantPayload>
+        }
+        aggregate: {
+          args: Prisma.ParticipantAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateParticipant>
+        }
+        groupBy: {
+          args: Prisma.ParticipantGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ParticipantGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ParticipantCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ParticipantCountAggregateOutputType> | number
+        }
+      }
+    }
+    SessionAttendance: {
+      payload: Prisma.$SessionAttendancePayload<ExtArgs>
+      fields: Prisma.SessionAttendanceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SessionAttendanceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionAttendancePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SessionAttendanceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionAttendancePayload>
+        }
+        findFirst: {
+          args: Prisma.SessionAttendanceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionAttendancePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SessionAttendanceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionAttendancePayload>
+        }
+        findMany: {
+          args: Prisma.SessionAttendanceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionAttendancePayload>[]
+        }
+        create: {
+          args: Prisma.SessionAttendanceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionAttendancePayload>
+        }
+        createMany: {
+          args: Prisma.SessionAttendanceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SessionAttendanceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionAttendancePayload>[]
+        }
+        delete: {
+          args: Prisma.SessionAttendanceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionAttendancePayload>
+        }
+        update: {
+          args: Prisma.SessionAttendanceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionAttendancePayload>
+        }
+        deleteMany: {
+          args: Prisma.SessionAttendanceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SessionAttendanceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SessionAttendanceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionAttendancePayload>[]
+        }
+        upsert: {
+          args: Prisma.SessionAttendanceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionAttendancePayload>
+        }
+        aggregate: {
+          args: Prisma.SessionAttendanceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSessionAttendance>
+        }
+        groupBy: {
+          args: Prisma.SessionAttendanceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SessionAttendanceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SessionAttendanceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SessionAttendanceCountAggregateOutputType> | number
+        }
+      }
+    }
     OutputAssignment: {
       payload: Prisma.$OutputAssignmentPayload<ExtArgs>
       fields: Prisma.OutputAssignmentFieldRefs
@@ -2004,6 +2230,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.AttendanceCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.AttendanceCountAggregateOutputType> | number
+        }
+      }
+    }
+    DailyWorkLog: {
+      payload: Prisma.$DailyWorkLogPayload<ExtArgs>
+      fields: Prisma.DailyWorkLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DailyWorkLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyWorkLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DailyWorkLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyWorkLogPayload>
+        }
+        findFirst: {
+          args: Prisma.DailyWorkLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyWorkLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DailyWorkLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyWorkLogPayload>
+        }
+        findMany: {
+          args: Prisma.DailyWorkLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyWorkLogPayload>[]
+        }
+        create: {
+          args: Prisma.DailyWorkLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyWorkLogPayload>
+        }
+        createMany: {
+          args: Prisma.DailyWorkLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DailyWorkLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyWorkLogPayload>[]
+        }
+        delete: {
+          args: Prisma.DailyWorkLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyWorkLogPayload>
+        }
+        update: {
+          args: Prisma.DailyWorkLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyWorkLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.DailyWorkLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DailyWorkLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DailyWorkLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyWorkLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.DailyWorkLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DailyWorkLogPayload>
+        }
+        aggregate: {
+          args: Prisma.DailyWorkLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDailyWorkLog>
+        }
+        groupBy: {
+          args: Prisma.DailyWorkLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyWorkLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DailyWorkLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DailyWorkLogCountAggregateOutputType> | number
         }
       }
     }
@@ -3488,6 +3788,63 @@ export const ActivityScalarFieldEnum = {
 export type ActivityScalarFieldEnum = (typeof ActivityScalarFieldEnum)[keyof typeof ActivityScalarFieldEnum]
 
 
+export const ActivitySessionScalarFieldEnum = {
+  id: 'id',
+  activityId: 'activityId',
+  title: 'title',
+  sessionDate: 'sessionDate',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  venue: 'venue',
+  facilitator: 'facilitator',
+  notes: 'notes',
+  status: 'status',
+  version: 'version',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ActivitySessionScalarFieldEnum = (typeof ActivitySessionScalarFieldEnum)[keyof typeof ActivitySessionScalarFieldEnum]
+
+
+export const ParticipantScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  fullName: 'fullName',
+  category: 'category',
+  affiliation: 'affiliation',
+  originLocality: 'originLocality',
+  originMunicipality: 'originMunicipality',
+  originDistrict: 'originDistrict',
+  originProvince: 'originProvince',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ParticipantScalarFieldEnum = (typeof ParticipantScalarFieldEnum)[keyof typeof ParticipantScalarFieldEnum]
+
+
+export const SessionAttendanceScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  participantId: 'participantId',
+  category: 'category',
+  affiliation: 'affiliation',
+  originLocality: 'originLocality',
+  status: 'status',
+  quantity: 'quantity',
+  recordedById: 'recordedById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SessionAttendanceScalarFieldEnum = (typeof SessionAttendanceScalarFieldEnum)[keyof typeof SessionAttendanceScalarFieldEnum]
+
+
 export const OutputAssignmentScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
@@ -3562,15 +3919,40 @@ export const AttendanceScalarFieldEnum = {
 export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
 
 
+export const DailyWorkLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  organizationId: 'organizationId',
+  date: 'date',
+  status: 'status',
+  version: 'version',
+  submittedAt: 'submittedAt',
+  updatedById: 'updatedById',
+  reviewedAt: 'reviewedAt',
+  reviewedById: 'reviewedById',
+  reviewNote: 'reviewNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyWorkLogScalarFieldEnum = (typeof DailyWorkLogScalarFieldEnum)[keyof typeof DailyWorkLogScalarFieldEnum]
+
+
 export const TimeEntryScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   projectId: 'projectId',
   activityId: 'activityId',
+  dailyWorkLogId: 'dailyWorkLogId',
+  editedById: 'editedById',
+  reviewedById: 'reviewedById',
   date: 'date',
   minutes: 'minutes',
   description: 'description',
   status: 'status',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  archivedAt: 'archivedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4072,6 +4454,48 @@ export type ListEnumActivityStatusFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
+ * Reference to a field of type 'ActivitySessionStatus'
+ */
+export type EnumActivitySessionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ActivitySessionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ActivitySessionStatus[]'
+ */
+export type ListEnumActivitySessionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ActivitySessionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ParticipantCategory'
+ */
+export type EnumParticipantCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ParticipantCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'ParticipantCategory[]'
+ */
+export type ListEnumParticipantCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ParticipantCategory[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SessionAttendanceStatus'
+ */
+export type EnumSessionAttendanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SessionAttendanceStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'SessionAttendanceStatus[]'
+ */
+export type ListEnumSessionAttendanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SessionAttendanceStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'OutputAssignmentRole'
  */
 export type EnumOutputAssignmentRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutputAssignmentRole'>
@@ -4461,11 +4885,15 @@ export type GlobalOmitConfig = {
   projectDistrict?: Prisma.ProjectDistrictOmit
   project?: Prisma.ProjectOmit
   activity?: Prisma.ActivityOmit
+  activitySession?: Prisma.ActivitySessionOmit
+  participant?: Prisma.ParticipantOmit
+  sessionAttendance?: Prisma.SessionAttendanceOmit
   outputAssignment?: Prisma.OutputAssignmentOmit
   projectMember?: Prisma.ProjectMemberOmit
   team?: Prisma.TeamOmit
   teamMember?: Prisma.TeamMemberOmit
   attendance?: Prisma.AttendanceOmit
+  dailyWorkLog?: Prisma.DailyWorkLogOmit
   timeEntry?: Prisma.TimeEntryOmit
   projectReport?: Prisma.ProjectReportOmit
   approvalRequest?: Prisma.ApprovalRequestOmit
